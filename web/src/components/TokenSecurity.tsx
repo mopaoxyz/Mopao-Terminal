@@ -1,10 +1,13 @@
-import { Users, CodeXml, Crosshair, UserRoundSearch, Network, Flame, Files, Fuel, RotateCcw, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { Users, CodeXml, Crosshair, UserRoundSearch, Network, Flame, Files, Fuel, RotateCcw, ChevronDown, type LucideIcon } from 'lucide-react';
 import {chainMeta} from '../lib/chains';
 import { useTerminalData, number, type MarketStats } from './TerminalData';
 import { useQuery } from '@tanstack/react-query';
 type Advanced={top10HoldPercent?:string;devHoldingPercent?:string;bundleHoldingPercent?:string;sniperHoldingPercent?:string;suspiciousHoldingPercent?:string;lpBurnedPercent?:string;totalFee?:string;devLaunchedTokenCount?:string;devCreateTokenCount?:string;tokenTags?:string[]};
 export function TokenSecurity({chain,address,data}:{chain:string;address:string;data?:MarketStats}){
  const q=useTerminalData<Advanced>(chain,address,'advanced');const a=q.data?.[0];
+ // On phones this block starts folded so the trade sheet stays short; the header stays visible and opens it.
+ const [open,setOpen]=useState(()=>typeof window==='undefined'||!window.matchMedia('(max-width: 760px)').matches);
  const social=useQuery({queryKey:['token-socials',chain,address],queryFn:async()=>{const r=await fetch(`/api/trenches/socials?chain=${chain}&address=${encodeURIComponent(address)}`);if(!r.ok)throw Error();return r.json() as Promise<{dexPaid?:boolean}>;},staleTime:120000});
  const paid=a?.tokenTags?.includes('dexScreenerPaid')?true:social.data?.dexPaid;
  const pct=(v?:string)=>v==null||v===''?'—':number(v)+'%';
@@ -18,7 +21,7 @@ export function TokenSecurity({chain,address,data}:{chain:string;address:string;
   {icon:Users,label:'Holders',value:number(data?.holders),status:'',hint:'Number of token holding addresses'},
  ];
  const top=a?.top10HoldPercent??data?.audit?.top10HoldingsPercent;
- return <section className="terminal-info token-security-v2"><header><h3>Token Info</h3><button aria-label="Refresh token information" onClick={()=>void q.refetch()}><RotateCcw size={13}/></button></header>
+ return <section className="terminal-info token-security-v2" data-collapsed={!open}><header><h3>Token Info</h3><button className="token-info-toggle" aria-label="Show or hide token information" aria-expanded={open} onClick={()=>setOpen(!open)}><ChevronDown size={14}/></button><button aria-label="Refresh token information" onClick={()=>void q.refetch()}><RotateCcw size={13}/></button></header>
   <div className="token-concentration"><span><Users size={13}/>Top 10 holders</span><b className={color(top,40)}>{pct(top)}</b></div>
   <div className="token-security-metrics">{metrics.map(m=><div key={m.label} title={m.hint}><div><m.icon size={13} strokeWidth={1.5}/><strong className={m.status}>{m.value}</strong></div><span>{m.label}</span></div>)}</div>
   <div className="token-developer-row"><span><Files size={13}/>Dev tokens</span><b>{a?.devLaunchedTokenCount!=null&&a?.devCreateTokenCount!=null?`${a.devLaunchedTokenCount}/${a.devCreateTokenCount}`:'—'}</b></div>

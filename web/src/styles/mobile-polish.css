@@ -168,6 +168,11 @@
   html:root[data-theme] body .terminal-order .terminal-performance { display: none !important; }
   html:root[data-theme] body .terminal-order .terminal-sheet-scroll { scrollbar-width: none; overscroll-behavior: contain; }
   html:root[data-theme] body .terminal-order .terminal-sheet-scroll::-webkit-scrollbar { display: none; }
+  /* Token Info starts folded on phones (header only); the toggle opens it. */
+  html:root[data-theme] body .token-security-v2[data-collapsed="true"] > :not(header) { display: none !important; }
+  html:root[data-theme] body .token-security-v2 .token-info-toggle { display: inline-grid !important; place-items: center; margin-left: auto; width: 32px; height: 32px; border: 0; background: transparent; color: var(--mp-ink-2); }
+  html:root[data-theme] body .token-security-v2 .token-info-toggle svg { transition: transform .15s; }
+  html:root[data-theme] body .token-security-v2[data-collapsed="false"] .token-info-toggle svg { transform: rotate(180deg); }
   /* Language picker (About): the selected language was a pink block; same lavender active state as the chips. */
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] :is(span, svg) { color: var(--mp-ink) !important; }
@@ -180,3 +185,6 @@
   /* No grey flash on tap: the pressed states already show feedback. */
   a, button, [role="button"], [role="tab"] { -webkit-tap-highlight-color: transparent; }
 }
+
+/* The Token Info fold toggle only exists on phones. */
+.token-info-toggle { display: none; }
