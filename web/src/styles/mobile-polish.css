@@ -162,6 +162,12 @@
   html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { color: var(--mp-ink) !important; border-color: var(--mp-accent) !important; font-weight: 700 !important; position: relative; }
   html:root[data-theme="dark"] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { background: rgba(168, 140, 255, .12) !important; border-color: rgba(168, 140, 255, .5) !important; }
   html:root[data-theme="dark"] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { border-color: rgba(168, 140, 255, .55) !important; box-shadow: 0 0 0 1px rgba(168, 140, 255, .35) inset !important; background: rgba(168, 140, 255, .14) !important; }
+  /* Trade sheet (Spot and Trenches): it was always 72% of the screen, so the chart got squeezed and a scroll box appeared inside the sheet.
+     Now the sheet is as tall as its content (same cap), the price-change strip (already in the header) is dropped, and the inner scroll is only a hidden fallback. */
+  html:root[data-theme] body .mopao-app[data-route^="/trade/"] .terminal-workspace[data-phone-pane="order"] .terminal-body { grid-template-rows: minmax(0px, 1fr) fit-content(min(72%, 58dvh, 500px)) !important; }
+  html:root[data-theme] body .terminal-order .terminal-performance { display: none !important; }
+  html:root[data-theme] body .terminal-order .terminal-sheet-scroll { scrollbar-width: none; overscroll-behavior: contain; }
+  html:root[data-theme] body .terminal-order .terminal-sheet-scroll::-webkit-scrollbar { display: none; }
   /* Language picker (About): the selected language was a pink block; same lavender active state as the chips. */
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] :is(span, svg) { color: var(--mp-ink) !important; }
