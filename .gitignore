@@ -24,3 +24,7 @@ marketing/**/recordings/
 *.mov
 .codex/
 .logs/
+
+# Local server logs
+.mopao-*.err
+.mopao-*.out

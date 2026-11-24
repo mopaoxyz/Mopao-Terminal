@@ -1,0 +1,17 @@
+{
+  "name": "mopao-landing",
+  "account_id": "18e9bf957eb7772993fe1dd33c379dd5",
+  "main": "src/landing-worker.ts",
+  "compatibility_date": "2026-10-30",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "mopao.xyz/*", "zone_name": "mopao.xyz" },
+    { "pattern": "www.mopao.xyz/*", "zone_name": "mopao.xyz" }
+  ],
+  "assets": {
+    "directory": "./web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  }
+}
