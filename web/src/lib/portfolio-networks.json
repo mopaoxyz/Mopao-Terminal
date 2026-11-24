@@ -1,0 +1,45 @@
+[
+  {
+    "id": "501",
+    "name": "Solana",
+    "symbol": "SOL",
+    "kind": "solana",
+    "logo": "/networks/solana.png"
+  },
+  {
+    "id": "56",
+    "name": "BNB Chain",
+    "symbol": "BNB",
+    "kind": "evm",
+    "logo": "/networks/bsc.svg"
+  },
+  {
+    "id": "1",
+    "name": "Ethereum",
+    "symbol": "ETH",
+    "kind": "evm",
+    "logo": "/networks/ethereum.png"
+  },
+  {
+    "id": "8453",
+    "name": "Base",
+    "symbol": "ETH",
+    "kind": "evm",
+    "logo": "/networks/base.png"
+  },
+  {
+    "id": "4663",
+    "name": "Robinhood",
+    "symbol": "ETH",
+    "kind": "evm",
+    "logo": "/networks/robinhood.png"
+  },
+  {
+    "id": "99901",
+    "name": "Elysium",
+    "symbol": "HYPE",
+    "kind": "evm",
+    "logo": "/networks/elysium.png",
+    "nativeRpc": true
+  }
+]

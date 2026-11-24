@@ -1,0 +1,63 @@
+/* Trenches trade terminal header: light-blue glass bar, stats sit on it (no white box), market cap leads. */
+.terminal-workspace:not(.spot-workspace) .terminal-tokenbar { min-height: 66px; padding: 10px 18px; gap: 18px; background: linear-gradient(110deg, rgba(205, 224, 239, .72), rgba(192, 214, 233, .38)); border-bottom: 1px solid rgba(87, 118, 151, .16); }
+.terminal-workspace:not(.spot-workspace) .terminal-token-identity { min-width: 0; flex-shrink: 0; }
+.terminal-workspace:not(.spot-workspace) .terminal-token-identity > img { width: 42px; height: 42px; border-radius: 10px; border-color: color-mix(in srgb, var(--mp-teal) 25%, transparent); }
+.terminal-workspace:not(.spot-workspace) .terminal-token-identity strong { font-size: 16px; color: var(--mp-ink); }
+.terminal-workspace:not(.spot-workspace) .terminal-token-identity span { max-width: 160px; }
+
+.terminal-workspace:not(.spot-workspace) .terminal-metrics { flex: 1; min-width: 0; margin-left: 6px; gap: 0; justify-content: flex-start; align-items: center; padding: 0; border: 0; background: none; }
+.terminal-workspace:not(.spot-workspace) .terminal-metrics > div { flex: 0 1 auto; min-width: 0; gap: 4px; padding: 0 18px; border-left: 1px solid rgba(87, 118, 151, .18); }
+.terminal-workspace:not(.spot-workspace) .terminal-metrics > div:first-child { border-left: 0; padding-left: 4px; }
+.terminal-workspace:not(.spot-workspace) .terminal-metrics span { font-size: 10px; color: var(--mp-ink-3); }
+.terminal-workspace:not(.spot-workspace) .terminal-metrics strong { font-size: 13.5px; font-weight: 600; color: var(--mp-ink); overflow: hidden; text-overflow: ellipsis; }
+
+/* Market cap: the headline number, with its 24h move. */
+.terminal-workspace:not(.spot-workspace) .terminal-metrics > .terminal-metric-lead { padding-right: 24px; }
+.terminal-workspace:not(.spot-workspace) .terminal-metric-lead strong { display: flex; align-items: baseline; gap: 8px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; color: var(--mp-ink); }
+.terminal-workspace:not(.spot-workspace) .terminal-metric-lead em { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.terminal-workspace:not(.spot-workspace) .terminal-metric-lead em.is-up { color: #157a5a; background: rgba(24, 142, 102, .12); }
+.terminal-workspace:not(.spot-workspace) .terminal-metric-lead em.is-down { color: #b63e4a; background: rgba(199, 65, 81, .11); }
+
+/* Bonding curve progress (tokens still on a launchpad curve). */
+.terminal-workspace:not(.spot-workspace) .terminal-metric-bonding strong { display: flex; align-items: center; gap: 8px; color: var(--mp-teal); }
+.terminal-workspace:not(.spot-workspace) .terminal-metric-bonding i { display: block; width: 56px; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--mp-teal) 16%, transparent); overflow: hidden; }
+.terminal-workspace:not(.spot-workspace) .terminal-metric-bonding i b { display: block; height: 100%; background: linear-gradient(90deg, var(--mp-teal), var(--mp-teal)); }
+
+/* Chart toolbar active states: teal like the rest of the terminal (the global pressed style is gold). */
+.terminal-workspace .trade-chart-toolbar button[aria-pressed="true"] { background-color: color-mix(in srgb, var(--mp-teal) 13%, transparent); color: var(--mp-teal); }
+
+@media (max-width: 850px) {
+  .terminal-workspace:not(.spot-workspace) .terminal-metrics { flex-basis: 100%; margin-left: 0; overflow-x: auto; }
+  .terminal-workspace:not(.spot-workspace) .terminal-metrics > div { flex: 0 0 auto; }
+}
+
+/* Right side: PnL on this token as one more header stat (no box) + icon-only share. */
+.terminal-workspace:not(.spot-workspace) .terminal-position { display: grid; gap: 4px; padding-left: 18px; border-left: 1px solid rgba(87, 118, 151, .18); }
+.terminal-workspace:not(.spot-workspace) .terminal-position span { font-size: 10px; color: var(--mp-ink-3); }
+.terminal-workspace:not(.spot-workspace) .terminal-position strong { display: flex; align-items: baseline; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--mp-teal); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.terminal-workspace:not(.spot-workspace) .terminal-position small { font-size: 10px; font-weight: 500; color: var(--mp-ink-3); }
+.terminal-workspace:not(.spot-workspace) .terminal-share { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid transparent; background: none; color: var(--mp-ink-2); cursor: pointer; }
+.terminal-workspace:not(.spot-workspace) .terminal-share:hover { border-color: color-mix(in srgb, var(--mp-teal) 30%, transparent); background: rgba(255, 255, 255, .45); color: var(--mp-teal); }
+.terminal-workspace:not(.spot-workspace) .terminal-header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-shrink: 0; }
+.terminal-workspace:not(.spot-workspace) .terminal-metrics { flex: 1 1 auto; }
+
+/* Trades / Holders tables: active tab is the teal underline only (global pressed style paints gold),
+   and Buy/Sell + their USD totals keep green/red (the generic td colour was overriding them). */
+.terminal-workspace .terminal-activity > header button[aria-pressed="true"] { background-color: transparent; }
+.terminal-workspace .terminal-activity td.terminal-up { color: var(--mp-teal); font-weight: 600; }
+.terminal-workspace .terminal-activity td.terminal-down { color: #b14660; font-weight: 600; }
+
+.terminal-workspace:not(.spot-workspace) .terminal-position.is-up strong { color: #157a5a; }
+.terminal-workspace:not(.spot-workspace) .terminal-position.is-down strong { color: #b63e4a; }
+.terminal-workspace:not(.spot-workspace) .terminal-position small { color: inherit; opacity: .8; }
+
+/* Position strip in the trade panel: Bought / Sold / Holding / PnL. */
+.terminal-position-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 10px 0 2px; padding: 8px 4px; border: 1px solid rgba(87, 118, 151, .16); border-radius: 10px; background: rgba(255, 255, 255, .32); }
+.terminal-position-strip > div { display: grid; gap: 3px; min-width: 0; padding: 0 8px; text-align: center; border-left: 1px solid rgba(87, 118, 151, .14); }
+.terminal-position-strip > div:first-child { border-left: 0; }
+.terminal-position-strip span { font-size: 9.5px; color: var(--mp-ink-3); }
+.terminal-position-strip strong { font-size: 11.5px; font-weight: 700; color: var(--mp-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.terminal-position-strip > div { padding: 0 5px; }
+.terminal-position-strip .is-up strong { color: #157a5a; }
+.terminal-position-strip .is-down strong { color: #b63e4a; }
+.terminal-position-strip small { display: block; font-size: 9.5px; font-weight: 600; opacity: .85; }

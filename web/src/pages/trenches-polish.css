@@ -1,0 +1,135 @@
+/* Trenches polish: calmer cards, data that matters first. Loaded last; scoped to the Trenches workspace. */
+
+/* Column header: live state + token count. */
+.trench-workspace .trench-column > header { gap: 8px; }
+.trench-workspace .trench-live { width: 7px; height: 7px; border-radius: 50%; background: var(--mp-teal); box-shadow: 0 0 0 0 color-mix(in srgb, var(--mp-teal) 45%, transparent); animation: trench-live-pulse 2s ease-out infinite; flex-shrink: 0; }
+.trench-workspace .trench-live.is-down { background: #c74151; animation: none; }
+.trench-workspace .trench-count { margin-right: auto; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--mp-teal) 10%, transparent); color: var(--mp-teal); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 16px; }
+@keyframes trench-live-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mp-teal) 45%, transparent); } 70% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--mp-teal) 0%, transparent); } 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mp-teal) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .trench-workspace .trench-live { animation: none; } }
+
+/* Cards: subtle surface, teal hover, no gold. */
+.trench-workspace .trench-token { border-color: rgba(87, 118, 151, .14); background: rgba(255, 255, 255, .38); transition: background .14s ease, border-color .14s ease, box-shadow .14s ease; cursor: pointer; }
+.trench-workspace .trench-token:hover { background: rgba(255, 255, 255, .62); border-color: color-mix(in srgb, var(--mp-teal) 32%, transparent); box-shadow: 0 4px 14px rgba(22, 50, 74, .07); }
+.trench-workspace .trench-token:focus-visible { outline: 2px solid var(--mp-teal); outline-offset: 1px; }
+.trench-workspace .trench-avatar { border-color: color-mix(in srgb, var(--mp-teal) 28%, transparent) !important; background: rgba(255, 255, 255, .5) !important; }
+.trench-workspace .trench-identity strong { color: var(--mp-ink); }
+
+/* Holder metrics: 0% is real data but not a signal; keep it, quietly. */
+.trench-workspace .trench-audit .holder-metric.is-zero { color: var(--mp-ink-3); background: transparent; border-color: rgba(97, 120, 147, .12); }
+.trench-workspace .trench-audit .holder-metric.is-zero b { font-weight: 500; }
+
+/* Graduating: bonding % chip in the meta line (the avatar ring already draws the progress). */
+.trench-workspace .trench-token { position: relative; } /* no overflow:hidden: metric tooltips render above the card */
+.trench-workspace .trench-bonding-chip { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--mp-teal) 12%, transparent); color: var(--mp-teal); font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Meta line (age, bonding, pair, socials) never spills over the MC/volume column on narrow columns:
+   the most important items come first, the tail fades out instead of overlapping. */
+.trench-workspace .trench-token-meta { min-width: 0; max-width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent); }
+.trench-workspace .trench-token-meta > * { flex-shrink: 0; }
+
+/* Toolbar: active network uses the same teal as the Quick Buy size. */
+.trench-workspace .trench-filters button[aria-pressed="true"] { background: color-mix(in srgb, var(--mp-teal) 12%, transparent); color: var(--mp-teal); box-shadow: inset 0 -2px 0 var(--mp-teal); }
+
+/* Live behaviour: new-card entrance, MC flash on change (no hover pause: feed never stops). */
+.trench-workspace .trench-token.is-new { animation: trench-card-in .45s cubic-bezier(.2, .8, .2, 1), trench-card-glow 1.6s ease-out; }
+@keyframes trench-card-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes trench-card-glow { 0% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--mp-teal) 55%, transparent), 0 0 14px color-mix(in srgb, var(--mp-teal) 25%, transparent); } 100% { box-shadow: none; } }
+.trench-workspace .trench-live-value { border-radius: 4px; transition: background-color .7s ease, color .7s ease; }
+.trench-workspace .trench-live-value.is-up { background: rgba(22, 163, 106, .16); color: #0f8a57; transition: none; }
+.trench-workspace .trench-live-value.is-down { background: rgba(199, 65, 81, .14); color: #b8364a; transition: none; }
+@media (prefers-reduced-motion: reduce) { .trench-workspace .trench-token.is-new { animation: none; } }
+/* Fresh launches without an image yet: coloured initial instead of an empty white tile. */
+.trench-workspace .trench-avatar-letter { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit; color: #fff; font-size: 26px; font-weight: 700; letter-spacing: 0; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); user-select: none; }
+
+/* Avatar badges: network bottom-left, launchpad bottom-right. One look for both: same size, white disc, crisp logo
+   filling the circle, white ring + soft shadow; the name shows on hover (data-tooltip). Replaces older stacked rules. */
+.trench-workspace .trench-avatar .trench-badge { position: absolute; bottom: -5px; z-index: 4; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(15, 40, 70, .28); overflow: visible; padding: 0; cursor: default; }
+.trench-workspace .trench-avatar .trench-badge-network { left: -5px; }
+.trench-workspace .trench-avatar .trench-badge-launchpad { right: -5px; }
+.trench-workspace .trench-avatar .trench-badge img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 50%; image-rendering: auto; }
+.trench-workspace .trench-avatar .trench-badge-network img { object-fit: contain; }
+.trench-workspace .trench-avatar .trench-badge[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) translateY(2px); padding: 4px 8px; border-radius: 6px; background: #16324a; color: #fff; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s, transform .12s; z-index: 20; box-shadow: 0 4px 12px rgba(15, 40, 70, .25); }
+.trench-workspace .trench-avatar .trench-badge[data-tooltip]:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+/* Contract safety badge + popover (Serialized Audit verdict). */
+.trench-workspace .trench-audit-badge { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 4px; cursor: help; vertical-align: middle; }
+.trench-workspace .trench-audit-badge.is-safe { color: var(--mp-teal); }
+.trench-workspace .trench-audit-badge.is-unsafe { color: #c74151; }
+.trench-workspace .trench-audit-pop { position: absolute; top: calc(100% + 6px); left: -8px; z-index: 30; width: 280px; display: none; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .97); border: 1px solid color-mix(in srgb, var(--mp-teal) 25%, transparent); box-shadow: 0 10px 28px rgba(15, 40, 70, .22); color: var(--mp-ink); font-size: 11.5px; font-weight: 500; line-height: 1.4; text-align: left; white-space: normal; cursor: default; }
+.trench-workspace .trench-audit-badge:hover .trench-audit-pop, .trench-workspace .trench-audit-badge:focus-within .trench-audit-pop, .trench-workspace .trench-audit-badge:focus .trench-audit-pop { display: flex; }
+.trench-workspace .trench-audit-badge.is-unsafe .trench-audit-pop { border-color: rgba(199, 65, 81, .35); }
+.trench-workspace .trench-audit-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--mp-teal); }
+.trench-workspace .is-unsafe .trench-audit-title { color: #c74151; }
+.trench-workspace .trench-audit-section { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; padding-left: 7px; border-left: 3px solid #c74151; }
+.trench-workspace .is-safe .trench-audit-section { border-left-color: var(--mp-teal); }
+.trench-workspace .trench-audit-section b { font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--mp-ink); }
+.trench-workspace .trench-audit-section em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--mp-teal); }
+.trench-workspace .is-unsafe .trench-audit-section em, .trench-workspace .trench-audit-section em.is-bad { color: #c74151; }
+.trench-workspace .trench-audit-risk { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; border-radius: 8px; background: rgba(199, 65, 81, .08); border: 1px solid rgba(199, 65, 81, .25); }
+.trench-workspace .trench-audit-risk.is-warning { background: rgba(214, 140, 30, .09); border-color: rgba(214, 140, 30, .3); }
+.trench-workspace .trench-audit-risk.is-info { background: color-mix(in srgb, var(--mp-teal) 7%, transparent); border-color: color-mix(in srgb, var(--mp-teal) 22%, transparent); }
+.trench-workspace .trench-audit-risk b { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #b8364a; }
+.trench-workspace .trench-audit-risk.is-warning b { color: #a2650f; }
+.trench-workspace .trench-audit-risk.is-info b { color: var(--mp-teal); }
+.trench-workspace .trench-audit-risk b em { font-style: normal; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+.trench-workspace .trench-audit-mitigated { display: flex; align-items: center; gap: 5px; color: var(--mp-teal); font-size: 11px; }
+.trench-workspace .trench-audit-source { align-self: flex-end; color: var(--mp-ink-3); font-size: 10px; }
+
+/* TX cell like BasedBot: total trades + thin buy/sell ratio bar (green buys, red sells). */
+.trench-workspace .trench-txbar { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 3px; font-size: 11px; color: var(--mp-ink-2); }
+.trench-workspace .trench-txbar small { font-size: 10px; color: var(--mp-ink-3); }
+.trench-workspace .trench-txbar b { font-weight: 700; color: var(--mp-ink); font-variant-numeric: tabular-nums; }
+.trench-workspace .trench-txbar i { display: inline-flex; width: 34px; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(97, 120, 147, .18); }
+.trench-workspace .trench-txbar i .is-buy { background: #1f9d6a; }
+.trench-workspace .trench-txbar i .is-sell { background: #d24b5a; }
+/* DEX Paid cell in the stats grid: green "Paid", red "No", grey "—" while unknown. */
+.trench-workspace .trench-audit .trench-paid-cell { gap: 3px; }
+.trench-workspace .trench-audit .trench-paid-cell img { width: 11px; height: 11px; border-radius: 3px; }
+.trench-workspace .trench-audit .trench-paid-cell.is-paid { color: #17845a; border-color: rgba(31, 157, 106, .3); background: rgba(31, 157, 106, .08); }
+.trench-workspace .trench-audit .trench-paid-cell.is-unpaid { color: #c74151; border-color: rgba(199, 65, 81, .25); background: rgba(199, 65, 81, .06); }
+/* Launchpad badge without a logo file: initial on the same white disc. */
+.trench-workspace .trench-badge .trench-badge-letter { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--mp-teal), var(--mp-teal)); color: #fff; font-size: 11px; font-weight: 800; }
+/* 7 cells (holders, insiders, dev, top 10, snipers, bundlers, DEX paid) in two rows: 4 columns, using the free
+   space left of the Quick Buy button. */
+.trench-workspace .trench-token .trench-audit { grid-template-columns: repeat(4, 46px); column-gap: 3px; }
+.trench-workspace .trench-token .trench-audit .holder-metric { padding-left: 3px; padding-right: 3px; }
+/* Hovering the network / launchpad badge shows that badge's name ("Bankr · Uniswap V4"), not the avatar's bonding
+   tooltip, on every network. */
+.trench-workspace .trench-avatar:has(.trench-badge:hover)::after { visibility: hidden !important; opacity: 0 !important; }
+.trench-workspace .trench-avatar .trench-badge[data-tooltip] { z-index: 6; }
+.trench-workspace .trench-avatar .trench-badge[data-tooltip]::after { z-index: 120; white-space: nowrap; }
+.trench-workspace .trench-avatar .trench-badge[data-tooltip]:hover { z-index: 7; }
+/* The bonding ring overlays the whole avatar; it must not catch the pointer, or the badges never get hovered. */
+.trench-workspace .trench-avatar .trench-curve-ring { pointer-events: none; }
+/* index.css makes every avatar child pointer-transparent (avatar zoom on click); the two badges must still be hoverable. */
+.trench-workspace .trench-avatar > .trench-badge { pointer-events: auto; }
+
+/* Launchpad badge that opens the token on its launchpad */
+.trench-workspace .trench-avatar a.trench-badge-launchpad.is-link { cursor: pointer; }
+
+/* Avatar hover preview (full image + similar tokens) */
+.token-preview { position: fixed; z-index: 1000; width: 260px; padding: 8px; border-radius: 12px; background: #15171c; border: 1px solid #2a2e37; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); color: #e8eaf0; animation: token-preview-in .12s ease-out; }
+@keyframes token-preview-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.token-preview-image { width: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #0d0f13; display: flex; align-items: center; justify-content: center; }
+.token-preview-image { position: relative; }
+.token-preview-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.token-preview-image .token-preview-thumbnail { image-rendering: auto; filter: saturate(1.02); }
+.token-preview-image .token-preview-full { opacity: 0; transition: opacity .15s ease; }
+.token-preview-image .token-preview-full.is-loaded { opacity: 1; }
+.token-preview-letter { font-size: 72px; font-weight: 700; color: var(--mp-ink-3); }
+.token-preview-similar { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.token-preview-similar > span { font-size: 11px; color: var(--mp-ink-3); }
+.token-preview-similar button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px; border-radius: 8px; border: 1px solid #262a33; background: #1b1e25; color: inherit; text-align: left; cursor: pointer; }
+.token-preview-similar button:hover { background: #222631; border-color: #3a4050; }
+.token-preview-thumb { width: 32px; height: 32px; flex-shrink: 0; border-radius: 6px; overflow: hidden; background: #0d0f13; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--mp-ink-3); }
+.token-preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.token-preview-name { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.token-preview-name b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.token-preview-name small { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--mp-ink-3); }
+.token-preview-name small img { width: 11px; height: 11px; border-radius: 50%; }
+.token-preview-similar em { font-style: normal; font-size: 11px; color: #34d399; }
+
+/* Network badge sits at the avatar's left edge: its tooltip opens to the right so the column edge never clips it. */
+.trench-workspace .trench-avatar .trench-badge-network[data-tooltip]::after { left: -2px; transform: translateY(2px); }
+.trench-workspace .trench-avatar .trench-badge-network[data-tooltip]:hover::after { transform: translateY(0); }

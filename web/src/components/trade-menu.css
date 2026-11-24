@@ -1,0 +1,2 @@
+.trade-nav-flyout a{display:flex;align-items:center;gap:10px;min-height:35px;box-sizing:border-box}.trade-nav-flyout a svg{flex-shrink:0;stroke-width:1.75}.trade-nav-flyout{background:#d9e9f4f5;border-color:#7c9db849;box-shadow:0 8px 24px #294d681a;padding:6px}.trade-nav-bottom>summary>svg:first-child{width:13px;height:13px}.trade-nav-menu>summary:focus-visible,.trade-nav-flyout a:focus-visible{outline:2px solid var(--mp-teal);outline-offset:2px}
+.trench-toolbar .trench-filters{margin-left:0}.trench-toolbar .trench-search{margin-left:auto}

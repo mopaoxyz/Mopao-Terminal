@@ -1,0 +1,49 @@
+/* Reclaim SOL modal — same glass family as the bridge console. */
+.rs-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(22,50,74,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.rs-sheet{display:flex;flex-direction:column;width:min(440px,100%);max-height:min(640px,calc(100vh - 32px));border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(240,246,253,.97);box-shadow:0 24px 60px rgba(30,60,95,.28);color:var(--mp-ink);overflow:hidden}
+.rs-sheet>header{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 14px}
+.rs-sheet>header>div{flex:1;display:flex;flex-direction:column;gap:3px}
+.rs-sheet>header strong{font-size:16px;font-weight:700}
+.rs-sheet>header small{font-size:12px;color:var(--mp-ink-2)}
+.rs-sheet>header button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--mp-ink-3);cursor:pointer}
+.rs-sheet>header button:hover{background:rgba(110,145,170,.15)}
+.rs-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb, var(--mp-teal) 13%, transparent);color:var(--mp-teal);flex-shrink:0}
+.rs-list{flex:1;margin:0;padding:0 10px;list-style:none;overflow-y:auto}
+.rs-list li{list-style:none}
+.rs-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;border:0;border-radius:10px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rs-row:hover{background:rgba(255,255,255,.6)}
+.rs-row.is-on{background:color-mix(in srgb, var(--mp-teal) 8%, transparent)}
+.rs-row:focus-visible{outline:2px solid var(--mp-teal);outline-offset:1px}
+.rs-check{display:grid;place-items:center;flex-shrink:0;width:18px;height:18px;border:1.5px solid #9fb2c1;border-radius:6px;background:#fff;color:#fff;transition:background .12s ease,border-color .12s ease}
+.rs-row.is-on .rs-check{background:var(--mp-teal);border-color:var(--mp-teal)}
+.rs-token{flex-shrink:0;width:28px;height:28px}
+.rs-token img,.rs-token b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px rgba(30,60,90,.12)}
+.rs-token b{background:#1f4f72;color:#fff;font-size:10px}
+.rs-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rs-main strong{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-main small{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--mp-ink-3)}
+.rs-amount{font-size:12.5px;font-weight:650;color:var(--mp-teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rs-empty{margin:0;padding:6px 18px 18px;font-size:13px;color:var(--mp-ink-2)}
+.rs-warn{display:flex;align-items:center;gap:6px;margin:8px 18px 0;padding:8px 10px;border-radius:10px;background:rgba(192,138,30,.12);color:#8a6312;font-size:12px}
+.rs-error{margin:8px 18px 0;padding:8px 10px;border-radius:10px;background:rgba(194,86,108,.1);color:#a8445a;font-size:12px}
+.rs-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 18px;margin-top:8px;border-top:1px solid rgba(110,145,170,.18)}
+.rs-foot>span{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mp-ink-2)}
+.rs-foot b{color:var(--mp-ink);font-size:15px;font-variant-numeric:tabular-nums}
+.rs-foot small{font-size:11px;color:var(--mp-ink-3)}
+.rs-cta{min-height:42px;padding:0 18px;border:0;border-radius:11px;background:var(--mp-teal);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb, var(--mp-teal) 25%, transparent)}
+.rs-cta:hover:not(:disabled){background:var(--mp-teal)}
+.rs-cta:disabled{background:#dbe5ef;color:var(--mp-ink-3);box-shadow:none;cursor:not-allowed}
+.rs-done{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 18px 20px;text-align:center}
+.rs-done-mark{display:grid;place-items:center;width:44px;height:44px;margin-bottom:4px;border-radius:50%;background:var(--mp-teal);color:#fff}
+.rs-done strong{font-size:17px}
+.rs-done small{font-size:12.5px;color:var(--mp-ink-2)}
+.rs-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 10px}
+.rs-links a{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mp-ink-2);text-decoration:none}
+.rs-links a:hover{text-decoration:underline}
+.rs-done .rs-cta{width:100%}
+/* Entry point in the Portfolio balance card: one quiet line, not a second call to action. */
+.rs-trigger{display:flex;align-items:center;gap:6px;width:100%;margin-top:10px;padding:2px 0;border:0;background:none;color:var(--mp-ink-2);font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.rs-trigger svg{color:var(--mp-teal);flex-shrink:0}
+.rs-trigger span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.rs-trigger b{flex-shrink:0;color:var(--mp-teal);font-weight:650}
+.rs-trigger:hover b{text-decoration:underline}

@@ -1,0 +1,33 @@
+/* Spot/Trade order panel + trades table polish: clearer units, stronger contrast, own trades. */
+.terminal-order{
+  --ui-ink:#16324a;--ui-ink-2:#3d5a72;--ui-ink-3:#5f7c92;--ui-accent:var(--mp-teal);
+  background:rgba(224,237,247,.86)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.terminal-order .trade-balance-row label,.terminal-order .trade-balance-row span,
+.terminal-order .spot-order-settings summary,.terminal-order .terminal-execution-tabs{color:var(--ui-ink-2)}
+.terminal-order .trade-balance-row b{color:var(--ui-ink);font-weight:600}
+.terminal-order .spot-order-settings summary{font-weight:600}
+
+/* Payment selector shows its symbol, not just a logo. */
+.pay-from-trigger{gap:5px}
+.pay-from-symbol{font-size:12px;font-weight:600;color:var(--ui-ink,var(--mp-ink))}
+
+/* Quick amounts carry their unit. */
+.terminal-amount-presets button small{margin-left:3px;font-size:9px;font-weight:500;opacity:.6}
+
+/* Wallet row: readable, Deposit as a real action. */
+.terminal-order .trade-wallet{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 8px;font-family:inherit!important;font-size:11.5px;color:var(--ui-ink-2)}
+.terminal-order .trade-wallet>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.terminal-order .trade-wallet>span svg{color:var(--ui-ink-3);flex-shrink:0}
+.terminal-order .trade-wallet b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;color:var(--ui-ink)}
+.terminal-order .trade-wallet a{flex-shrink:0;padding:3px 9px;border-radius:999px;background:color-mix(in srgb, var(--mp-teal) 12%, transparent);color:var(--ui-accent);font-size:11px;font-weight:600;text-decoration:none}
+.terminal-order .trade-wallet a:hover{background:color-mix(in srgb, var(--mp-teal) 20%, transparent)}
+
+/* Trades table: numbers right-aligned, own trades marked. */
+.terminal-activity th,.terminal-activity td{color:var(--ui-ink,var(--mp-ink))}
+.terminal-activity th{color:var(--mp-ink-2);font-weight:600}
+.terminal-activity table th:nth-child(n+3):nth-child(-n+5),
+.terminal-activity table td:nth-child(n+3):nth-child(-n+5){text-align:right;font-variant-numeric:tabular-nums}
+.terminal-activity tr.is-own td{background:color-mix(in srgb, var(--mp-teal) 7.5%, transparent)}
+.terminal-activity tr.is-own td:first-child{box-shadow:inset 3px 0 0 var(--mp-teal)}
+.trade-you{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:4px;background:var(--mp-teal);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px}

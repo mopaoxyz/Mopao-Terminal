@@ -1,0 +1,13 @@
+export const SOLANA: '501';
+export const EVM_NATIVE: string;
+export type EvmChainInfo = {key: string; name: string; native: string; wrapped: string; gecko: string; dexscreener: string; goplus: string; rpc: (env: Record<string, string | undefined>) => string};
+export const EVM_CHAINS: Record<string, EvmChainInfo>;
+export const TRADE_CHAINS: string[];
+export function isEvm(chain: string): boolean;
+export function isTradeChain(chain: string): boolean;
+export function validAddress(chain: string, value: unknown): boolean;
+export function addressKey(chain: string, value: string): string;
+export function sameAddress(chain: string, a: string, b: string): boolean;
+export function dexscreenerNetwork(chain: string): string;
+export function geckoNetwork(chain: string): string;
+export function feeRecipientKey(chain: string): 'bsc' | 'solana';

@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.cache/
+
+.dev.vars
+.dev.vars.*
+.wrangler/
+cloudflare-dist/
+
+# Private AI handoff notes
+docs/HANDOFF*.md
+
+# Local-only artifacts
+graphify-out/
+marketing/**/renders/
+marketing/**/node_modules/
+marketing/**/recordings/
+*.mp4
+*.mov
+.codex/
+.logs/

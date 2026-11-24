@@ -1,0 +1,36 @@
+/* Spot table: denser rows (terminal density), 1h sub-change, unusual-volume flag, quick-buy column. */
+.markets-table-wrap tbody tr{height:54px!important}
+.markets-table-wrap td{padding:8px 16px!important}
+.markets-table-wrap .market-avatar{width:32px!important;height:32px!important;border-radius:50%!important;overflow:hidden}
+.markets-table-wrap .market-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.markets-table-wrap .market-identity small{font-size:11px}
+.market-sub{display:block;margin-top:2px;font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mp-ink-3)}
+.market-sub.market-up{color:var(--mp-teal);background:none!important}
+.market-sub.market-down{color:#b0465d;background:none!important}
+.market-vol-warn{margin-right:5px;color:#c08a1e;font-size:11px;cursor:help}
+.markets-table-wrap th.market-quick,.markets-table-wrap td.market-quick{width:92px;text-align:right}
+
+/* Spot curation note: tells users the list is filtered (a plus vs raw volume lists). */
+.markets-curated{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb, var(--mp-teal) 10%, transparent);color:var(--mp-teal);font-weight:600;cursor:help;white-space:nowrap}
+/* Risk-checked badge sits beside the Spot title like a verification mark. */
+.markets-title{display:flex;align-items:center;gap:10px}
+.markets-title .markets-curated{height:24px;padding:0 10px 0 8px;gap:5px;font-size:11.5px;border:1px solid color-mix(in srgb, var(--mp-teal) 28%, transparent);background:linear-gradient(135deg,color-mix(in srgb, var(--mp-teal) 16%, transparent),color-mix(in srgb, var(--mp-teal) 8%, transparent));box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.markets-title .markets-curated svg{color:var(--mp-teal)}
+.markets-title .markets-curated[data-tooltip]::after{left:0;transform:none;white-space:nowrap}
+.markets-title .markets-curated{cursor:default}
+
+/* Hot (movers) view: buy/sell pressure bar under Buys / Sells. */
+.market-pressure{display:block;width:72px;height:4px;margin:5px 0 0 auto;border-radius:999px;background:rgba(199,65,81,.45);overflow:hidden}
+.market-pressure b{display:block;height:100%;background:#1f9a74;border-radius:inherit}
+
+
+/* Pool source: DEX logo on the avatar's bottom-right corner (chain badge keeps its corner), like Trenches launchpad badges. */
+.market-avatar{position:relative}
+.market-avatar{overflow:visible!important}
+.market-avatar>.market-token-image,.market-avatar>span{border-radius:50%;overflow:hidden}
+/* Notch style: the whole logo sits inside a small white disc (no cropping of square icons), and a ring in the
+   row's background colour makes it read as a clean cut-out of the avatar corner. */
+.market-dex-badge{position:absolute;z-index:2;right:-2px;bottom:-2px;width:14px!important;height:14px!important;padding:1.5px;box-sizing:border-box;border:0;border-radius:50%;background:#fff;object-fit:contain;box-shadow:0 0 0 2px #d6e5f1}
+tr:hover .market-dex-badge{box-shadow:0 0 0 2px #dbe9f4}
+/* DefiLlama icons are already round: fill the disc (no padding) at 16px so marks like the Uniswap unicorn stay legible. */
+.market-avatar img.market-dex-badge{width:16px!important;height:16px!important;right:-3px;bottom:-3px;object-fit:cover!important;padding:0!important;background:#fff!important;border-radius:50%!important}

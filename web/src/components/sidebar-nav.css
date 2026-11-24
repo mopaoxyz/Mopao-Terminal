@@ -1,0 +1,76 @@
+/* Desktop sidebar navigation. Single source of truth for .side-nav styles. */
+.mopao-side .side-nav {
+  --nav-ink: #4b6880;
+  --nav-ink-strong: #1f3b52;
+  --nav-muted: #7d95a8;
+  --nav-accent: var(--mp-teal);
+  --nav-accent-bg: color-mix(in srgb, var(--mp-teal) 13%, transparent);
+  --nav-hover-bg: rgba(255, 255, 255, .32);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.side-nav-group { display: flex; flex-direction: column; gap: 2px; }
+
+.side-nav-label {
+  padding: 0 12px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--nav-muted);
+}
+
+.side-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--nav-ink);
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.side-nav-link svg { flex-shrink: 0; width: 17px; height: 17px; color: var(--nav-muted); transition: color .15s ease; }
+.side-nav-link:hover { background: var(--nav-hover-bg); color: var(--nav-ink-strong); }
+.side-nav-link:hover svg { color: var(--nav-ink); }
+
+.side-nav-link.is-active { background: var(--nav-accent-bg); color: var(--nav-accent); font-weight: 600; }
+.side-nav-link.is-active svg { color: var(--nav-accent); }
+.side-nav-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--nav-accent);
+}
+
+.side-nav-link:focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 1px; }
+
+.mopao-side > a { margin-bottom: 28px !important; }
+.mopao-sidebar-toggle { right: 12px !important; top: 12px !important; }
+
+/* Collapsed rail: icons only, group labels become short dividers. */
+.mopao-app[data-sidebar="collapsed"] .side-nav { gap: 10px; }
+.mopao-app[data-sidebar="collapsed"] .side-nav-label { display: flex; justify-content: center; padding: 0 0 8px; }
+.mopao-app[data-sidebar="collapsed"] .side-nav-label span { width: 18px; height: 1px; background: rgba(110, 140, 165, .3); }
+.mopao-app[data-sidebar="collapsed"] .side-nav-group:first-child .side-nav-label { display: none; }
+.mopao-app[data-sidebar="collapsed"] .side-nav-link { justify-content: center; padding: 0; min-height: 40px; }
+.mopao-app[data-sidebar="collapsed"] .side-nav-link > span { display: none; }
+.mopao-app[data-sidebar="collapsed"] .side-nav-link.is-active::before { left: -7px; }
+
+/* Keep the sidebar identical on every route (older Trenches-only rules shrank it). */
+:root .mopao-app[data-route] .mopao-side .side-nav{gap:18px}
+:root .mopao-app[data-route][data-sidebar="collapsed"] .mopao-side .side-nav{gap:10px}
+@media(min-width:1200px){
+  :root .mopao-app[data-route="/trenches"][data-sidebar="expanded"] .mopao-side{top:10px!important;bottom:10px!important;padding:44px 16px 26px!important}
+}

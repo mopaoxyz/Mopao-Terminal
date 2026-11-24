@@ -1,0 +1,154 @@
+/* Phone polish: small overrides loaded after every other stylesheet (last import in main.tsx), phones only.
+   Kept in its own file so the larger phone layout (components/terminal-mobile.css) stays untouched. */
+@media (max-width: 760px) {
+  /* The page must never be wider than the screen or slide sideways: something inside is ~540px wide, which let a tap or swipe nudge the whole page left. */
+  html, body { max-width: 100%; overflow-x: clip !important; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+  html:root body .mopao-app { max-width: 100%; overflow-x: clip; }
+  /* Readability: secondary text, small labels and the +/- percentages were ~3:1 on the cream (Light) and ~4.3:1 on the
+     purple (Dark). Phones are read in daylight at arm's length, so these go to >= 4.5:1 (WCAG AA) while keeping the same hues.
+     Desktop is untouched. */
+  :root[data-theme="light"] { --mp-ink-3: #84634a; --mp-up: #117a3a; --mp-down: #bd302b; }
+  :root[data-theme="dark"] { --mp-ink-3: #a395bf; }
+  :root[data-theme="light"] .home-panel > header a { color: #b04713; }
+  :root[data-theme="light"] .trench-count { color: #a34a12; }
+  :root[data-theme="light"] .terminal-workspace button[aria-selected="true"] { color: #b04713; }
+
+  /* Bridge: one frame, two even boxes, and the swap button straddling the gap between them. The form used to sit in its own
+     square frame inside the rounded page card, and the swap button floated inside the "You send" box over the % chips. */
+  :root[data-theme] body .mopao-app[data-route="/bridge"] .bx { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  :root[data-theme] body .mopao-app[data-route="/bridge"] .bx-stack { gap: 0 !important; }
+  :root[data-theme] body .mopao-app[data-route="/bridge"] .bx-stack > .bx-flip { position: relative !important; inset: auto !important; align-self: center; width: 38px !important; height: 38px !important; margin: -14px 0 !important; z-index: 3; border-width: 2px !important; border-radius: 12px !important; }
+  :root[data-theme] body .mopao-app[data-route="/bridge"] .bx-stack > .bx-box:first-child { padding-bottom: 26px !important; }
+  :root[data-theme] body .mopao-app[data-route="/bridge"] .bx-stack > .bx-flip + .bx-box { padding-top: 26px !important; }
+
+  /* Tap targets: tiny icon controls keep their look but get a thumb-sized hit area (an invisible 40 px square;
+     30 px for the side-by-side social icons so neighbours do not overlap). */
+  .trench-filter-trigger, .trench-copy-inline, .home-panel > header a { position: relative; }
+  .trench-filter-trigger::after, .trench-copy-inline::after, .trench-badge-launchpad.is-link::after, .trench-socials a::after, .home-panel > header a::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%);
+  }
+  .trench-socials a::after { width: 30px; height: 30px; }
+  .trench-copy-inline::after { width: 28px; height: 28px; } /* sits next to the token name, which opens the token */
+  .trench-badge-launchpad.is-link::after { width: 32px; height: 32px; }
+  .home-panel > header a::after { width: 100%; min-width: 48px; height: 40px; }
+  /* DARK PHONES: one "active" language for every selected control, designed for Dark (not a copy of Light's grey).
+       lift  = lavender-tinted fill rgba(168,140,255,.16) + 1 px lavender edge, with white text
+       line  = the 2 px pink indicator under a tab; pink is otherwise kept for actions (Quick Buy, CTAs)
+     The old active state stacked a neon glow, a 2 px inset "lip" (it curved along the bottom of rounded chips) and a pink fill, and each
+     control kept its own variant, so chips, tabs and the bottom nav never matched. */
+  :root[data-theme="dark"] body .mopao-app :is(
+    .phone-chain-grid button, .markets-network-tabs button, .home-networks button, .chart-timeframes button, .chart-style-tools button,
+    .chart-metric-tools button, .trade-profile-tabs button, .execution-options button, .home-period-tabs button,
+    .home-intel-tabs button
+  ):is([aria-pressed="true"], [aria-selected="true"]) {
+    background: rgba(168, 140, 255, .16) !important;
+    color: var(--mp-ink) !important;
+    box-shadow: none !important;
+    outline: 1px solid rgba(168, 140, 255, .38);
+    outline-offset: -1px;
+  }
+  /* Underline tabs: no fill, white text, the single pink 2 px line stays. */
+  :root[data-theme="dark"] body .mopao-app :is(.trench-phone-stages button, .market-view-phone, .spot-order-types button, .terminal-phone-panes button)[aria-pressed="true"],
+  :root[data-theme="dark"] body .mopao-app :is(.spot-order-types button)[aria-selected="true"],
+  :root[data-theme="dark"] body .mopao-app .terminal-workspace button[aria-selected="true"]:not(:is(.chart-timeframes, .chart-style-tools, .chart-metric-tools, .trade-profile-tabs, .execution-options) *) {
+    background: transparent !important;
+    color: var(--mp-ink) !important;
+    box-shadow: none !important;
+    outline: 0;
+  }
+  /* The Chart / Activity underline is drawn in the text colour; keep it the same pink line as every other tab. */
+  :root[data-theme="dark"] body .mopao-app .terminal-phone-panes button[aria-pressed="true"]::after { background: var(--mp-accent) !important; }
+  /* Bottom nav: the active item is pink text + icon with the small top line, no filled block (the clean structure Light uses). */
+  html:root[data-theme="dark"] body .mopao-phone-nav a[aria-current="page"],
+  html:root[data-theme="dark"] body .mopao-app :is(.terminal-bottom-links, .portfolio-bottom-links, .home-bottom-nav) > a[aria-current="page"] {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: 0;
+    color: var(--mp-accent) !important;
+    font-weight: 700;
+  }
+  /* Token header: flat card surface instead of a purple-pink gradient (Light stays flat and clean). */
+  :root[data-theme="dark"] body .mopao-app .terminal-tokenbar, :root[data-theme="dark"] body .mopao-app .terminal-tokenbar.spot-trade-header { background: var(--mp-surface) !important; }
+
+  /* DARK PHONES, calmer palette: near-black base, flat one-step-lighter cards, hairline borders, no purple art or glow.
+     Pink is kept for the one primary action (Quick Buy / CTAs) and the active indicator (tab line, nav); icons and links go neutral. */
+  :root[data-theme="dark"] {
+    --mp-bg: #0d0b14; --mp-bg-img: none;
+    --mp-surface: #15121f; --mp-surface-2: #1c1829; --mp-surface-3: #252036;
+    --mp-card: #181422; --mp-card-hover: #211c30;
+    --mp-line: #2a2438; --mp-line-2: #3b3453;
+    --mp-ink: #f6f2fb; --mp-ink-2: #c8c0d6; --mp-ink-3: #a59db8;
+    --mp-shadow: none; --mp-shadow-hover: none;
+  }
+  :root[data-theme="dark"] body .mopao-app .home-panel { background: var(--mp-card) !important; border-color: var(--mp-line) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  :root[data-theme="dark"] body .mopao-app .home-section-title > svg { color: var(--mp-ink-2) !important; }
+  :root[data-theme="dark"] body .mopao-app .home-panel > header a { color: var(--mp-ink-2) !important; }
+  html:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading { background: var(--mp-card) !important; background-image: none !important; border-color: var(--mp-line) !important; box-shadow: none !important; }
+  html:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"],
+  html:root[data-theme="dark"] body :is(.phone-chain-grid, .markets-network-tabs) button[aria-pressed="true"],
+  html:root[data-theme="dark"] body :is(.phone-chain-grid, .markets-network-tabs) button[aria-pressed="true"] * { color: var(--mp-ink) !important; }
+  html:root[data-theme="dark"] body .mopao-app .bridge-phone-switch button[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
+  html:root[data-theme="dark"] body .mopao-app .bridge-phone-switch { background: var(--mp-surface) !important; box-shadow: none !important; }
+  html:root[data-theme="dark"] body .mopao-app .bx-flip, html:root[data-theme="dark"] body .mopao-app .bx-pageicon { color: var(--mp-ink-2) !important; border-color: var(--mp-line-2) !important; }
+  /* Nav: the active item had a rounded 2 px border that curved down its sides (looked like a bracket). Now: flat, equal items and one short straight pink line on the nav's top edge. */
+  html:root[data-theme="dark"] body .mopao-phone-nav { background: var(--mp-bg) !important; border-top: 1px solid var(--mp-line) !important; box-shadow: none !important; }
+  html:root[data-theme="dark"] body .mopao-phone-nav a { position: relative; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--mp-ink-2) !important; gap: 4px !important; padding-left: 2px !important; padding-right: 2px !important; }
+  html:root[data-theme="dark"] body .mopao-phone-nav a[aria-current="page"] { border: 0 !important; color: var(--mp-ink) !important; }
+  html:root[data-theme="dark"] body .mopao-phone-nav a[aria-current="page"] :is(svg, span) { color: var(--mp-ink) !important; }
+  html:root[data-theme="dark"] body .mopao-phone-nav a[aria-current="page"]::before { content: ""; position: absolute; top: -5px; left: 22%; right: 22%; height: 2px; border-radius: 2px; background: var(--mp-accent); }
+  /* Trenches card stat cells: quiet flat tiles instead of a grid of outlined boxes. */
+  html:root[data-theme="dark"] body .mopao-app .trench-audit .holder-metric, html:root[data-theme="dark"] body .mopao-app .trench-audit > * { border-color: transparent !important; background: var(--mp-surface-2) !important; box-shadow: none !important; }
+  /* The 4th column of stat tiles ran under the $ quick-buy button; four narrower tiles end before it. */
+  html:root[data-theme="dark"] body .mopao-app .trench-audit, html:root[data-theme="light"] body .mopao-app .trench-audit { grid-template-columns: repeat(4, 42px) !important; gap: 3px !important; width: max-content !important; max-width: 100%; }
+  html:root[data-theme] body .mopao-app .trench-audit .holder-metric { min-width: 0; gap: 2px !important; padding-left: 2px !important; padding-right: 2px !important; overflow: visible; letter-spacing: -.2px; }
+  html:root[data-theme] body .mopao-app .trench-audit .holder-metric svg { width: 10px !important; height: 10px !important; flex: none; }
+  html:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; border-color: transparent !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
+  /* Header logo in Dark on phones: the same 3D lockup as Light (transparent file), instead of the CSS bao + text. */
+  html:root[data-theme="dark"] body .mopao-logo-full-dark { display: block !important; height: 37px; width: 93px; max-width: none; margin-left: -8px; object-fit: contain; }
+  html:root[data-theme="dark"] body .mopao-logo-compact { display: none !important; }
+  html:root[data-theme="dark"] body .mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-full-dark { display: none !important; }
+  html:root[data-theme="dark"] body .mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-compact { display: inline-flex !important; }
+  /* Sign-in sheet in Dark: it still used the old purple gradient; same flat near-black surfaces as the rest. */
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog div { background-image: none !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog { --privy-color-background: #15121f; --privy-color-background-2: #1c1829; --privy-color-background-3: #252036; --privy-color-foreground: #f6f2fb; --privy-color-foreground-2: #c8c0d6; --privy-color-foreground-3: #a59db8; --privy-color-accent: #6b6482; --privy-color-accent-dark: #55506b; --privy-color-accent-light: #252036; background: #15121f !important; border-color: #2a2438 !important; box-shadow: none !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog h3 { color: #f6f2fb !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog p { color: #c8c0d6 !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button:not([aria-label="close modal"]) { background: #1c1829 !important; border-color: #3b3453 !important; color: #f6f2fb !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button:not([aria-label="close modal"]):hover { background: #252036 !important; border-color: #3b3453 !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button[aria-label="close modal"] { background: #252036 !important; color: #c8c0d6 !important; }
+  /* Portfolio: three boxes felt heavy. The balance and the performance stats now read as ONE summary card (no duplicate empty state, stats as a compact row), then the asset list. */
+  html:root[data-theme] body .mopao-app .vault-overview { gap: 0 !important; min-height: 0 !important; }
+  html:root[data-theme] body .mopao-app .vault-balance-panel { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; border-bottom: 0 !important; padding-bottom: 16px !important; }
+  html:root[data-theme] body .mopao-app .vault-pnl-panel { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; background: var(--mp-card) !important; border-top: 1px solid var(--mp-line) !important; order: 2 !important; margin-top: -14px; }
+  html:root[data-theme] body .mopao-app .portfolio-v3 .vault-lower, html:root[data-theme] body .mopao-app .vault-lower { order: 3 !important; }
+  html:root[data-theme] body .mopao-app .vault-pnl-empty { display: none !important; }
+  html:root[data-theme] body .mopao-app .vault-pnl-panel > header { padding: 12px 16px 0 !important; }
+  html:root[data-theme] body .mopao-app .vault-pnl-panel > header > div > span { display: none; }
+  html:root[data-theme] body .mopao-app .vault-pnl-panel > header strong { font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: var(--mp-ink-2) !important; }
+  html:root[data-theme] body .mopao-app .vault-performance-strip { border-top: 0 !important; background: transparent !important; padding: 10px 8px 14px !important; }
+  html:root[data-theme] body .mopao-app .vault-performance-strip > div { flex-direction: column; align-items: flex-start; gap: 3px; padding: 0 8px !important; min-width: 0; }
+  html:root[data-theme] body .mopao-app .vault-performance-strip strong { font-size: 15px; font-weight: 600; }
+  html:root[data-theme="dark"] body .mopao-app .vault-balance-panel { background: var(--mp-card) !important; border-color: var(--mp-line) !important; box-shadow: none !important; }
+  html:root[data-theme="dark"] body .mopao-app .vault-pnl-panel { border-color: var(--mp-line) !important; box-shadow: none !important; }
+  /* Portfolio refinement: tiles instead of divider lines, a quieter caption under the balance, a slimmer Sign In, three equal stat tiles. */
+  html:root[data-theme] body .mopao-app .vault-balance-caption { font-size: 12px !important; font-weight: 500 !important; color: var(--mp-ink-3) !important; margin-top: 2px !important; }
+  html:root[data-theme] body .mopao-app .vault-profit-pair { gap: 8px !important; border: 0 !important; margin-top: 14px !important; }
+  html:root[data-theme] body .mopao-app .vault-profit-pair > div { background: var(--mp-surface-2) !important; border: 1px solid var(--mp-line) !important; border-radius: 12px !important; padding: 11px 12px !important; min-width: 0; }
+  html:root[data-theme] body .mopao-app .vault-fund-button { min-height: 46px !important; border-radius: 12px !important; box-shadow: none !important; margin-top: 14px !important; }
+  html:root[data-theme] body .mopao-app .vault-performance-strip { gap: 8px !important; padding: 10px 14px 16px !important; border: 0 !important; box-shadow: none !important; background: transparent !important; outline: 0 !important; }
+  html:root[data-theme] body .mopao-app .vault-performance-strip > div { background: var(--mp-surface-2) !important; border: 1px solid var(--mp-line) !important; border-left: 1px solid var(--mp-line) !important; border-radius: 12px !important; padding: 10px 10px !important; }
+  html:root[data-theme] body .mopao-app .vault-performance-strip span { font-size: 10px !important; white-space: nowrap; }
+  /* Portfolio list: it had its own 400px scroll box, which traps the thumb once there are many coins. It now flows with the page (sideways scroll stays for wide rows). */
+  html:root[data-theme] body .mopao-app .vault-table-wrap { max-height: none !important; overflow-y: visible !important; height: auto !important; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  /* Language picker (About): the selected language was a pink block; same lavender active state as the chips. */
+  html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
+  html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] :is(span, svg) { color: var(--mp-ink) !important; }
+  /* The page wrapper kept a pale 45% border from the old light-blue theme: that was the white hairline across the top of every screen. */
+  html:root[data-theme="dark"] body .mopao-app .page-canvas { border-color: var(--mp-line) !important; }
+
+  /* Scrolling: a short list that scrolls inside the page traps the thumb (the page stops moving while the finger is on it). On phones these lists
+     flow into the page instead, so one swipe scrolls everything. */
+  .home-ranking-list { height: auto !important; overflow: visible !important; padding-right: 0 !important; scrollbar-gutter: auto !important; }
+  /* No grey flash on tap: the pressed states already show feedback. */
+  a, button, [role="button"], [role="tab"] { -webkit-tap-highlight-color: transparent; }
+}

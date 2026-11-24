@@ -1,0 +1,5 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {mopaoCandleEvidence} from "../src/agent/mopao-candles";
+test("reads terminal contract candles and computes only closed real bars",async()=>{const old=fetch;let url='';const now=Date.now(),address='0x'+'a'.repeat(40);globalThis.fetch=async value=>{url=String(value);return Response.json({candles:[[String(now-900000),'10','14','9','12','1','100'],[String(now-600000),'12','15','11','14','1','150'],[String(now),'14','99','1','90','1','200']]});};try{const result=await mopaoCandleEvidence({chain:'bsc',address,interval:'5m'});assert.match(url,/3102\/api\/trenches\/candles/);assert.match(url,/chain=56/);assert.equal(result.evidence.available,true);if(result.evidence.available){assert.equal(result.evidence.candleCount,2);assert.equal(result.evidence.observedHigh.price,15);assert.equal(result.evidence.latestClose,14);assert.ok(Math.abs(result.evidence.returnPct-40)<1e-9);}}finally{globalThis.fetch=old;}});
+test("rejects non-contract input before source request",async()=>{await assert.rejects(()=>mopaoCandleEvidence({chain:'bsc',address:'TRADOOR',interval:'5m'}),/contract/);});

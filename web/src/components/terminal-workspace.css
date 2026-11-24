@@ -1,0 +1,44 @@
+/* Stable shared terminal frame, independent of page-specific content panels. */
+:root[data-theme] .mopao-app[data-sidebar]:is([data-route="/"],[data-route="/trenches"],[data-route="/spot"],[data-route="/watchlist"],[data-route="/analyst"]){max-width:none!important;width:100%!important;padding-top:10px!important;padding-right:12px!important;padding-bottom:50px!important;gap:0!important;transition:none!important}
+:root[data-theme] .mopao-app[data-sidebar]:is([data-route="/"],[data-route="/trenches"],[data-route="/spot"],[data-route="/watchlist"],[data-route="/analyst"])>.page-canvas{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:0;transition:none!important}
+:root[data-theme] .mopao-app[data-sidebar] .mopao-side{top:10px!important;left:10px!important;bottom:48px!important;transition:none!important;backdrop-filter:none!important;background:rgba(195,215,233,.65)!important;box-sizing:border-box}
+:root[data-theme] .mopao-app[data-sidebar="expanded"] .mopao-side{width:180px!important}
+:root[data-theme] .mopao-app[data-sidebar="collapsed"] .mopao-side{width:64px!important}
+@media(min-width:1200px){:root[data-theme] .mopao-app[data-sidebar="expanded"]{padding-left:204px!important}:root[data-theme] .mopao-app[data-sidebar="collapsed"]{padding-left:88px!important}}
+@media(max-width:1199px){:root[data-theme] .mopao-app[data-sidebar]{padding-left:12px!important}}
+:root[data-theme] .mopao-app:is([data-route="/"],[data-route="/trenches"],[data-route="/spot"],[data-route="/watchlist"],[data-route="/analyst"])>.site-header,
+:root[data-theme] .mopao-app:is([data-route="/"],[data-route="/trenches"],[data-route="/spot"],[data-route="/watchlist"],[data-route="/analyst"])>footer,
+:root[data-theme] .mopao-app [data-tour="nav-mobile"],
+:root[data-theme] .mopao-app>.mopao-ask-float{display:none!important}
+:root[data-theme] .mopao-app .page-canvas :is(.terminal-bottom-nav,.home-bottom-nav){display:none!important}
+:root[data-theme] .mopao-app .route-motif{display:none!important}
+:root[data-theme] .mopao-app :is(.home-panel,.markets-panel,.vault-balance-panel,.vault-pnl-panel,.vault-lower,.trench-column){border-radius:13px!important;border-color:rgba(71,108,138,.19)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(196,218,236,.52)!important;box-shadow:0 4px 16px rgba(48,77,108,.045)!important}
+:root[data-theme] .mopao-app .page-canvas .portfolio-v3{padding:0 0 12px!important;background:transparent!important;min-height:calc(100dvh - 60px)!important}
+:root[data-theme] .mopao-app .trench-workspace{height:calc(100dvh - 60px)!important}
+:root[data-theme] .mopao-app .mopao-shared-navigation{z-index:100!important}
+/* Analyst shares the same inset frame and local scroll regions. */
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-workspace{height:calc(100dvh - 60px);gap:14px}
+:root[data-theme] .mopao-app[data-route="/analyst"] .glass,:root[data-theme] .mopao-app[data-route="/analyst"] .glass-2{background:rgba(196,218,236,.58)!important;border:1px solid rgba(71,108,138,.19)!important;border-radius:13px;box-shadow:0 4px 16px rgba(48,77,108,.045)!important;backdrop-filter:none!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-welcome{min-height:0!important;padding:24px!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-welcome:before,:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-welcome:after{display:none!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .text-gold{color:var(--mp-teal)!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-welcome button{border-radius:8px!important;background:rgba(184,211,229,.4)!important}
+@media(max-width:1023px){:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-workspace{height:auto;min-height:calc(100dvh - 60px);padding-bottom:100px}.analyst-workspace .fixed.inset-x-3{bottom:48px!important}.analyst-mobile-header{position:static!important}.analyst-workspace>div{padding-top:0!important}}
+
+/* Compact Analyst panels share the terminal card geometry. */
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-workspace{grid-template-columns:minmax(0,1fr) 292px}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-workspace>div:first-of-type>div.mb-4{min-height:48px;margin-bottom:12px!important;align-items:center;padding:0 2px}
+:root[data-theme] .mopao-app[data-route="/analyst"] h1{font-family:inherit;font-size:24px!important;line-height:1.25;font-weight:600!important;letter-spacing:-.6px}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-welcome{padding:22px!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-welcome .font-display{font-family:inherit;font-size:21px!important;font-weight:600;letter-spacing:-.4px}
+.analyst-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:24px}
+.analyst-suggestions>div:first-child{grid-column:1/-1;padding-bottom:16px;border-bottom:1px solid rgba(71,108,138,.14)}
+.analyst-suggestions button{line-height:1.5!important;padding:7px 10px!important;font-size:12px!important;border-color:rgba(71,108,138,.18)!important;box-shadow:none!important;transition:background .15s}
+.analyst-suggestions button:hover{background:color-mix(in srgb, var(--mp-teal) 16%, transparent)!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-composer{border-radius:13px!important;padding:8px 10px 8px 16px!important;box-shadow:none!important;background:rgba(202,223,238,.82)!important;min-height:58px}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-composer button{width:34px;height:34px;border-radius:9px!important;align-self:center}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-send{background:var(--mp-teal)!important;color:#f0f8fb!important;border:0!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-workspace>aside .glass{padding:16px!important}
+:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-workspace>aside .uppercase{font-size:11px;letter-spacing:.04em;font-weight:600}
+@media(max-width:1023px){:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-workspace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.analyst-suggestions{grid-template-columns:1fr;gap:16px;margin-top:18px}:root[data-theme] .mopao-app[data-route="/analyst"] .analyst-welcome{padding:16px!important}}

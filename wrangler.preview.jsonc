@@ -1,0 +1,9 @@
+{
+  "name": "mopao-public-preview",
+  "account_id": "18e9bf957eb7772993fe1dd33c379dd5",
+  "main": "src/preview-worker.ts",
+  "compatibility_date": "2026-10-30",
+  "workers_dev": true,
+  "routes": [{"pattern":"mopao.xyz","custom_domain":true}],
+  "assets": {"directory":"./web/dist","binding":"ASSETS","not_found_handling":"single-page-application","run_worker_first":true}
+}

@@ -1,0 +1,33 @@
+/* Portfolio table polish: token identity with chain badge, aligned numbers, allocation bars. */
+.pf-token{display:inline-flex;align-items:center;gap:10px;min-width:0;vertical-align:middle}
+.pf-avatar{position:relative;flex-shrink:0;width:30px;height:30px}
+.pf-avatar>img:first-child,.pf-avatar>.portfolio-token-initial{display:grid;place-items:center;width:30px;height:30px;margin:0;border-radius:50%;object-fit:cover;background:#1f4f72;color:#fff;font-size:10.5px;font-weight:700}
+.pf-avatar .pf-chain-badge{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;border:2px solid #e6f0f7;background:#e6f0f7;object-fit:contain}
+.pf-token-name{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.pf-token-name strong{font-size:13.5px;font-weight:650;color:var(--mp-ink)}
+.pf-token-name small{max-width:220px;font-size:11px;color:var(--mp-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-table th:not(:first-child),.pf-table td.pf-num{text-align:right;font-variant-numeric:tabular-nums}
+.pf-table td.pf-num{color:var(--mp-ink)}
+.pf-value{display:block;font-weight:600}
+.pf-share{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:3px}
+.pf-share i{display:block;width:56px;height:3px;border-radius:3px;background:color-mix(in srgb, var(--mp-teal) 14%, transparent);overflow:hidden;position:relative}
+.pf-share small{font-size:10.5px;color:var(--mp-ink-3);min-width:34px;text-align:right}
+.pf-table-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px 12px;border-top:1px solid rgba(110,145,170,.16);font-size:12px;color:var(--mp-ink-2)}
+.pf-table-foot label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.pf-table-foot input{accent-color:var(--mp-teal);width:14px;height:14px}
+.pf-table-foot span{color:var(--mp-ink-3)}
+.pf-split{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:12px}
+.pf-split-bar{display:flex;gap:2px;height:6px;border-radius:6px;overflow:hidden;background:rgba(110,145,170,.15)}
+.pf-split-bar i{display:block;height:100%}
+.pf-split-legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mp-ink-2);font-weight:500}
+.pf-split-legend span{display:inline-flex;align-items:center;gap:5px}
+.pf-split-legend img{width:14px;height:14px;border-radius:50%;object-fit:contain}
+.pf-split-legend b{color:var(--mp-ink);font-weight:650;font-variant-numeric:tabular-nums}
+.vault-profit-pair strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Logos sit on a neutral ring; the dark fill is only for letter fallbacks. */
+.pf-avatar>img:first-child{background:#fff!important;box-shadow:0 0 0 1px rgba(30,60,90,.12);object-fit:cover}
+.pf-avatar>.portfolio-token-initial{background:#1f4f72!important}
+
+/* Data-source note above the portfolio table (fallback balances, Mopao-ledger PnL, last saved snapshot). */
+.pf-source-note { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--mp-teal) 8%, transparent); color: var(--mp-ink-2); font-size: 11.5px; line-height: 1.4; }
+.pf-source-note.is-stale { background: rgba(214, 140, 30, .12); color: #7a4d0c; }

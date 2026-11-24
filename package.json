@@ -1,0 +1,46 @@
+{
+  "name": "mopao-terminal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mopao Terminal market discovery and AI analyst.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "docs:sync-ai": "node scripts/sync-ai-docs.mjs",
+    "predev": "npm run docs:sync-ai",
+    "dev": "node scripts/dev.mjs",
+    "predev:api": "npm run docs:sync-ai",
+    "dev:api": "tsx watch --env-file=.env src/server.ts",
+    "ask": "tsx --env-file=.env src/cli.ts ask",
+    "brief": "tsx --env-file=.env src/cli.ts brief",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "npm run docs:sync-ai",
+    "build": "tsc && npm --prefix web run build",
+    "start": "node dist/server.js",
+    "test": "node --test --import tsx tests/**/*.test.ts",
+    "dev:web": "npm --prefix web run dev",
+    "postinstall": "node scripts/install-web.mjs",
+    "precf:dev": "npm run docs:sync-ai",
+    "cf:dev": "wrangler dev"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@1inch/limit-order-sdk": "5.4.4",
+    "@anthropic-ai/sdk": "^0.124.0",
+    "@hono/node-server": "^2.1.1",
+    "@jup-ag/referral-sdk": "0.3.0",
+    "@solana/web3.js": "1.99.0",
+    "hono": "^4.13.7",
+    "viem": "^2.57.7",
+    "zod": "^4.6.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261029.1",
+    "@types/node": "^22.20.2",
+    "tsx": "^4.23.13",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.155.0"
+  }
+}

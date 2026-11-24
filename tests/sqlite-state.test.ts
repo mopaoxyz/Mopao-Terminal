@@ -1,0 +1,26 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { SqliteFiles } from "../src/storage/sqlite-files.js";
+test("SQLite state survives adapter recreation and supports atomic file replacement", () => {
+  const db = new DatabaseSync(":memory:");
+  const sql = { exec(query: string, ...args: (string | number | null)[]) { const statement = db.prepare(query); if (/^SELECT/i.test(query)) return statement.all(...args); statement.run(...args); return []; } };
+  const transaction = <T>(fn: () => T) => { db.exec("BEGIN"); try { const value = fn(); db.exec("COMMIT"); return value; } catch (error) { db.exec("ROLLBACK"); throw error; } };
+  const first = new SqliteFiles(sql, transaction);
+  first.write(".cache/quotas.tmp", '{"used":1}');
+  first.rename(".cache/quotas.tmp", ".cache/quotas.json");
+  const restored = new SqliteFiles(sql, transaction);
+  assert.equal(restored.read(".cache/quotas.json"), '{"used":1}');
+  const large = "a".repeat(49999) + "🌙" + "b".repeat(100000);
+  restored.write(".cache/large.json", large);
+  assert.equal(restored.read(".cache/large.json"), large);
+  assert.equal(restored.exists(".cache/quotas.tmp"), false);
+  assert.deepEqual(restored.list(".cache").sort(), ["large.json", "quotas.json"]);
+  const fd = restored.lock(".cache/quotas.lock");
+  assert.throws(() => restored.lock(".cache/quotas.lock"), { code: "EEXIST" });
+  restored.unlock(fd); restored.remove(".cache/quotas.lock");
+  assert.doesNotThrow(() => restored.lock(".cache/quotas.lock"));
+  assert.throws(() => restored.rename("missing", ".cache/quotas.json"));
+  assert.equal(restored.read(".cache/quotas.json"), '{"used":1}');
+  db.close();
+});

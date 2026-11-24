@@ -1,0 +1,921 @@
+/* Mopao brand themes. Loaded last (main.tsx).
+   Light = warm cream / caramel / orange (the X brand). Dark = night purple with candy pink.
+   Visual layer only: every rule is prefixed with :root[data-theme] so it wins over older page CSS
+   without touching layout or behaviour. Components read the --mp-* tokens. */
+
+:root[data-theme="light"] {
+  --mp-bg: #fff7ea;
+  --mp-bg-img: url("/themes/light/bg-app.webp");
+  --mp-surface: #fff8ee;
+  --mp-surface-2: #fcefdb;
+  --mp-surface-3: #f7e2c3;
+  --mp-card: #fffbf5;
+  --mp-card-hover: #fff3e1;
+  --mp-line: #eed6b4;
+  --mp-line-2: #dfbd8f;
+  --mp-ink: #3a2214;
+  --mp-ink-2: #7a5138;
+  --mp-ink-3: #a98466;
+  --mp-accent: #f07a2a;
+  --mp-accent-2: #c9561c;
+  --mp-accent-hi: #ff9b4a;
+  --mp-accent-dim: rgba(240, 122, 42, .12);
+  --mp-accent-ink: #ffffff;
+  --mp-btn: linear-gradient(180deg, #ff9d4d, #f07a2a);
+  --mp-up: #1c9a55;
+  --mp-down: #d6453f;
+  --mp-up-dim: rgba(28, 154, 85, .11);
+  --mp-down-dim: rgba(214, 69, 63, .1);
+  --mp-amber: #c98a12;
+  --mp-shadow: 0 1px 0 rgba(255, 255, 255, .85) inset, 0 0 0 1px rgba(214, 160, 96, .06), 0 14px 32px -22px rgba(150, 85, 30, .38);
+  --mp-shadow-hover: 0 14px 34px -18px rgba(200, 100, 30, .45);
+  --mp-focus: rgba(240, 122, 42, .45);
+}
+
+:root[data-theme="dark"] {
+  --mp-bg: #120d20;
+  --mp-bg-img: url("/themes/dark/bg-desktop.webp");
+  --mp-surface: #1e1635;
+  --mp-surface-2: #281e45;
+  --mp-surface-3: #322652;
+  --mp-card: #261d42;
+  --mp-card-hover: #30244f;
+  --mp-line: #3a2c5e;
+  --mp-line-2: #50407c;
+  --mp-ink: #f7f0ff;
+  --mp-ink-2: #c6b7de;
+  --mp-ink-3: #8f7fab;
+  --mp-accent: #ff8fd0;
+  --mp-accent-2: #f25fb0;
+  --mp-accent-hi: #ffb3e0;
+  --mp-accent-dim: rgba(255, 143, 208, .14);
+  --mp-accent-ink: #3a0b29;
+  --mp-btn: linear-gradient(180deg, #ffb3e0, #f25fb0);
+  --mp-up: #3ee08f;
+  --mp-down: #ff5c7a;
+  --mp-up-dim: rgba(62, 224, 143, .12);
+  --mp-down-dim: rgba(255, 92, 122, .12);
+  --mp-amber: #ffc35c;
+  --mp-shadow: 0 1px 0 rgba(255, 220, 245, .07) inset, 0 0 0 1px rgba(255, 143, 208, .04), 0 18px 40px -24px rgba(0, 0, 0, .85);
+  --mp-shadow-hover: 0 14px 34px -18px rgba(242, 95, 176, .45);
+  --mp-focus: rgba(255, 143, 208, .5);
+}
+
+/* Map the shared Tailwind tokens onto the theme so utility classes follow it. */
+:root[data-theme] {
+  --color-bg: var(--mp-bg);
+  --color-bg-2: var(--mp-surface-2);
+  --color-surface: var(--mp-surface);
+  --color-surface-2: var(--mp-surface-2);
+  --color-surface-3: var(--mp-surface-3);
+  --color-line: var(--mp-line);
+  --color-line-2: var(--mp-line-2);
+  --color-ink: var(--mp-ink);
+  --color-ink-2: var(--mp-ink-2);
+  --color-ink-3: var(--mp-ink-3);
+  --color-gold: var(--mp-accent);
+  --color-gold-2: var(--mp-accent-2);
+  --color-gold-dim: var(--mp-accent-dim);
+  --color-up: var(--mp-up);
+  --color-down: var(--mp-down);
+  --color-up-dim: var(--mp-up-dim);
+  --color-down-dim: var(--mp-down-dim);
+  --color-surface-glass: var(--mp-surface);
+  --shadow-card: var(--mp-shadow);
+  --mopao-table-head: var(--mp-surface-2);
+  --mopao-scrollbar: var(--mp-line-2);
+  --mopao-focus-outline: var(--mp-focus);
+}
+
+/* Page background: brand artwork, no blur layers or grid. */
+:root[data-theme] body,
+:root[data-theme="light"] body {
+  background: var(--mp-bg-img) center bottom / cover fixed no-repeat, var(--mp-bg) !important;
+  color: var(--mp-ink);
+}
+:root[data-theme] body::before,
+:root[data-theme] body::after { opacity: 0 !important; }
+:root[data-theme] .page-canvas::before,
+:root[data-theme] .route-motif { opacity: 0 !important; }
+@media (max-width: 767px) {
+  :root[data-theme="dark"] { --mp-bg-img: url("/themes/dark/bg-mobile.webp"); }
+  :root[data-theme] body { background-attachment: scroll !important; }
+}
+
+/* Solid surfaces instead of frosted glass. */
+:root[data-theme] .glass,
+:root[data-theme] .glass-2 {
+  background: var(--mp-surface) !important;
+  border-color: var(--mp-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: var(--mp-shadow) !important;
+}
+:root[data-theme] .glass-2 { background: var(--mp-surface-2) !important; }
+:root[data-theme] .glass-hover:hover,
+:root[data-theme] button.glass-2:hover,
+:root[data-theme] a.glass-2:hover { background: var(--mp-card-hover) !important; border-color: var(--mp-line-2) !important; }
+
+:root[data-theme] ::selection { background: var(--mp-accent-dim); color: var(--mp-ink); }
+:root[data-theme] :focus-visible { outline-color: var(--mp-accent); }
+
+/* ---------- Shell: header, sidebar, bottom bar ---------- */
+:root[data-theme] .site-header { background: transparent !important; border-color: var(--mp-line) !important; }
+:root[data-theme] .mopao-side {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+}
+:root[data-theme] .mopao-side .side-nav {
+  --nav-ink: var(--mp-ink-2);
+  --nav-ink-strong: var(--mp-ink);
+  --nav-muted: var(--mp-ink-3);
+  --nav-accent: var(--mp-accent-2);
+  --nav-accent-bg: var(--mp-accent-dim);
+  --nav-hover-bg: var(--mp-surface-2);
+}
+:root[data-theme="dark"] .mopao-side .side-nav { --nav-accent: var(--mp-accent); }
+:root[data-theme] .mopao-sidebar-toggle { color: var(--mp-ink-3); }
+.mopao-wordmark { display: block; height: 40px; width: auto; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-wordmark { display: none; }
+:root[data-theme] .terminal-bottom-nav,
+:root[data-theme] .trench-bottom-nav,
+:root[data-theme] .mopao-shared-navigation {
+  background: var(--mp-surface) !important;
+  border-color: var(--mp-line) !important;
+  color: var(--mp-ink-2) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] .terminal-bottom-nav a,
+:root[data-theme] .terminal-bottom-links a { color: var(--mp-ink-2) !important; }
+:root[data-theme] .terminal-bottom-nav a:hover,
+:root[data-theme] .terminal-bottom-nav a[aria-current="page"],
+:root[data-theme] .terminal-bottom-nav a.active { color: var(--mp-accent-2) !important; }
+:root[data-theme] .mopao-ask-float {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line-2) !important;
+  color: var(--mp-ink) !important;
+  box-shadow: var(--mp-shadow-hover) !important;
+}
+
+/* Theme switch */
+.mopao-theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--mp-line); background: var(--mp-surface-2); color: var(--mp-ink-2);
+  font: 600 12.5px var(--font-sans); cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+}
+.mopao-theme-toggle:hover { color: var(--mp-ink); border-color: var(--mp-line-2); }
+.mopao-theme-toggle svg { width: 16px; height: 16px; }
+.mopao-side .mopao-theme-toggle { width: 100%; margin-top: auto; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-theme-toggle { padding: 0; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-theme-toggle span { display: none; }
+
+/* ---------- Buttons and pills (shared) ---------- */
+:root[data-theme] .bg-gold { background: var(--mp-btn) !important; color: var(--mp-accent-ink) !important; }
+:root[data-theme] .bg-gold-dim { background: var(--mp-accent-dim) !important; }
+:root[data-theme] .text-gold { color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] .text-gold { color: var(--mp-accent) !important; }
+:root[data-theme] button[aria-pressed="true"],
+:root[data-theme] [role="tab"][aria-selected="true"] { color: var(--mp-accent-2); }
+:root[data-theme="dark"] button[aria-pressed="true"],
+:root[data-theme="dark"] [role="tab"][aria-selected="true"] { color: var(--mp-accent); }
+
+/* ---------- Trenches ---------- */
+:root[data-theme] .trench-workspace .trench-column {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] .trench-workspace .trench-column > header { border-color: var(--mp-line) !important; color: var(--mp-ink); }
+:root[data-theme] .trench-workspace .trench-column > header h2 { color: var(--mp-ink) !important; font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+:root[data-theme] .trench-workspace .trench-live { background: var(--mp-up); box-shadow: 0 0 0 0 var(--mp-up-dim); }
+:root[data-theme] .trench-workspace .trench-count { background: var(--mp-accent-dim); color: var(--mp-accent-2); }
+:root[data-theme="dark"] .trench-workspace .trench-count { color: var(--mp-accent); }
+
+:root[data-theme] .trench-workspace .trench-token {
+  background: var(--mp-card) !important;
+  border: 1px solid var(--mp-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none;
+}
+:root[data-theme] .trench-workspace .trench-token:hover {
+  background: var(--mp-card-hover) !important;
+  border-color: var(--mp-accent) !important;
+  box-shadow: var(--mp-shadow-hover) !important;
+}
+:root[data-theme] .trench-workspace .trench-token.is-new { animation: trench-card-in .45s cubic-bezier(.2, .8, .2, 1), mp-card-glow 1.6s ease-out; }
+@keyframes mp-card-glow { 0% { box-shadow: 0 0 0 1px var(--mp-accent), 0 0 18px var(--mp-accent-dim); } 100% { box-shadow: none; } }
+:root[data-theme] .trench-workspace .trench-identity strong,
+:root[data-theme] .trench-workspace .trench-token strong { color: var(--mp-ink) !important; }
+:root[data-theme] .trench-workspace .trench-token p,
+:root[data-theme] .trench-workspace .trench-token-meta { color: var(--mp-ink-3) !important; }
+:root[data-theme] .trench-workspace .trench-token-top > .text-right b { color: var(--mp-ink) !important; }
+:root[data-theme] .trench-workspace .trench-age { color: var(--mp-up) !important; font-weight: 600; }
+:root[data-theme] .trench-workspace .trench-avatar {
+  border-color: var(--mp-line-2) !important;
+  background: var(--mp-surface-2) !important;
+}
+:root[data-theme] .trench-workspace .trench-avatar-letter { color: var(--mp-accent-2) !important; }
+:root[data-theme] .trench-workspace .trench-badge { border-color: var(--mp-card) !important; }
+:root[data-theme] .trench-workspace .trench-bonding-chip { background: var(--mp-accent-dim); color: var(--mp-accent-2); }
+:root[data-theme="dark"] .trench-workspace .trench-bonding-chip { color: var(--mp-accent); }
+:root[data-theme] .trench-workspace .trench-metrics b { color: var(--mp-ink-2) !important; }
+:root[data-theme] .trench-workspace .trench-metrics b.text-up { color: var(--mp-up) !important; }
+:root[data-theme] .trench-workspace .trench-token footer { border-color: var(--mp-line) !important; color: var(--mp-ink-3) !important; }
+
+:root[data-theme] .trench-workspace .trench-audit .holder-metric {
+  border-color: var(--mp-line) !important;
+  background: var(--mp-surface-2) !important;
+  color: var(--mp-ink-2) !important;
+}
+:root[data-theme] .trench-workspace .trench-audit .holder-metric svg { color: var(--mp-ink-3) !important; }
+:root[data-theme] .trench-workspace .trench-audit .holder-metric b { color: var(--mp-ink-2) !important; }
+:root[data-theme] .trench-workspace .trench-audit .holder-metric--low b { color: var(--mp-up) !important; }
+:root[data-theme] .trench-workspace .trench-audit .holder-metric--medium b { color: var(--mp-amber) !important; }
+:root[data-theme] .trench-workspace .trench-audit .holder-metric--high b { color: var(--mp-down) !important; }
+:root[data-theme] .trench-workspace .trench-audit .holder-metric.is-zero { opacity: .65; }
+
+:root[data-theme] .trench-workspace .trench-filters button { color: var(--mp-ink-2); }
+:root[data-theme] .trench-workspace .trench-filters button[aria-pressed="true"] {
+  background: var(--mp-accent-dim) !important;
+  color: var(--mp-accent-2) !important;
+  box-shadow: inset 0 -2px 0 var(--mp-accent) !important;
+}
+:root[data-theme="dark"] .trench-workspace .trench-filters button[aria-pressed="true"] { color: var(--mp-accent) !important; }
+
+/* Quick Buy (Trenches card button + size picker) */
+:root[data-theme] .trench-workspace .trench-qb,
+:root[data-theme] .qb-btn {
+  background: var(--mp-btn) !important;
+  color: var(--mp-accent-ink) !important;
+  border: 0 !important;
+  box-shadow: 0 6px 14px -8px var(--mp-accent-2) !important;
+}
+:root[data-theme] .qb-btn:hover,
+:root[data-theme] .trench-workspace .trench-qb:hover { filter: brightness(1.05); }
+:root[data-theme] .qb-presets button,
+:root[data-theme] .qb-size button { color: var(--mp-ink-2); }
+:root[data-theme] .qb-presets button[aria-pressed="true"],
+:root[data-theme] .qb-size button[aria-pressed="true"] { background: var(--mp-accent-dim) !important; color: var(--mp-accent-2) !important; }
+:root[data-theme] .qb-input { background: var(--mp-card) !important; border-color: var(--mp-line) !important; color: var(--mp-ink) !important; }
+
+/* Live value flashes keep green/red but use theme tones. */
+:root[data-theme] .trench-workspace .trench-live-value.is-up { background: var(--mp-up-dim); color: var(--mp-up); }
+:root[data-theme] .trench-workspace .trench-live-value.is-down { background: var(--mp-down-dim); color: var(--mp-down); }
+
+/* Inputs */
+:root[data-theme] input,
+:root[data-theme] select,
+:root[data-theme] textarea { color: var(--mp-ink); }
+:root[data-theme] input::placeholder { color: var(--mp-ink-3); }
+
+/* Bottom navigation bars (override the shared navigation surface). */
+:root[data-theme] body .mopao-app :is(.terminal-bottom-nav,.home-bottom-nav,.vault-bottom-nav,.portfolio-bottom-nav) {
+  background: var(--mp-surface) !important;
+  border-top: 1px solid var(--mp-line) !important;
+  box-shadow: 0 -6px 18px -14px rgba(0, 0, 0, .25) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--mp-ink-2) !important;
+}
+:root[data-theme] body .mopao-app :is(.terminal-bottom-links,.portfolio-bottom-links,.home-bottom-nav) > a { color: var(--mp-ink-2) !important; }
+:root[data-theme] body .mopao-app :is(.terminal-bottom-links,.portfolio-bottom-links,.home-bottom-nav) > a[aria-current="page"] { background: var(--mp-accent-dim) !important; color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .mopao-app :is(.terminal-bottom-links,.portfolio-bottom-links,.home-bottom-nav) > a[aria-current="page"] { color: var(--mp-accent) !important; }
+:root[data-theme] body .mopao-app :is(.terminal-bottom-links,.portfolio-bottom-links,.home-bottom-nav) > a:hover { background: var(--mp-surface-2) !important; }
+:root[data-theme] .mopao-community-links { border-color: var(--mp-line) !important; }
+:root[data-theme="dark"] .mopao-community-links img { filter: invert(1) brightness(1.4); }
+
+/* Sidebar surface (beats the workspace rule that tinted it blue). */
+:root[data-theme] body .mopao-app[data-sidebar] .mopao-side {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+}
+
+/* Trenches toolbar and column headers (old light-blue tints). */
+:root[data-theme] body .trench-workspace .trench-toolbar,
+:root[data-theme] body .trench-toolbar {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] body .trench-workspace .trench-column > header {
+  background: var(--mp-surface-2) !important;
+  border-bottom: 1px solid var(--mp-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] body .trench-toolbar input { background: var(--mp-card) !important; border-color: var(--mp-line) !important; color: var(--mp-ink) !important; }
+:root[data-theme] body .trench-toolbar button { color: var(--mp-ink-2); }
+
+/* ---------- Token page (trade terminal) ---------- */
+:root[data-theme] body .terminal-workspace {
+  --terminal-line: var(--mp-line);
+  background: transparent !important;
+  color: var(--mp-ink);
+}
+:root[data-theme] body .terminal-workspace:not(.spot-workspace) .terminal-tokenbar,
+:root[data-theme] body .terminal-workspace .terminal-tokenbar {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] body .terminal-workspace .terminal-tokenbar :is(b, strong, h1, h2) { color: var(--mp-ink) !important; }
+:root[data-theme] body .terminal-workspace .terminal-tokenbar :is(small, span, p) { color: var(--mp-ink-3); }
+:root[data-theme] body .terminal-workspace .terminal-metrics > * { border-color: var(--mp-line) !important; }
+:root[data-theme] body .terminal-workspace .terminal-metric-lead b { color: var(--mp-ink) !important; }
+
+:root[data-theme] body .terminal-workspace .trade-chart,
+:root[data-theme] body .terminal-workspace .tv-chart-surface {
+  background: var(--mp-surface) !important;
+  border-color: var(--mp-line) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] body .terminal-workspace .trade-chart { border: 1px solid var(--mp-line) !important; border-radius: 14px; overflow: hidden; box-shadow: var(--mp-shadow) !important; }
+:root[data-theme] body .terminal-workspace .trade-chart > header,
+:root[data-theme] body .terminal-workspace .trade-chart-toolbar { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .terminal-workspace .trade-chart button { color: var(--mp-ink-2); }
+:root[data-theme] body .terminal-workspace .trade-chart button[aria-pressed="true"] { background: var(--mp-accent-dim) !important; color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .terminal-workspace .trade-chart button[aria-pressed="true"] { color: var(--mp-accent) !important; }
+
+/* Trades / holders table */
+:root[data-theme] body .terminal-workspace .terminal-activity,
+:root[data-theme] body .terminal-workspace .terminal-activity > header { background: var(--mp-surface) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .terminal-workspace table thead,
+:root[data-theme] body .terminal-workspace table thead th { background: var(--mp-surface-2) !important; color: var(--mp-ink-3) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .terminal-workspace table td { color: var(--mp-ink-2); border-color: var(--mp-line) !important; }
+:root[data-theme] body .terminal-workspace table tbody tr:hover { background: var(--mp-surface-2) !important; }
+:root[data-theme] body .terminal-workspace .terminal-up,
+:root[data-theme] body .terminal-workspace .text-up { color: var(--mp-up) !important; }
+:root[data-theme] body .terminal-workspace .terminal-down,
+:root[data-theme] body .terminal-workspace .text-down { color: var(--mp-down) !important; }
+:root[data-theme] body .terminal-workspace [role="tab"][aria-selected="true"] { color: var(--mp-ink) !important; box-shadow: inset 0 -2px 0 var(--mp-accent) !important; }
+
+/* Trade panel */
+:root[data-theme] body .terminal-workspace .terminal-order,
+:root[data-theme] body .terminal-workspace .terminal-info,
+:root[data-theme] body .terminal-workspace .token-security-v2 {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--mp-ink);
+}
+:root[data-theme] body .terminal-workspace .terminal-order :is(h2, h3, b, strong),
+:root[data-theme] body .terminal-workspace .terminal-info :is(h2, h3, b, strong) { color: var(--mp-ink); }
+:root[data-theme] body .terminal-workspace .trade-sides { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .terminal-workspace .trade-sides button { color: var(--mp-ink-2); }
+:root[data-theme] body .terminal-workspace .trade-sides button[aria-pressed="true"] { background: var(--mp-up) !important; color: #fff !important; box-shadow: 0 4px 12px -6px var(--mp-up) !important; }
+:root[data-theme] body .terminal-workspace .trade-sides button:last-child[aria-pressed="true"] { background: var(--mp-down) !important; box-shadow: 0 4px 12px -6px var(--mp-down) !important; }
+:root[data-theme] body .terminal-workspace .trade-amount {
+  background: var(--mp-card) !important;
+  border: 1px solid var(--mp-line) !important;
+}
+:root[data-theme] body .terminal-workspace .trade-amount input { color: var(--mp-ink) !important; }
+:root[data-theme] body .terminal-workspace .trade-primary {
+  background: var(--mp-btn) !important;
+  color: var(--mp-accent-ink) !important;
+  border: 0 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 22px -12px var(--mp-accent-2) !important;
+}
+:root[data-theme] body .terminal-workspace .trade-primary:hover { filter: brightness(1.05); }
+:root[data-theme] body .terminal-workspace :is(.terminal-amount-presets, .trade-percent-presets, .trade-sell-percentages) button {
+  background: var(--mp-surface-2) !important;
+  border-color: var(--mp-line) !important;
+  color: var(--mp-ink-2) !important;
+}
+:root[data-theme] body .terminal-workspace :is(.terminal-amount-presets, .trade-percent-presets, .trade-sell-percentages) button:hover,
+:root[data-theme] body .terminal-workspace :is(.terminal-amount-presets, .trade-percent-presets, .trade-sell-percentages) button[aria-pressed="true"] {
+  background: var(--mp-accent-dim) !important;
+  border-color: var(--mp-accent) !important;
+  color: var(--mp-accent-2) !important;
+}
+:root[data-theme] body .terminal-workspace .terminal-execution-tabs button[aria-pressed="true"],
+:root[data-theme] body .terminal-workspace .terminal-order button[aria-pressed="true"]:not(.trade-sides button) { color: var(--mp-accent-2); }
+:root[data-theme] body .terminal-workspace .terminal-order button[aria-pressed="true"]:not(.trade-sides button):not(.trade-primary) { background: var(--mp-accent-dim) !important; }
+:root[data-theme] body .terminal-workspace :is(.token-concentration, .token-developer-row, .token-security-metrics > div, .terminal-info-grid > *) {
+  background: var(--mp-surface-2) !important;
+  border-color: var(--mp-line) !important;
+  color: var(--mp-ink-2);
+}
+:root[data-theme] body .terminal-workspace .terminal-position-strip { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .trade-preset-editor { background: var(--mp-surface) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .trade-preset-editor input { background: var(--mp-card) !important; border-color: var(--mp-line) !important; color: var(--mp-ink) !important; }
+:root[data-theme] body .trade-preset-editor footer button[type=submit] { background: var(--mp-btn) !important; color: var(--mp-accent-ink) !important; }
+:root[data-theme] body .trade-nav-flyout { background: var(--mp-surface) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .terminal-workspace :is(label, small) { color: var(--mp-ink-3); }
+
+/* ---------- Spot (markets table) ---------- */
+:root[data-theme] body :is(.markets-panel, .markets-terminal) {
+  background: var(--mp-surface) !important;
+  border-color: var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--mp-ink);
+}
+:root[data-theme] body :is(.markets-title, .markets-heading h1, .markets-heading h2) { color: var(--mp-ink) !important; }
+:root[data-theme] body .markets-search,
+:root[data-theme] body .markets-search input,
+:root[data-theme] body .markets-filters button,
+:root[data-theme] body .markets-toolbar input {
+  background: var(--mp-card) !important;
+  border-color: var(--mp-line) !important;
+  color: var(--mp-ink) !important;
+}
+:root[data-theme] body .markets-filter-popover { background: var(--mp-surface) !important; border-color: var(--mp-line) !important; color: var(--mp-ink) !important; box-shadow: var(--mp-shadow-hover) !important; }
+:root[data-theme] body :is(.markets-network-tabs, .markets-view-tabs) button { color: var(--mp-ink-2) !important; }
+:root[data-theme] body :is(.markets-network-tabs, .markets-view-tabs) button[aria-pressed="true"],
+:root[data-theme] body :is(.markets-network-tabs, .markets-view-tabs) button[aria-selected="true"] {
+  background: var(--mp-accent-dim) !important;
+  color: var(--mp-accent-2) !important;
+  box-shadow: inset 0 -2px 0 var(--mp-accent) !important;
+}
+:root[data-theme="dark"] body :is(.markets-network-tabs, .markets-view-tabs) button[aria-pressed="true"],
+:root[data-theme="dark"] body :is(.markets-network-tabs, .markets-view-tabs) button[aria-selected="true"] { color: var(--mp-accent) !important; }
+:root[data-theme] body .markets-table-wrap,
+:root[data-theme] body .markets-table-wrap table { background: transparent !important; }
+:root[data-theme] body .markets-table-wrap thead,
+:root[data-theme] body .markets-table-wrap th {
+  background: var(--mp-surface-2) !important;
+  color: var(--mp-ink-3) !important;
+  border-color: var(--mp-line) !important;
+}
+:root[data-theme] body .markets-table-wrap td { color: var(--mp-ink-2) !important; border-color: var(--mp-line) !important; background: transparent !important; }
+:root[data-theme] body .markets-table-wrap tbody tr:hover td { background: var(--mp-surface-2) !important; }
+:root[data-theme] body .markets-table-wrap :is(.market-symbol-line b, .market-symbol-line strong, .market-price, .market-identity strong) { color: var(--mp-ink) !important; }
+:root[data-theme] body .markets-table-wrap .market-sub { color: var(--mp-ink-3) !important; }
+:root[data-theme] body :is(.market-up, .market-change.is-up, .market-change[data-up="true"]) { color: var(--mp-up) !important; }
+:root[data-theme] body :is(.market-down, .market-change.is-down) { color: var(--mp-down) !important; }
+:root[data-theme] body .market-avatar { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body :is(.markets-pagination, .markets-context, .markets-curated) { color: var(--mp-ink-2) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .markets-empty { color: var(--mp-ink-3) !important; }
+
+/* Shared panels tinted by the workspace CSS (Home, Spot, Portfolio, Trenches, Analyst). */
+:root[data-theme] body .mopao-app :is(.home-panel, .markets-panel, .vault-balance-panel, .vault-pnl-panel, .vault-lower, .trench-column) {
+  background: var(--mp-surface) !important;
+  border-color: var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+}
+:root[data-theme] body .mopao-app[data-route="/analyst"] :is(.glass, .glass-2) {
+  background: var(--mp-surface) !important;
+  border-color: var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+}
+:root[data-theme] body .mopao-app[data-route="/analyst"] .text-gold { color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .mopao-app[data-route="/analyst"] .text-gold { color: var(--mp-accent) !important; }
+
+/* Spot symbol links */
+:root[data-theme] body .markets-table-wrap .market-symbol-line a,
+:root[data-theme] body .markets-table-wrap .market-symbol-line > :first-child { color: var(--mp-ink) !important; }
+
+/* ---------- Toasts and alert popovers ---------- */
+:root[data-theme] body :is(.dex-paid-toast, .mopao-trade-toast, .listing-toast, .mopao-listing-toast, .dex-alert-settings) {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line-2) !important;
+  color: var(--mp-ink) !important;
+  box-shadow: var(--mp-shadow-hover) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] body :is(.dex-paid-toast, .mopao-trade-toast, .listing-toast, .mopao-listing-toast) :is(b, strong) { color: var(--mp-ink) !important; }
+:root[data-theme] body :is(.dex-paid-toast, .mopao-trade-toast, .listing-toast, .mopao-listing-toast) :is(small, span, p) { color: var(--mp-ink-2); }
+:root[data-theme] body :is(.dex-toast-view, .mtt-action) { background: var(--mp-btn) !important; color: var(--mp-accent-ink) !important; border: 0 !important; }
+:root[data-theme] body .mopao-trade-toast.is-success { border-color: var(--mp-up) !important; }
+
+/* ---------- Portfolio ---------- */
+:root[data-theme] body .mopao-app .portfolio-v3 { color: var(--mp-ink-2); }
+:root[data-theme] body .mopao-app .portfolio-v3 :is(h1, h2, h3, h4, strong, b, th, td, label, p, span, small, summary, button, a, div) { color: inherit; }
+:root[data-theme] body .mopao-app .portfolio-v3 :is(h1, h2, h3, strong, b) { color: var(--mp-ink) !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 :is(small, th, label) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 :is(.text-up, .demo-profit, .demo-day-profit, [data-tone="up"]) { color: var(--mp-up) !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 :is(.text-down, .demo-loss, .demo-day-loss, [data-tone="down"]) { color: var(--mp-down) !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 :is(summary, .vault-network-options, .vault-calendar-button, .vault-inline-search, .vault-performance-strip) {
+  background: var(--mp-surface-2) !important;
+  border-color: var(--mp-line) !important;
+  color: var(--mp-ink-2) !important;
+}
+:root[data-theme] body .mopao-app .portfolio-v3 .vault-network-options { box-shadow: var(--mp-shadow-hover) !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 .vault-inline-search input { color: var(--mp-ink) !important; background: transparent !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 .vault-fund-button {
+  background: var(--mp-btn) !important;
+  color: var(--mp-accent-ink) !important;
+  border: 0 !important;
+  box-shadow: 0 10px 22px -12px var(--mp-accent-2) !important;
+}
+:root[data-theme] body .mopao-app .portfolio-v3 .vault-fund-button * { color: inherit !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 table thead,
+:root[data-theme] body .mopao-app .portfolio-v3 th { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 td { border-color: var(--mp-line) !important; }
+:root[data-theme] body .mopao-app .portfolio-v3 [role="tab"][aria-selected="true"],
+:root[data-theme] body .mopao-app .portfolio-v3 button[aria-pressed="true"] { color: var(--mp-ink) !important; box-shadow: inset 0 -2px 0 var(--mp-accent) !important; }
+
+/* ---------- Home (market pulse) ---------- */
+:root[data-theme] body .mopao-app .home-workspace { color: var(--mp-ink-2); }
+:root[data-theme] body .mopao-app .home-workspace :is(h1, h2, h3, strong, b, .home-heading, .home-main-value, .home-ranking-name) { color: var(--mp-ink) !important; }
+:root[data-theme] body .mopao-app .home-workspace :is(small, th, .home-label, .home-eyebrow, .home-chart-caption, .home-chart-dates) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .mopao-app .home-workspace td,
+:root[data-theme] body .mopao-app .home-workspace .home-asset { color: var(--mp-ink-2); }
+:root[data-theme] body .mopao-app .home-workspace :is(.home-positive, .text-up) { color: var(--mp-up) !important; }
+:root[data-theme] body .mopao-app .home-workspace :is(.home-negative, .text-down) { color: var(--mp-down) !important; }
+:root[data-theme] body .mopao-app .home-workspace :is(.home-network-cards > *, .home-period-tabs, .home-intel-tabs, .home-24h-bars, .home-ranking-row) { border-color: var(--mp-line) !important; }
+:root[data-theme] body .mopao-app .home-workspace .home-network-cards > * { background: var(--mp-surface-2) !important; }
+:root[data-theme] body .mopao-app .home-workspace :is(.home-period-tabs, .home-intel-tabs) button[aria-pressed="true"],
+:root[data-theme] body .mopao-app .home-workspace :is(.home-period-tabs, .home-intel-tabs) button[aria-selected="true"] { background: var(--mp-accent-dim) !important; color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .mopao-app .home-workspace :is(.home-period-tabs, .home-intel-tabs) button[aria-pressed="true"],
+:root[data-theme="dark"] body .mopao-app .home-workspace :is(.home-period-tabs, .home-intel-tabs) button[aria-selected="true"] { color: var(--mp-accent) !important; }
+:root[data-theme] body .mopao-app .home-workspace table thead,
+:root[data-theme] body .mopao-app .home-workspace th { background: transparent !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .mopao-app .home-workspace tbody tr:hover { background: var(--mp-surface-2) !important; }
+:root[data-theme] body .mopao-app .home-workspace .home-heading {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] body .mopao-app .home-workspace .home-heading :is(button, a) { color: var(--mp-ink-2) !important; background: transparent; border-color: var(--mp-line) !important; }
+:root[data-theme] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"] { background: var(--mp-accent-dim) !important; color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"] { color: var(--mp-accent) !important; }
+
+/* ---------- Bridge ---------- */
+:root[data-theme] body :is(.bx, .bx-card) {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line) !important;
+  box-shadow: var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--mp-ink);
+}
+:root[data-theme] body .bx-box { background: var(--mp-card) !important; border: 1px solid var(--mp-line) !important; }
+:root[data-theme] body .bx-box:focus-within { border-color: var(--mp-accent) !important; }
+:root[data-theme] body :is(.bx-intro, .bx-top, .bx-bottom, .bx-route dt, .bx-card small, .bx-card p) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body :is(.bx-top b, .bx-amount, .bx-route dd, .bx-card b, .bx-card h2, .bx-card h3) { color: var(--mp-ink) !important; }
+:root[data-theme] body .bx-chip { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; color: var(--mp-ink) !important; }
+:root[data-theme] body .bx-chip b { color: var(--mp-ink) !important; }
+:root[data-theme] body .bx-chip small { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .bx-pct button { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; color: var(--mp-ink-2) !important; }
+:root[data-theme] body .bx-pct button:hover:not(:disabled) { background: var(--mp-accent-dim) !important; color: var(--mp-accent-2) !important; }
+:root[data-theme] body .bx-flip { background: var(--mp-surface) !important; border-color: var(--mp-line-2) !important; color: var(--mp-ink-2) !important; }
+:root[data-theme] body .bx-route { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; }
+:root[data-theme] body .bx-cta { background: var(--mp-btn) !important; color: var(--mp-accent-ink) !important; border: 0 !important; font-weight: 700 !important; }
+:root[data-theme] body .bx-cta:disabled { opacity: .55; }
+/* Theme switch inside the bottom navigation (reachable on phones, where the sidebar is hidden). */
+.mopao-theme-toggle--nav { height: 26px; width: 30px; padding: 0; border-radius: 7px; background: transparent; border-color: transparent; }
+.mopao-theme-toggle--nav svg { width: 14px; height: 14px; }
+@media (min-width: 1200px) { .mopao-theme-toggle--nav { display: none; } }
+
+/* Logo: full "bao + Mopao Terminal" lockup; collapsed sidebar shows only the bao head. */
+.mopao-logo-full { display: block; height: 44px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(120, 60, 20, .16)); }
+.mopao-logo-mark { display: none !important; }
+.mopao-side .mopao-logo-full { height: auto; width: 100%; max-width: 148px; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-full { display: none; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-mark { display: inline-grid !important; }
+.mopao-app[data-sidebar="expanded"] .mopao-side > a:has(.mopao-logo-full) { display: block !important; width: 100%; margin-top: 4px; }
+.mopao-app[data-sidebar="expanded"] .mopao-side .mopao-logo-full { width: 100%; max-width: 112px; height: auto; margin: 0; }
+
+/* Former teal brand colour, now theme-driven (old CSS files point here). */
+:root[data-theme="light"] { --mp-teal: #e06a1f; --mp-chart: #f07a2a; }
+:root[data-theme="dark"] { --mp-teal: #ff8fd0; --mp-chart: #ff8fd0; }
+
+/* ---------- Empty states: the bao mascot instead of bare text ---------- */
+:root[data-theme] :is(.home-list-empty, .home-ranking-empty, .markets-empty, .terminal-empty, .bx-empty, .rs-empty, .vault-pnl-empty, .vault-balances-empty td)::before {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 56px;
+  margin: 0 auto 10px;
+  background: url("/themes/light/bao-sleep.webp") center / contain no-repeat;
+  opacity: .95;
+}
+:root[data-theme] :is(.home-chart-empty, .trade-chart-empty)::before {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 58px;
+  margin: 0 auto 10px;
+  background: url("/themes/light/bao-thinking.webp") center / contain no-repeat;
+}
+:root[data-theme] :is(.home-list-empty, .home-ranking-empty, .markets-empty, .terminal-empty, .bx-empty, .rs-empty, .vault-pnl-empty, .vault-balances-empty td, .home-chart-empty, .trade-chart-empty) {
+  text-align: center;
+  color: var(--mp-ink-3) !important;
+}
+:root[data-theme] .vault-pnl-empty { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+:root[data-theme] .vault-pnl-empty .vault-empty-chart-mark { display: none !important; }
+:root[data-theme] p.terminal-empty::before { width: 46px; height: 40px; margin-bottom: 6px; }
+
+/* ---------- Dark: depth and glow ---------- */
+:root[data-theme="dark"] body .mopao-app :is(.home-panel, .markets-panel, .vault-balance-panel, .vault-pnl-panel, .vault-lower, .trench-column),
+:root[data-theme="dark"] body .terminal-workspace :is(.trade-chart, .terminal-order, .terminal-info, .terminal-tokenbar),
+:root[data-theme="dark"] body .mopao-app[data-sidebar] .mopao-side,
+:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading,
+:root[data-theme="dark"] body .trench-toolbar {
+  background-image: linear-gradient(180deg, rgba(255, 143, 208, .045), rgba(255, 143, 208, 0) 140px) !important;
+}
+/* Active tabs / chips glow softly. */
+:root[data-theme="dark"] body .mopao-app :is(button, a)[aria-pressed="true"]:not(.trade-sides button),
+:root[data-theme="dark"] body .mopao-app [role="tab"][aria-selected="true"],
+:root[data-theme="dark"] body .mopao-side .side-nav-link.is-active { box-shadow: 0 0 18px -6px rgba(255, 143, 208, .55); }
+/* Headline numbers get a faint warm glow. */
+:root[data-theme="dark"] body .mopao-app :is(.home-main-value, .terminal-metric-lead b, .vault-balance-panel strong) { text-shadow: 0 0 22px rgba(255, 143, 208, .25); }
+/* Links that were teal. */
+:root[data-theme] body .mopao-app .home-workspace a { color: var(--mp-accent-2); }
+:root[data-theme="dark"] body .mopao-app .home-workspace a { color: var(--mp-accent); }
+:root[data-theme] body .mopao-app .home-workspace .home-positive { background: var(--mp-up-dim) !important; }
+
+/* ---------- Logo glow (Dark) ---------- */
+:root[data-theme="dark"] .mopao-logo-full { filter: drop-shadow(0 0 12px rgba(255, 190, 140, .28)) drop-shadow(0 2px 4px rgba(0, 0, 0, .5)); }
+:root[data-theme="dark"] .mopao-logo-mark img { filter: drop-shadow(0 0 10px rgba(255, 190, 140, .3)); }
+
+/* ---------- App logo (compact): bao head + crisp wordmark. The 3D lockup stays for landing/marketing. ---------- */
+:root[data-theme="light"] { --mp-logo-ink: #8a3a12; }
+:root[data-theme="dark"] { --mp-logo-ink: #fff1e4; }
+.mopao-logo-mark { display: inline-grid !important; }
+.mopao-logo-text { display: flex; flex-direction: column; line-height: 1; white-space: nowrap; }
+.mopao-logo-text b { font: 800 21px/1 var(--font-display); letter-spacing: -.025em; color: var(--mp-logo-ink); }
+.mopao-logo-text small { margin-top: 4px; font: 700 8.5px/1 var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--mp-accent-2); }
+:root[data-theme="dark"] .mopao-logo-text small { color: var(--mp-accent); }
+:root[data-theme="dark"] .mopao-logo-text b { text-shadow: 0 0 18px rgba(255, 190, 140, .22); }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-text { display: none; }
+
+/* Logo per theme: Light = the 3D lockup (fits the cream UI), Dark = compact bao + crisp cream wordmark.
+   Collapsed sidebar = bao head only. */
+.mopao-logo-full { display: block !important; }
+.mopao-logo-compact { display: none; align-items: center; gap: 9px; }
+.mopao-logo-full-dark { display: none; }
+:root[data-theme="dark"] .mopao-logo-full { display: none !important; }
+:root[data-theme="dark"] .mopao-logo-compact { display: inline-flex; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-full { display: none !important; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-compact { display: inline-flex; }
+.mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-text { display: none; }
+:root[data-theme="light"] body .mopao-app[data-sidebar="expanded"] .mopao-side .mopao-logo-full { width: 112px; max-width: 112px; height: auto; }
+
+/* Sidebar logo spacing as before (room above it for the collapse button). */
+:root[data-theme] body .mopao-app[data-sidebar="expanded"] .mopao-side > a:first-of-type { display: flex !important; align-items: center; margin-bottom: 24px !important; }
+
+/* Trenches search box (old light-blue wrapper). */
+:root[data-theme] body .trench-toolbar .trench-search {
+  background: var(--mp-card) !important;
+  border: 1px solid var(--mp-line) !important;
+  color: var(--mp-ink-3) !important;
+  box-shadow: none !important;
+}
+:root[data-theme] body .trench-toolbar .trench-search input { background: transparent !important; border: 0 !important; color: var(--mp-ink) !important; }
+:root[data-theme] body .trench-toolbar .trench-search:focus-within { border-color: var(--mp-accent) !important; }
+
+/* Generated: Dark copies of Light-only layout rules from older CSS (layout only, no colours). */
+:root[data-theme="dark"] .site-header{position: sticky;top: 10px;z-index: 25;margin: 10px 0 30px !important;padding: 10px 14px !important}
+:root[data-theme="dark"] .mopao-app{max-width:1600px}
+:root[data-theme="dark"] .page-canvas{padding:26px}
+@media(max-width:700px){:root[data-theme="dark"] .page-canvas{padding:14px}}
+:root[data-theme="dark"] .page-canvas{padding:12px 0}
+:root[data-theme="dark"] .site-header{margin-bottom:18px !important}
+:root[data-theme="dark"] .page-canvas table{width:100%}
+:root[data-theme="dark"] .hud::before,:root[data-theme="dark"] .hud::after{display:none}
+:root[data-theme="dark"] .site-header{position:relative;top:0;margin:0 0 24px !important;padding:8px 0 !important}
+:root[data-theme="dark"] .mopao-app[data-route="/trenches"] .site-header{margin-bottom:8px!important;padding:4px 0!important}
+:root[data-theme="dark"] .mopao-app[data-route="/trenches"]{max-width:none!important;width:100%;padding-left:204px!important;padding-right:12px!important;padding-top:10px!important}
+@media(max-width:1199px){:root[data-theme="dark"] .mopao-app[data-route="/trenches"]{padding-left:12px!important}}
+@media(min-width:1200px){:root[data-theme="dark"] .mopao-app[data-sidebar]{max-width:none!important;padding-left:204px!important;padding-right:16px!important}}
+@media(min-width:1200px){:root[data-theme="dark"] .mopao-app[data-sidebar="collapsed"]{padding-left:88px!important}}
+:root[data-theme="dark"] .trench-column::before,:root[data-theme="dark"] .trench-column::after{display:none}
+:root[data-theme="dark"] .mopao-app[data-route^="/trade/"][data-sidebar]{padding:0!important;max-width:none!important}
+
+/* ---------- Sidebar wallet card ---------- */
+.mopao-side-wallet {
+  display: flex; flex-direction: column; gap: 10px; margin-top: auto; margin-bottom: 10px; padding: 12px;
+  border-radius: 14px; border: 1px solid var(--mp-line); background: var(--mp-surface-2);
+}
+:root[data-theme="dark"] .mopao-side-wallet { background-image: linear-gradient(160deg, rgba(255, 143, 208, .12), rgba(255, 143, 208, 0) 70%); }
+.mopao-side-wallet + .mopao-theme-toggle { margin-top: 0; }
+.msw-head { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+.msw-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mp-ink-3); }
+.msw-label svg { width: 13px; height: 13px; }
+.msw-total { font: 700 19px/1.1 var(--font-mono); letter-spacing: -.02em; color: var(--mp-ink); }
+.msw-note, .msw-hint { margin: 0; font-size: 11px; line-height: 1.4; color: var(--mp-ink-3); }
+.msw-skeleton { display: block; width: 80px; height: 18px; border-radius: 6px; background: var(--mp-line); animation: msw-pulse 1.2s ease-in-out infinite; }
+@keyframes msw-pulse { 50% { opacity: .5; } }
+.msw-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border: 0; border-radius: 10px;
+  background: var(--mp-btn); color: var(--mp-accent-ink); font: 700 12.5px var(--font-sans); cursor: pointer;
+  box-shadow: 0 8px 18px -10px var(--mp-accent-2);
+}
+.msw-primary svg { width: 14px; height: 14px; }
+.msw-primary:hover { filter: brightness(1.05); }
+
+/* ---------- Popovers: Sound settings, Alerts ---------- */
+:root[data-theme] body :is(.sound-settings, .dex-alert-settings) {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line-2) !important;
+  color: var(--mp-ink) !important;
+  box-shadow: var(--mp-shadow-hover), 0 24px 48px -20px rgba(0, 0, 0, .55) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme] body :is(.sound-settings, .dex-alert-settings) :is(header, header b, header strong, h2, h3) { color: var(--mp-ink) !important; }
+:root[data-theme] body :is(.sound-settings, .dex-alert-settings) :is(small, label, .sound-volume, .dex-alert-networks small) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body :is(.sound-grid button, .dex-alert-networks button, .sound-preview button, .sound-test) {
+  background: var(--mp-surface-2) !important;
+  border: 1px solid var(--mp-line) !important;
+  color: var(--mp-ink-2) !important;
+}
+:root[data-theme] body :is(.sound-grid button, .dex-alert-networks button):hover:not(:disabled) { border-color: var(--mp-line-2) !important; color: var(--mp-ink) !important; }
+:root[data-theme] body :is(.sound-grid button[aria-checked="true"], .dex-alert-networks button[aria-pressed="true"]) {
+  background: var(--mp-accent-dim) !important;
+  border-color: var(--mp-accent) !important;
+  color: var(--mp-accent-2) !important;
+}
+:root[data-theme="dark"] body :is(.sound-grid button[aria-checked="true"], .dex-alert-networks button[aria-pressed="true"]) { color: var(--mp-accent) !important; }
+:root[data-theme] body :is(.sound-grid button, .sound-preview button, .sound-test):disabled { opacity: .45; }
+/* Sound picker embedded in the Alerts popover: a section, not a second popover. */
+:root[data-theme] body .dex-alert-settings .sound-settings { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0; }
+:root[data-theme] body .dex-alert-sound { border-top-color: var(--mp-line) !important; }
+:root[data-theme] body .sound-volume b { color: var(--mp-ink) !important; }
+:root[data-theme] body .sound-volume input { accent-color: var(--mp-accent); }
+:root[data-theme] body .dex-alert-settings .dex-alert-option {
+  background: var(--mp-surface-2) !important;
+  border: 1px solid var(--mp-line) !important;
+  color: var(--mp-ink-2) !important;
+}
+:root[data-theme] body .dex-alert-settings .dex-alert-option[aria-checked="true"] { color: var(--mp-ink) !important; border-color: var(--mp-line-2) !important; }
+:root[data-theme] body .dex-alert-option[aria-checked="true"] .dex-alert-switch { background: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .dex-alert-option[aria-checked="true"] .dex-alert-switch { background: var(--mp-accent) !important; }
+:root[data-theme] body .dex-alert-settings input:checked { background: var(--mp-accent-2) !important; }
+
+/* Bottom bar text (Trade menu, Alerts, language) */
+:root[data-theme] body .mopao-app :is(.terminal-bottom-nav, .home-bottom-nav) :is(summary, .dex-alert-toggle, .language-trigger, .language-trigger span) { color: var(--mp-ink-2) !important; }
+:root[data-theme] body .mopao-app :is(.terminal-bottom-nav, .home-bottom-nav) :is(summary, .dex-alert-toggle):hover { color: var(--mp-ink) !important; }
+:root[data-theme] body .trade-nav-menu .is-active,
+:root[data-theme] body .trade-nav-menu summary.is-active { color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .trade-nav-menu .is-active,
+:root[data-theme="dark"] body .trade-nav-menu summary.is-active { color: var(--mp-accent) !important; }
+
+/* Component-local ink variables from older CSS -> theme tokens. */
+:root[data-theme] body .home-workspace { --home-ink: var(--mp-ink); --home-muted: var(--mp-ink-3); --home-line: var(--mp-line); }
+:root[data-theme] body .bx { --ink: var(--mp-ink); --ink-2: var(--mp-ink-2); --ink-3: var(--mp-ink-3); --line: var(--mp-line); }
+:root[data-theme] body .terminal-order { --ui-ink: var(--mp-ink); --ui-ink-2: var(--mp-ink-2); --ui-ink-3: var(--mp-ink-3); }
+:root[data-theme] body .terminal-order :is(.trade-balance-row, .trade-balance-row span) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .terminal-order .pay-from-symbol { color: var(--mp-ink) !important; }
+:root[data-theme] body .home-workspace :is(.home-period-tabs, .home-ranking-tabs) button:not([aria-pressed="true"]):not([aria-selected="true"]) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .mopao-app :is(em, span, b, small).is-up { color: var(--mp-up) !important; }
+:root[data-theme] body .mopao-app :is(em, span, b, small).is-down { color: var(--mp-down) !important; }
+
+/* "Risk Checked" is a safety badge: green, not the brand accent. */
+:root[data-theme] body .markets-curated {
+  background: var(--mp-up-dim) !important;
+  border: 1px solid color-mix(in srgb, var(--mp-up) 45%, transparent) !important;
+  color: var(--mp-up) !important;
+  box-shadow: none !important;
+}
+:root[data-theme] body .markets-curated svg { color: var(--mp-up) !important; }
+
+/* Spot view tabs (All Markets / Hot / ...): text + thin underline, no filled block. */
+:root[data-theme] body .markets-view-tabs button[aria-pressed="true"],
+:root[data-theme] body .markets-view-tabs button[aria-selected="true"] {
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--mp-accent) !important;
+}
+
+/* ---------- Hidden surfaces: menus, popovers, dropdowns, sheets, dialogs, tooltips ---------- */
+:root[data-theme] body :is(
+  .language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div,
+  .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .markets-toast,  .spot-expiry-options, .spot-risk-popover, .spot-info-dialog,
+  .bx-menu, .rs-sheet, .vault-calendar, .wallet-deposit-sheet, .withdraw-network-options, .token-image-dialog, .trade-nav-flyout
+) {
+  background: var(--mp-surface) !important;
+  border: 1px solid var(--mp-line-2) !important;
+  color: var(--mp-ink) !important;
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .45), var(--mp-shadow) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root[data-theme="dark"] body :is(
+  .language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div,
+  .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .spot-expiry-options, .spot-risk-popover, .spot-info-dialog,
+  .bx-menu, .rs-sheet, .vault-calendar, .wallet-deposit-sheet, .withdraw-network-options, .token-image-dialog, .trade-nav-flyout
+) { background-image: linear-gradient(180deg, rgba(255, 143, 208, .05), rgba(255, 143, 208, 0) 120px) !important; }
+
+/* Rows and buttons inside those surfaces */
+:root[data-theme] body :is(.language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div, .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .spot-expiry-options, .bx-menu, .withdraw-network-options, .trade-nav-flyout) :is(a, button, li, [role="option"], [role="menuitem"], [role="menuitemradio"]) {
+  color: var(--mp-ink-2) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+:root[data-theme] body :is(.language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div, .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .spot-expiry-options, .bx-menu, .withdraw-network-options, .trade-nav-flyout) :is(a, button, li, [role="option"], [role="menuitem"], [role="menuitemradio"]):hover {
+  background: var(--mp-surface-2) !important;
+  color: var(--mp-ink) !important;
+}
+:root[data-theme] body :is(.language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div, .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .spot-expiry-options, .bx-menu, .withdraw-network-options, .trade-nav-flyout) :is([aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], [aria-current="page"], .is-active, .active) {
+  background: var(--mp-accent-dim) !important;
+  color: var(--mp-accent-2) !important;
+}
+:root[data-theme="dark"] body :is(.language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div, .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .spot-expiry-options, .bx-menu, .withdraw-network-options, .trade-nav-flyout) :is([aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], [aria-current="page"], .is-active, .active) { color: var(--mp-accent) !important; }
+:root[data-theme] body :is(.language-menu, .mopao-profile-menu, .pay-from-menu,  .bx-menu, .rs-sheet, .vault-calendar, .wallet-deposit-sheet, .spot-risk-popover, .spot-info-dialog, .token-image-dialog) :is(h2, h3, h4, b, strong, .mopao-profile-title, .bx-menu-name, .bx-menu-head) { color: var(--mp-ink) !important; }
+:root[data-theme] body :is(.language-menu, .mopao-profile-menu, .pay-from-menu,  .bx-menu, .rs-sheet, .vault-calendar, .wallet-deposit-sheet, .spot-risk-popover, .spot-info-dialog, .token-image-dialog) :is(small, p, .bx-menu-bal, .vault-calendar-note) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body :is(.wallet-deposit-sheet, .rs-sheet, .spot-info-dialog, .token-image-dialog, .vault-calendar) :is(input, select, textarea) {
+  background: var(--mp-card) !important; border-color: var(--mp-line) !important; color: var(--mp-ink) !important;
+}
+:root[data-theme] body :is(.wallet-deposit-sheet, .rs-sheet, .vault-calendar) :is(.bg-gold, .rs-primary, .vault-calendar-download, button[type="submit"]) {
+  background: var(--mp-btn) !important; color: var(--mp-accent-ink) !important; border: 0 !important;
+}
+:root[data-theme] body .vault-calendar-grid > * { border-color: var(--mp-line) !important; }
+
+/* Backdrops behind sheets and dialogs */
+:root[data-theme] body :is(.rs-overlay, .token-image-overlay, .vault-calendar-overlay, .wallet-deposit-overlay) {
+  background: rgba(20, 10, 4, .35) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+}
+:root[data-theme="dark"] body :is(.rs-overlay, .token-image-overlay, .vault-calendar-overlay, .wallet-deposit-overlay) { background: rgba(8, 4, 18, .62) !important; }
+
+/* Tooltips (CSS ::after on [data-tooltip]) */
+:root[data-theme] body :is(.holder-metric, .trench-socials a, .markets-curated, [data-tooltip])[data-tooltip]::after {
+  background: var(--mp-ink) !important;
+  color: var(--mp-bg) !important;
+  border: 0 !important;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45) !important;
+}
+:root[data-theme="dark"] body :is(.holder-metric, .trench-socials a, .markets-curated, [data-tooltip])[data-tooltip]::after {
+  background: var(--mp-surface-3) !important;
+  color: var(--mp-ink) !important;
+  border: 1px solid var(--mp-line-2) !important;
+}
+
+/* Deposit / Withdraw sheets: contents */
+:root[data-theme] body .wallet-deposit-sheet :is(h2, h3, .withdraw-network-selected, .withdraw-network-current b, .deposit-network-list b, .deposit-network-list strong) { color: var(--mp-ink) !important; }
+:root[data-theme] body .wallet-deposit-sheet :is(.deposit-subtitle, .withdraw-amount-label, .withdraw-equivalent, .withdraw-network-note, .withdraw-currency, label, small, p) { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .wallet-deposit-sheet :is(.deposit-network-list button, .deposit-network-list a, .withdraw-percentages button, .withdraw-network-picker > button) {
+  background: var(--mp-surface-2) !important;
+  border: 1px solid var(--mp-line) !important;
+  color: var(--mp-ink) !important;
+  box-shadow: none !important;
+}
+:root[data-theme] body .wallet-deposit-sheet :is(.deposit-network-list button, .deposit-network-list a, .withdraw-percentages button):hover:not(:disabled) { border-color: var(--mp-accent) !important; background: var(--mp-card-hover) !important; }
+:root[data-theme] body .wallet-deposit-sheet .withdraw-percentages button:disabled { opacity: .5; }
+:root[data-theme] body .wallet-deposit-sheet .withdraw-network-picker,
+:root[data-theme] body .wallet-deposit-sheet .withdraw-network-current { background: var(--mp-surface-2) !important; border-color: var(--mp-line) !important; color: var(--mp-ink) !important; }
+:root[data-theme] body .wallet-deposit-sheet .withdraw-network-current small { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .wallet-deposit-sheet :is(input, textarea, .withdraw-recipient, .withdraw-content input) { background: var(--mp-card) !important; border: 1px solid var(--mp-line) !important; color: var(--mp-ink) !important; }
+:root[data-theme] body .wallet-deposit-sheet input::placeholder { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .wallet-deposit-sheet :is(button[type="submit"], .withdraw-submit, .bg-gold, .deposit-copy-button) { background: var(--mp-btn) !important; color: var(--mp-accent-ink) !important; border: 0 !important; font-weight: 700 !important; }
+:root[data-theme] body .wallet-deposit-sheet :is(button[type="submit"], .withdraw-submit, .deposit-copy-button):disabled { opacity: .45; }
+:root[data-theme] body .wallet-deposit-sheet [aria-label="Close"],
+:root[data-theme] body .wallet-deposit-sheet .deposit-close { color: var(--mp-ink-2) !important; }
+:root[data-theme] body .wallet-deposit-sheet .deposit-qr { background: #fff !important; border-radius: 12px; }
+
+/* ---------- Light: warm depth (soft highlight at the top of panels) ---------- */
+:root[data-theme="light"] body .mopao-app :is(.home-panel, .markets-panel, .vault-balance-panel, .vault-pnl-panel, .vault-lower, .trench-column),
+:root[data-theme="light"] body .terminal-workspace :is(.trade-chart, .terminal-order, .terminal-info, .terminal-tokenbar),
+:root[data-theme="light"] body .mopao-app[data-sidebar] .mopao-side,
+:root[data-theme="light"] body .mopao-app .home-workspace .home-heading,
+:root[data-theme="light"] body .trench-toolbar {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 120px) !important;
+}
+:root[data-theme="light"] body .mopao-app :is(.home-main-value, .terminal-metric-lead b, .vault-balance-panel strong) { text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+
+/* ---------- Trade panel % Balance slider ---------- */
+:root[data-theme] body .terminal-order input.trade-balance-slider { --slider-accent: var(--mp-accent-2); }
+:root[data-theme="dark"] body .terminal-order input.trade-balance-slider { --slider-accent: var(--mp-accent); }
+:root[data-theme] body .terminal-order[data-side=sell] input.trade-balance-slider { --slider-accent: var(--mp-down); }
+:root[data-theme] body .trade-balance-slider::-webkit-slider-runnable-track {
+  height: 5px; border-radius: 5px; border: 0;
+  background: linear-gradient(90deg, var(--slider-accent) var(--fill, 0%), var(--mp-line) var(--fill, 0%));
+}
+:root[data-theme] body .trade-balance-slider::-moz-range-track { height: 5px; border-radius: 5px; border: 0; background: var(--mp-line); }
+:root[data-theme] body .trade-balance-slider::-moz-range-progress { height: 5px; border-radius: 5px; background: var(--slider-accent); }
+:root[data-theme] body .trade-balance-slider::-webkit-slider-thumb { border-color: var(--mp-surface) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--slider-accent) 25%, transparent), 0 2px 6px rgba(0, 0, 0, .3) !important; }
+:root[data-theme] body .trade-balance-slider::-moz-range-thumb { border-color: var(--mp-surface) !important; }
+:root[data-theme] body .trade-slider-heading b { color: var(--mp-ink) !important; font-weight: 600 !important; }
+:root[data-theme] body .trade-slider-heading span { color: var(--mp-ink-3) !important; }
+
+/* ---------- Trade terminal: tabs + limit price field ---------- */
+/* Underline tabs (Trades/Holders, Open Orders/Order History): underline only, no filled box. */
+:root[data-theme] body .terminal-workspace [role="tab"][aria-selected="true"]:not(.spot-target-tabs *) { background: transparent !important; }
+/* Price / Market Cap is a segmented toggle: filled pill, no underline. */
+:root[data-theme] body .spot-target-tabs [role="tab"][aria-selected="true"] { background: var(--mp-accent-dim) !important; box-shadow: inset 0 0 0 1px var(--mp-accent) !important; color: var(--mp-accent-2) !important; }
+:root[data-theme="dark"] body .spot-target-tabs [role="tab"][aria-selected="true"] { color: var(--mp-accent) !important; }
+/* Target price field: one theme-coloured box, the input inside stays transparent. */
+:root[data-theme] body .spot-limit-field > div { background: var(--mp-card) !important; border: 1px solid var(--mp-line) !important; box-shadow: none !important; }
+:root[data-theme] body .spot-limit-field > div:focus-within { border-color: var(--mp-accent) !important; }
+:root[data-theme] body .spot-limit-field input { background: transparent !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; color: var(--mp-ink) !important; caret-color: var(--mp-accent); }
+:root[data-theme] body .spot-limit-field input::placeholder { color: var(--mp-ink-3) !important; }
+:root[data-theme] body .spot-limit-field :is(b, .spot-target-currency) { color: var(--mp-ink-3) !important; }
+/* Open Orders / Order History: underline tabs like Trades/Holders, no filled box. */
+:root[data-theme] body .mopao-app .spot-open-orders.spot-open-orders > header button[aria-pressed][aria-pressed] { background: transparent !important; box-shadow: none !important; }
+:root[data-theme] body .spot-open-orders > header button[aria-pressed="true"] { color: var(--mp-ink) !important; border-bottom-color: var(--mp-accent) !important; }
+/* Dark token header: lift it off the page (card tone + soft candy glow) so the top doesn't read as a black band. */
+:root[data-theme="dark"] body .terminal-tokenbar.spot-trade-header, :root[data-theme="dark"] body .terminal-tokenbar {
+  background: radial-gradient(120% 160% at 0% 0%, rgba(255, 143, 208, .16), transparent 55%), linear-gradient(180deg, #2c2150, var(--mp-card)) !important;
+  border-color: var(--mp-line-2) !important;
+}

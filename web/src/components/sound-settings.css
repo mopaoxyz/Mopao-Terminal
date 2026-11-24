@@ -1,0 +1,47 @@
+/* Sound picker: chip grid + volume, Mopao glass/teal. */
+.sound-settings { display: grid; gap: 10px; }
+.sound-settings header { display: flex; align-items: center; justify-content: space-between; }
+.sound-power { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--mp-ink); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.sound-power[aria-checked="false"] { color: var(--mp-ink-3); }
+.sound-test { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--mp-teal) 30%, transparent); background: color-mix(in srgb, var(--mp-teal) 10%, transparent); color: var(--mp-teal); font-size: 10.5px; font-weight: 700; cursor: pointer; }
+.sound-test:disabled { opacity: .45; cursor: not-allowed; }
+.sound-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+.sound-grid button { display: inline-flex; align-items: center; gap: 4px; height: 25px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(87, 118, 151, .24); background: rgba(255, 255, 255, .42); color: var(--mp-ink-2); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.sound-grid button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--mp-teal) 45%, transparent); }
+.sound-grid button[aria-checked="true"] { background: color-mix(in srgb, var(--mp-teal) 16%, transparent); border-color: var(--mp-teal); color: var(--mp-teal); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mp-teal) 25%, transparent); }
+.sound-grid button:disabled { opacity: .45; cursor: not-allowed; }
+.sound-volume { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 8px; font-size: 10px; font-weight: 700; color: var(--mp-ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.sound-volume b { color: var(--mp-ink); font-variant-numeric: tabular-nums; }
+.sound-volume input { grid-column: 1 / -1; appearance: none; width: 100%; height: 5px; border-radius: 999px; background: linear-gradient(90deg, var(--mp-teal) var(--fill, 80%), rgba(87, 118, 151, .22) var(--fill, 80%)); cursor: pointer; }
+.sound-volume input::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--mp-teal); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(22, 50, 74, .3); }
+.sound-volume input::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--mp-teal); border: 2px solid #fff; }
+.sound-volume input:disabled { opacity: .45; cursor: not-allowed; }
+.sound-preview { display: flex; gap: 6px; }
+.sound-preview button { flex: 1; height: 26px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--mp-teal) 30%, transparent); background: rgba(255, 255, 255, .5); color: var(--mp-teal); font-size: 11px; font-weight: 600; cursor: pointer; }
+
+/* Per-event slots: 2x2 cards showing the chosen sound; the grid below edits the active one. */
+.sound-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sound-slots button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 8px 10px; border: 1px solid var(--mp-line); border-radius: 10px; background: var(--mp-surface-2); color: var(--mp-ink-2); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.sound-slots button:hover:not(:disabled) { border-color: var(--mp-line-2); }
+.sound-slots button[aria-selected="true"] { border-color: var(--mp-accent); background: var(--mp-accent-dim); box-shadow: inset 0 0 0 1px var(--mp-accent); }
+.sound-slots button:disabled { opacity: .45; cursor: not-allowed; }
+.sound-slot-name { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--mp-ink); }
+.sound-slots .is-buy svg { color: #2fbf71; }
+.sound-slots .is-sell svg { color: #f0566a; }
+.sound-slots .is-dexPaid svg, .sound-slots .is-listing svg { color: var(--mp-accent); }
+.sound-slots small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--mp-ink-3); }
+.sound-slots button[aria-selected="true"] small { color: var(--mp-accent-2, var(--mp-accent)); }
+.sound-settings .sound-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.sound-settings .sound-grid button { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.sound-settings .sound-grid button svg { flex-shrink: 0; opacity: .75; }
+.sound-settings .sound-grid button[aria-checked="true"] svg { opacity: 1; }
+
+/* Alerts popover holds the full picker; keep it inside the viewport. */
+.dex-alert-settings { max-height: calc(100vh - 72px); overflow-y: auto; scrollbar-width: thin; }
+
+/* Alerts popover: Alerts | Sound tabs so the panel stays short. */
+.dex-alert-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 2px 0 10px; padding: 4px; border-radius: 12px; background: var(--mp-surface-2); border: 1px solid var(--mp-line); }
+.dex-alert-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; border: 0; border-radius: 9px; background: transparent; color: var(--mp-ink-3); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.dex-alert-tabs button:hover { color: var(--mp-ink); }
+.dex-alert-tabs button[aria-selected="true"] { background: var(--mp-accent-dim); color: var(--mp-accent-2, var(--mp-accent)); box-shadow: inset 0 0 0 1px var(--mp-accent); }
+.dex-alert-settings .dex-alert-sound { margin-top: 0; padding-top: 0; border-top: 0; }
