@@ -152,6 +152,17 @@
   html:root[data-theme] body .trade-phone-dialog .sound-volume { padding: 2px 2px 6px !important; box-sizing: border-box; }
   html:root[data-theme] body .trade-phone-dialog .sound-volume input { width: 100% !important; max-width: 100%; box-sizing: border-box; margin: 6px 0 0; }
   html:root[data-theme="dark"] body .trade-phone-dialog .sound-grid button[aria-checked="true"], html:root[data-theme="dark"] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { background: rgba(168, 140, 255, .16) !important; border-color: rgba(168, 140, 255, .45) !important; color: var(--mp-ink) !important; box-shadow: none !important; }
+  /* Trade sound sheet, two clear levels: EVENT cards (what happens) and SOUND tiles (which sound it plays). Events are bigger bordered cards with a coloured icon;
+     sounds are lighter outline tiles with a check on the active one. Section labels say which comes first. */
+  html:root[data-theme] body .trade-phone-dialog .sound-section { display: block; margin: 4px 0 -4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mp-ink-3); }
+  html:root[data-theme] body .trade-phone-dialog .sound-slots button { border-width: 1.5px !important; background: var(--mp-surface-2) !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-slots button small { font-size: 12.5px !important; color: var(--mp-ink-2) !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { border-color: var(--mp-accent) !important; box-shadow: 0 0 0 1px var(--mp-accent) inset !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button { background: transparent !important; border: 1px solid var(--mp-line) !important; border-radius: 10px !important; min-height: 38px !important; font-weight: 500 !important; color: var(--mp-ink-2) !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { color: var(--mp-ink) !important; border-color: var(--mp-accent) !important; font-weight: 700 !important; position: relative; }
+  html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"]::after { content: "¹3"; margin-left: auto; font-size: 12px; font-weight: 800; color: var(--mp-accent); }
+  html:root[data-theme="dark"] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { background: rgba(168, 140, 255, .12) !important; border-color: rgba(168, 140, 255, .5) !important; }
+  html:root[data-theme="dark"] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"]::after { color: #c9b8ff; }
   /* Language picker (About): the selected language was a pink block; same lavender active state as the chips. */
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] :is(span, svg) { color: var(--mp-ink) !important; }
