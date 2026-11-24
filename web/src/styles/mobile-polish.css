@@ -160,7 +160,7 @@
   html:root[data-theme] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { border-color: var(--mp-accent) !important; box-shadow: 0 0 0 1px var(--mp-accent) inset !important; }
   html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button { background: transparent !important; border: 1px solid var(--mp-line) !important; border-radius: 10px !important; min-height: 38px !important; font-weight: 500 !important; color: var(--mp-ink-2) !important; }
   html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { color: var(--mp-ink) !important; border-color: var(--mp-accent) !important; font-weight: 700 !important; position: relative; }
-  html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"]::after { content: "713"; margin-left: auto; font-size: 12px; font-weight: 800; color: var(--mp-accent); }
+  html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"]::after { content: "✓"; margin-left: auto; font-size: 12px; font-weight: 800; color: var(--mp-accent); }
   html:root[data-theme="dark"] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { background: rgba(168, 140, 255, .12) !important; border-color: rgba(168, 140, 255, .5) !important; }
   html:root[data-theme="dark"] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"]::after { color: #c9b8ff; }
   /* Language picker (About): the selected language was a pink block; same lavender active state as the chips. */
