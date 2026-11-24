@@ -19,7 +19,7 @@ const PAGES: Item[] = [
   { id: "p-explore", kind: "page", label: "Explore", to: "/trenches", icon: <Compass size={14} /> },
   { id: "p-robinhood", kind: "page", label: "Robinhood Chain", hint: "curated on-chain markets", to: "/robinhood", icon: <Globe2 size={14} /> },
   { id: "p-watch", kind: "page", label: "Watchlist", to: "/watchlist", icon: <Star size={14} /> },
-  { id: "p-portfolio", kind: "page", label: "Portfolio", hint: "your holdings, priced and explained", to: "/watchlist?view=portfolio", icon: <Wallet size={14} /> },
+  { id: "p-portfolio", kind: "page", label: "Portfolio", hint: "your holdings, priced and explained", to: "/portfolio", icon: <Wallet size={14} /> },
   { id: "p-analyst", kind: "page", label: "Analyst", to: "/analyst", icon: <MessageSquareText size={14} /> },
   { id: "p-status", kind: "page", label: "Status", to: "/status", icon: <LayoutGrid size={14} /> },
   { id: "p-keys", kind: "page", label: "Analyst access", hint: "MOPAO service and holder tiers", to: "/badge", icon: <LayoutGrid size={14} /> },

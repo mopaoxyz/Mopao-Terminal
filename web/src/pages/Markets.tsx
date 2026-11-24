@@ -157,6 +157,6 @@ export default function Markets() {useLanguage();
     </>}
     </div>
     {notice && <button className="markets-toast" role="status" onClick={() => setNotice('')}>{notice}<X size={11}/></button>}
-    <nav className="terminal-bottom-nav markets-bottom-nav" aria-label="Terminal navigation"><div className="terminal-bottom-links"><Link to="/"><House size={13}/>{t("Home")}</Link><Link to="/trenches"><NavFlame size={13} strokeWidth={1.75}/>{t("Trenches")}</Link><Link to="/spot" aria-current="page"><NavSpot size={13} strokeWidth={1.75}/>{t("Spot")}</Link><Link to="/watchlist?view=portfolio"><Wallet size={13}/>{t("Portfolio")}</Link><Link to="/analyst"><NavAI size={13} strokeWidth={1.75}/>{t("Mopao AI")}</Link></div><span>{TRADE_CHAINS.length} networks</span></nav>
+    <nav className="terminal-bottom-nav markets-bottom-nav" aria-label="Terminal navigation"><div className="terminal-bottom-links"><Link to="/"><House size={13}/>{t("Home")}</Link><Link to="/trenches"><NavFlame size={13} strokeWidth={1.75}/>{t("Trenches")}</Link><Link to="/spot" aria-current="page"><NavSpot size={13} strokeWidth={1.75}/>{t("Spot")}</Link><Link to="/portfolio"><Wallet size={13}/>{t("Portfolio")}</Link><Link to="/analyst"><NavAI size={13} strokeWidth={1.75}/>{t("Mopao AI")}</Link></div><span>{TRADE_CHAINS.length} networks</span></nav>
   </section>;
 }

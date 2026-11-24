@@ -3,7 +3,7 @@ import {LayoutGrid,Flame,Wallet,MessageSquareText,ChartCandlestick,ArrowLeftRigh
 import {useLanguage} from "../lib/language";
 import {TradeMenu} from "./TradeMenu";
 import {ThemeToggle} from "./ThemeToggle";
-const links=[{to:'/',label:'Home',icon:LayoutGrid,end:true},{to:'/trenches',label:'Trenches',icon:Flame},{to:'/watchlist?view=portfolio',label:'Portfolio',icon:Wallet},{to:'/analyst',label:'Mopao AI',icon:MessageSquareText}];
+const links=[{to:'/',label:'Home',icon:LayoutGrid,end:true},{to:'/trenches',label:'Trenches',icon:Flame},{to:'/portfolio',label:'Portfolio',icon:Wallet},{to:'/analyst',label:'Mopao AI',icon:MessageSquareText}];
 const phoneLinks = [
   ...links.slice(0, 2),
   {to:"/spot",label:"Spot",icon:ChartCandlestick},

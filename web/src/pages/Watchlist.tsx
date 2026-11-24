@@ -1,6 +1,5 @@
-import MopaoPortfolio from './MopaoPortfolio';
 import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Star, X, Wallet, ListChecks } from "lucide-react";
 import clsx from "clsx";
@@ -89,7 +88,7 @@ function CompareChart({ symbols, days }: { symbols: string[]; days: number }) {
   );
 }
 
-export default function Watchlist(){const [params]=useSearchParams();return params.get('view')==='portfolio'?<MopaoPortfolio/>:<SavedWatchlist/>;}
+export default function Watchlist(){const [params]=useSearchParams();return params.get('view')==='portfolio'?<Navigate to="/portfolio" replace/>:<SavedWatchlist/>;}
 function SavedWatchlist() {
   const wl = useWatchlist();
   const holdings = useHoldings();

@@ -11,6 +11,7 @@ import Markets from "./pages/Markets";
 import RobinhoodPoolPage from "./pages/RobinhoodPool";
 import CoinPage from "./pages/Coin";
 import Watchlist from "./pages/Watchlist";
+import MopaoPortfolio from "./pages/MopaoPortfolio";
 import Analyst from "./pages/Analyst";
 import Status from "./pages/Status";
 import Shared from "./pages/Shared";
@@ -75,6 +76,7 @@ export default function App() {
         <Route path="robinhood/pool/:address" element={<RobinhoodPoolPage />} />
         <Route path="coin/:id" element={<CoinPage />} />
         <Route path="watchlist" element={<Watchlist />} />
+        <Route path="portfolio" element={<MopaoPortfolio />} />
         <Route path="analyst" element={<Analyst />} />
         <Route path="status" element={<Status />} />
         <Route path="s/:id" element={<Shared />} />

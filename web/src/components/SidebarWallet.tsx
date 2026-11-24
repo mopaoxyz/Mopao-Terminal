@@ -35,7 +35,7 @@ export function SidebarWallet() {
 
   return (
     <div className="mopao-side-wallet">
-      <NavLink to="/watchlist?view=portfolio" className="msw-head">
+      <NavLink to="/portfolio" className="msw-head">
         <span className="msw-label"><Wallet aria-hidden="true" />Wallet</span>
         <b className="msw-total">{loading ? <i className="msw-skeleton" /> : total == null ? "Unavailable" : formatUsd(total)}</b>
         {partial && <small className="msw-note">Some networks still loading</small>}

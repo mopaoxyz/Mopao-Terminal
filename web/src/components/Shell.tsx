@@ -35,7 +35,7 @@ const NAV = [
   { to: "/trenches", label: "Trenches", icon: Flame },
   { to: "/spot", label: "Spot", icon: ChartCandlestick },
   ...(STOCK_ENABLED ? [{ to: "/stock", label: "Stock", icon: Compass }] : []),
-  { to: "/watchlist?view=portfolio", label: "Portfolio", icon: Wallet },
+  { to: "/portfolio", label: "Portfolio", icon: Wallet },
   { to: "/analyst", label: "Mopao AI", icon: MessageSquareText },
 ];
 
@@ -49,7 +49,7 @@ const SIDE_GROUPS = [
     { to: "/bridge", label: "Bridge", icon: ArrowLeftRight },
   ] },
   { label: "Personal", items: [
-    { to: "/watchlist?view=portfolio", label: "Portfolio", icon: Wallet },
+    { to: "/portfolio", label: "Portfolio", icon: Wallet },
     { to: "/analyst", label: "Mopao AI", icon: MessageSquareText },
   ] },
 ];
@@ -244,7 +244,7 @@ const TABS = [
   ...(!STOCK_ENABLED ? [{ to: "/analyst", label: "Mopao AI", icon: MessageSquareText, end: false, center: true }] : []),
   { to: "__trade", label: "Trade", icon: ChartCandlestick, end: false, center: false },
   ...(STOCK_ENABLED ? [{ to: "/stock", label: "Stock", icon: ChartNoAxesCombined, end: false, center: false }] : []),
-  { to: "/watchlist?view=portfolio", label: "Portfolio", icon: Wallet, end: false, center: false },
+  { to: "/portfolio", label: "Portfolio", icon: Wallet, end: false, center: false },
   ...(STOCK_ENABLED ? [{ to: "/analyst", label: "Mopao AI", icon: MessageSquareText, end: false, center: false }] : []),
 ];
 
@@ -421,7 +421,7 @@ export function Shell() {
 /** Route-specific depth cues stay behind the interface so each workspace has a quiet identity. */
 function RouteAtmosphere({ route }: { route: string }) {
   if (route === "/robinhood") return <div className="route-motif route-motif--market" aria-hidden="true"><i /><i /><i /><i /></div>;
-  if (route === "/watchlist") return <div className="route-motif route-motif--portfolio" aria-hidden="true"><i /><i /><i /></div>;
+  if (route === "/watchlist" || route === "/portfolio") return <div className="route-motif route-motif--portfolio" aria-hidden="true"><i /><i /><i /></div>;
   if (route === "/analyst") return <div className="route-motif route-motif--analyst" aria-hidden="true"><i /><i /><i /></div>;
   return null;
 }

@@ -63,7 +63,7 @@ export function SpotHolding({wallet,raw,decimals,price,symbol}:{wallet?:string;r
   const holding=amount==null?'—':dust||amount===0?'0':amount.toLocaleString('en-US',{maximumFractionDigits:6});
   const valuation=value==null?'—':value<.01?'$0.00':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
 
-  return <section className="spot-holding"><header><strong>My Holdings</strong><Link to="/watchlist?view=portfolio">Portfolio <ArrowUpRight size={12} aria-hidden="true"/></Link></header>{wallet?<div><span title={dust?'Negligible token dust':undefined}>{holding} <small>{symbol}</small></span><strong>{valuation}</strong></div>:<p>Sign in to view your holdings.</p>}</section>;
+  return <section className="spot-holding"><header><strong>My Holdings</strong><Link to="/portfolio">Portfolio <ArrowUpRight size={12} aria-hidden="true"/></Link></header>{wallet?<div><span title={dust?'Negligible token dust':undefined}>{holding} <small>{symbol}</small></span><strong>{valuation}</strong></div>:<p>Sign in to view your holdings.</p>}</section>;
 
 }
 

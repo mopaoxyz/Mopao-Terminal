@@ -80,7 +80,7 @@ export function render(state: 'pending' | 'success' | 'submitted' | 'error', c: 
     const go = (path: string) => { history.pushState({}, '', path); dispatchEvent(new PopStateEvent('popstate')); toast!.remove(); };
     const link = (label: string, path: string) => { const b = el('button', 'mtt-action', label); b.type = 'button'; b.onclick = () => go(path); return b; };
     if (c?.tokenUrl) meta.append(link('View token', c.tokenUrl));
-    meta.append(link('Portfolio', '/watchlist?view=portfolio'));
+    meta.append(link('Portfolio', '/portfolio'));
   }
   if (meta.childElementCount) body.append(meta);
 
