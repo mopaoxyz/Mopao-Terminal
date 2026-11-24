@@ -140,6 +140,18 @@
   html:root[data-theme] body .mopao-app .vault-performance-strip span { font-size: 10px !important; white-space: nowrap; }
   /* Portfolio list: it had its own 400px scroll box, which traps the thumb once there are many coins. It now flows with the page (sideways scroll stays for wide rows). */
   html:root[data-theme] body .mopao-app .vault-table-wrap { max-height: none !important; overflow-y: visible !important; height: auto !important; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  /* Trade sound sheet: the two slot rows lined up unevenly, the tone chips were a ragged flex-wrap and the volume bar ran to the edge. Now: no inner frame,
+     two equal columns for slots and for tones, same tile height everywhere. Dark uses the lavender selected state like the other chips. */
+  html:root[data-theme] body .trade-phone-dialog .sound-settings { border: 0 !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; gap: 12px !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-settings > header { padding: 0 !important; min-height: 36px; }
+  html:root[data-theme] body .trade-phone-dialog .sound-test { height: 34px !important; padding: 0 12px !important; border-radius: 10px !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-slots { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-slots button { width: 100% !important; margin: 0 !important; min-height: 58px !important; padding: 10px 12px !important; border-radius: 12px !important; box-sizing: border-box; }
+  html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button { width: 100% !important; height: auto !important; min-height: 40px !important; padding: 0 12px !important; border-radius: 12px !important; justify-content: flex-start !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
+  html:root[data-theme] body .trade-phone-dialog .sound-volume { padding: 2px 2px 6px !important; box-sizing: border-box; }
+  html:root[data-theme] body .trade-phone-dialog .sound-volume input { width: 100% !important; max-width: 100%; box-sizing: border-box; margin: 6px 0 0; }
+  html:root[data-theme="dark"] body .trade-phone-dialog .sound-grid button[aria-checked="true"], html:root[data-theme="dark"] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { background: rgba(168, 140, 255, .16) !important; border-color: rgba(168, 140, 255, .45) !important; color: var(--mp-ink) !important; box-shadow: none !important; }
   /* Language picker (About): the selected language was a pink block; same lavender active state as the chips. */
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] :is(span, svg) { color: var(--mp-ink) !important; }
