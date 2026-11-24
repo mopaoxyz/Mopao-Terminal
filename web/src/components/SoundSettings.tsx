@@ -24,13 +24,13 @@ export function SoundSettings() {
       <button type="button" className="sound-power" role="switch" aria-checked={on} onClick={() => setSoundEnabled(!on)} title={on ? 'Mute sounds' : 'Unmute sounds'}>{on ? <Volume2 size={14}/> : <VolumeX size={14}/>}<span>Sound</span></button>
       <button type="button" className="sound-test" disabled={!on} onClick={() => playSound(current, slot)}><Play size={10}/>Test</button>
     </header>
-    <p className="sound-section">1 · Pick an event</p>
+    <p className="sound-section">Event</p>
     <div className="sound-slots" role="tablist" aria-label="Event">
       {SOUND_SLOTS.map(s => { const Icon = SLOT_ICON[s.id]; return <button key={s.id} type="button" role="tab" aria-selected={slot === s.id} className={'is-' + s.id} disabled={!on} onClick={() => setSlot(s.id)}>
         <span className="sound-slot-name"><Icon size={12} aria-hidden="true"/>{s.label}</span><small>{labelOf(soundFor(s.id))}</small>
       </button>; })}
     </div>
-    <p className="sound-section">2 · Choose its sound</p>
+    <p className="sound-section">Sound</p>
     <div className="sound-grid" role="radiogroup" aria-label={`Sound for ${SOUND_SLOTS.find(s => s.id === slot)?.label}`}>
       {SOUND_LIBRARY.map(({ id, label }) => { const Icon = iconOf(id); return <button key={id} type="button" role="radio" aria-checked={current === id} disabled={!on}
         onClick={() => { setSoundFor(slot, id); playSound(id, slot); }}><Icon size={12} aria-hidden="true"/>{label}</button>; })}
