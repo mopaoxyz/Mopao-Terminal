@@ -22,7 +22,7 @@ Send only on the network you picked. Your EVM address is the same on every EVM n
 | Ethereum | ETH | Yes |
 | Base | ETH | Yes |
 | Robinhood Chain | ETH | Yes |
-| Elysium | HYPE | Not yet. Bridge it to another network to trade |
+| Elysium | HYPE | Yes |
 
 ## Keep Some Native Coin
 

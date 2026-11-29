@@ -5,6 +5,7 @@
 // the lists being shown; tokens DexScreener doesn't know yet keep their own values.
 import {dexscreenerNetwork, isEvm, geckoNetwork} from '../shared/chains.mjs';
 import {cachedGecko} from './terminal-free.mjs';
+import {consensusOf, dexQuote, jupiterPrices, geckoPrices} from './price-consensus.mjs';
 import {pairSocialLinks, rememberTokenLinks} from './token-socials.mjs';
 const cache = new Map(), want = new Map(), pairsChecked = new Map(), deepStats = {};
 const keyOf = (chain, a) => chain + ':' + (isEvm(chain) ? String(a).toLowerCase() : String(a));
@@ -60,6 +61,11 @@ setInterval(async () => {
      const old = best.get(a);
      if (!old || (Number(p.liquidity?.usd) || 0) > (Number(old.liquidity?.usd) || 0)) best.set(a, p);
     }
+    // Other providers for the same tokens (Jupiter on Solana, GeckoTerminal for the first 30 of the round): the card's market cap is
+    // the consensus of all of them, the same number the token page header shows (price-consensus.mjs).
+    const extra = new Map();
+    { const [jup, gk] = await Promise.all([chain === '501' ? jupiterPrices(batch) : new Map(), i === 0 ? geckoPrices(chain, batch) : new Map()]);
+      for (const a of batch) extra.set(a, [...(jup.has(a) ? [{source: 'jupiter', price: jup.get(a)}] : []), ...(gk.has(a) ? [{source: 'geckoterminal', ...gk.get(a)}] : [])]); }
     for (const a of batch) {
      const p = best.get(a), key = keyOf(chain, a);
      const old = cache.get(key);
@@ -69,7 +75,8 @@ setInterval(async () => {
      if (old?.deep && (!p || Number(p.liquidity?.usd) < Number(old.market?.liquidityUsd || 0))) { cache.set(key, {...old, at: Date.now()}); continue; }
      if (!p) { if (deadOnly.has(a)) geckoNeed.push(a); cache.set(key, {at: Date.now(), market: deadOnly.has(a) ? undefined : old?.market}); continue; }
      // The card's V / TX are 1-hour figures: DexScreener's h1 window (24h numbers here would overstate activity).
-     const cap = Number(p.marketCap) || Number(p.fdv), vol = Number(p.volume?.h1), buys = p.txns?.h1?.buys, sells = p.txns?.h1?.sells;
+     const agreed = consensusOf([...(extra.get(a) || []), dexQuote(p)].filter(Boolean));
+     const cap = agreed?.marketCap || Number(p.marketCap) || Number(p.fdv), vol = Number(p.volume?.h1), buys = p.txns?.h1?.buys, sells = p.txns?.h1?.sells;
      const market = {
       ...(cap > 0 ? {marketCapUsd: String(cap)} : {}),
       ...(Number.isFinite(vol) ? {volumeUsd1h: String(vol)} : {}),

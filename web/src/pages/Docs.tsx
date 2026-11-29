@@ -4,8 +4,8 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from "react-route
 import { DOC_GROUPS, docPages, findDoc, type DocLang } from "../docs/pages";
 import { setLanguage, useLanguage } from "../lib/language";
 import { DocBlocks } from "../docs/markdown";
-import { appUrl, docsPath, landingHref } from "../lib/site";
-import { SOCIALS } from "./landing-shared";
+import { docsPath, landingHref } from "../lib/site";
+import { SOCIALS, GatedLink } from "./landing-shared";
 import "./docs.css";
 
 const THEME = "/themes/light";
@@ -155,7 +155,7 @@ export default function Docs() {
         <button type="button" className="dc-lang" translate="no" aria-label={lang === "zh" ? "Switch to English" : "切换到中文"} onClick={() => setLanguage(lang === "zh" ? "en" : "zh")}>{lang === "zh" ? "EN" : "中文"}</button>
         <nav className="dc-top-links" aria-label="Links">
           <a href={TELEGRAM} target="_blank" rel="noreferrer">Community</a>
-          <a href={appUrl("/trenches")} className="dc-btn">Enter App</a>
+          <GatedLink to="/trenches" className="dc-btn">Enter App</GatedLink>
         </nav>
       </header>
 
@@ -173,7 +173,7 @@ export default function Docs() {
               ))}
             </div>
           ))}
-          <a href={appUrl("/trenches")} className="dc-btn dc-side-app">Enter App</a>
+          <GatedLink to="/trenches" className="dc-btn dc-side-app">Enter App</GatedLink>
           <div className="dc-side-foot">
             <a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram</a>
             <a href={SOCIALS[0].href} target="_blank" rel="noreferrer">X</a>

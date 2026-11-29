@@ -14,9 +14,10 @@ import {EVM_CHAINS, EVM_NATIVE} from '../shared/chains.mjs';
 const ZERO = '0x0000000000000000000000000000000000000000';
 const MAX = 2n ** 256n - 1n;
 const PERMIT2 = '0x000000000022d473030f116ddee9f6b43ac78ba3';
-const POOL_MANAGER = {'56': '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df', '8453': '0x498581ff718922c3f8e6a244956af099b2652b2b', '1': '0x000000000004444c5dc75cb358380d2e3de08a90', '4663': '0x8366a39cc670b4001a1121b8f6a443a643e40951'};
-// UniversalRouter deployments (names verified on Sourcify 2026-11-13).
-const UNIVERSAL_ROUTER = {'56': '0x1906c1d672b88cd1b9ac7593301ca990f94eae07', '8453': '0x6ff5693b99212da76ad316178a184ab56d299b43', '1': '0x66a9893cc07d91d95644aedd05d03f95e1dba8af', '4663': '0x8876789976decbfcbbbe364623c63652db8c0904'};
+const POOL_MANAGER = {'56': '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df', '8453': '0x498581ff718922c3f8e6a244956af099b2652b2b', '1': '0x000000000004444c5dc75cb358380d2e3de08a90', '4663': '0x8366a39cc670b4001a1121b8f6a443a643e40951', '99901': '0xe2e105d3f7209a9da11f83ccf3e7398a753823f1'};
+// UniversalRouter deployments (names verified on Sourcify 2026-11-13). Elysium: Uniswap/contracts deployments/99901.md (UR v2.2, the
+// one Ascend and Evermor docs name; read 2026-11-25).
+const UNIVERSAL_ROUTER = {'56': '0x1906c1d672b88cd1b9ac7593301ca990f94eae07', '8453': '0x6ff5693b99212da76ad316178a184ab56d299b43', '1': '0x66a9893cc07d91d95644aedd05d03f95e1dba8af', '4663': '0x8876789976decbfcbbbe364623c63652db8c0904', '99901': '0x1b341fdd55d56f8e08409a2c25ddfad93eb03c1a'};
 const FOUR = {manager: '0x5c952063c7fc8610ffdb798152d69f0b9550762b', helper: '0xf251f83e40a78868fcfa3fa4599dad6494e46034'};
 const FLAP_PORTALS = {'56': '0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0', '8453': '0x0000bc1c4fd15dd79029af8f5d77d68ae4490000', '4663': '0x26605f322f7ff986f381bb9a6e3f5dab0beaeb09'};
 const PONS_FACTORIES = {'4663': '0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e', '56': '0x78eae9537c0ef90dfe9b7ae964682fe8138afe31'}; // Pons V2 + Genius.fun (same contracts)
@@ -227,7 +228,8 @@ async function v4Pools(chain, token) {
    // DexScreener's pairCreatedAt is often the first trade, not the pool's Initialize: look around it first, then walk
    // back up to ~2 days in log-sized steps (the pool id topic keeps every read tiny).
    const block = await blockAt(chain, Math.floor(p.pairCreatedAt / 1000));
-   const step = chain === '4663' ? 100_000 : 9_000, back = chain === '4663' ? 400_000 : chain === '1' ? 18_000 : 90_000;
+   const fastLogs = chain === '4663' || chain === '99901'; // Kinetiq / Robinhood RPCs answer 100k-block log ranges
+   const step = fastLogs ? 100_000 : 9_000, back = fastLogs ? 400_000 : chain === '1' ? 18_000 : 90_000;
    let found = await initLogs(chain, {topics: [p.pairAddress.toLowerCase()], from: Math.max(0, block - 400), to: block + 400}).catch(() => []);
    for (let to = block - 401; !found.length && to > block - back; to -= step)
     found = await initLogs(chain, {topics: [p.pairAddress.toLowerCase()], from: Math.max(0, to - step + 1), to}).catch(() => []);
@@ -237,7 +239,8 @@ async function v4Pools(chain, token) {
  // 3) Not found yet (DexScreener hasn't indexed it, or its time lookup failed): scan recent Initialize logs for the token.
  if (!keys.length) {
   const head = Number(await rpc(chain, 'eth_blockNumber', []));
-  const span = chain === '4663' ? 600_000 : chain === '1' ? 54_000 : dexKnown ? 180_000 : 60_000, step = chain === '4663' ? 100_000 : 9_000;
+  const fastLogs = chain === '4663' || chain === '99901';
+  const span = fastLogs ? 600_000 : chain === '1' ? 54_000 : dexKnown ? 180_000 : 60_000, step = fastLogs ? 100_000 : 9_000;
   const topic = '0x' + token.slice(2).padStart(64, '0');
   for (let to = head; to > head - span && !keys.length; to -= step) {
    const from = Math.max(0, to - step + 1);

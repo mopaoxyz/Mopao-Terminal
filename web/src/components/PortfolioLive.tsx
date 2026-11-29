@@ -15,7 +15,7 @@ const sameAddress = (chain: string, a: string, b: string) => chain === '501' ? a
 const chainLogo = (chain: string) => networkCatalog.find(n => n.id === chain)?.logo ?? null;
 
 /** Token logo: known payment/native assets first, then the token metadata endpoint used by the trade page. */
-function TokenIdentity({chain, address, symbol, showChain}: {chain: string; address: string; symbol: string; showChain?: boolean}) {
+export function TokenIdentity({chain, address, symbol, showChain, logoHint}: {chain: string; address: string; symbol: string; showChain?: boolean; logoHint?: string | null}) {
   const payment = ['501', '56'].includes(chain) ? paymentAssets(chain).find(asset => sameAddress(chain, asset.address, address) || (!address && asset.symbol === symbol)) : undefined;
   const native = !address ? networkCatalog.find(n => n.id === chain) : undefined;
   // Native coins keep the network logo; the network name under the symbol tells ETH on Base from ETH on Robinhood.
@@ -23,7 +23,7 @@ function TokenIdentity({chain, address, symbol, showChain}: {chain: string; addr
   const meta = useQuery({queryKey: ['token-logo', chain, address], enabled: !known && Boolean(address), staleTime: 3_600_000, retry: 0,
     queryFn: async ({signal}) => { const r = await fetch(`/api/trenches/quote?chain=${chain}&address=${encodeURIComponent(address)}`, {signal}); if (!r.ok) throw new Error('No metadata'); return (await r.json()) as {logo?: string; name?: string}; }});
   const [broken, setBroken] = useState(false);
-  const logo = known || (!broken ? meta.data?.logo : undefined);
+  const logo = known || (!broken ? meta.data?.logo || logoHint : undefined);
   // A native coin already is the chain logo; only tokens get the small chain badge.
   const badge = showChain && address ? chainLogo(chain) : null;
   return <span className="pf-token">

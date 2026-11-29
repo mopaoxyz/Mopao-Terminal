@@ -1,6 +1,6 @@
 # How to Place a Limit Order
 
-A limit order buys or sells when a token reaches your target. Limit orders are available on **BNB Chain** and **Solana** Spot markets. Other networks show market orders only for now; more networks are on the [Roadmap](/docs/roadmap).
+A limit order buys or sells when a token reaches your target. Limit orders are available on **BNB Chain**, **Solana**, **Base** and **Ethereum** Spot markets. Other networks show market orders only for now; more networks are on the [Roadmap](/docs/roadmap).
 
 ## Steps
 
@@ -9,12 +9,14 @@ A limit order buys or sells when a token reaches your target. Limit orders are a
 3. Set the trigger as a **Target Price** or a **Target Market Cap**.
 4. Enter the amount and pick what to pay with.
 5. Choose an expiry: 1 Hour, 24 Hours, 7 Days or 30 Days.
-6. Press **Review Limit Order**. Check the limit price, minimum received and service fee.
-7. Place the order.
+6. Check the minimum received and service fee shown above the button.
+7. Press **Place Buy Order** or **Place Sell Order**. One click places it.
 
-The order stays open until it fills, you cancel it, or it expires. Solana orders run on Jupiter and BNB Chain orders on 1inch.
+The order stays open until it fills, you cancel it, or it expires. Solana orders run on Jupiter and BNB Chain, Base and Ethereum orders on 1inch.
 
 ## How to Manage Orders
+
+Portfolio has a **Limit Orders** tab that lists your orders for every token and network in one place.
 
 - **Open Orders** lists orders still waiting. Cancel one from here.
 - **Order History** lists filled, cancelled and expired orders.

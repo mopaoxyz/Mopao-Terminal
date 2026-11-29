@@ -18,7 +18,7 @@ No. Trading always uses your Mopao trading wallets. To use funds from another wa
 
 ## Which networks can I trade on?
 
-Solana, BNB Chain, Ethereum, Base and Robinhood Chain. Elysium is supported for deposits and bridging, not yet for trading.
+Solana, BNB Chain, Ethereum, Base, Robinhood Chain and Elysium.
 
 ## Why did my trade fail?
 
@@ -38,7 +38,7 @@ Spot only lists tokens that meet the minimum liquidity, market cap and volume, a
 
 ## Are limit orders available on every network?
 
-No. Limit orders work on BNB Chain and Solana. Other networks have market orders only.
+No. Limit orders work on BNB Chain, Solana, Base and Ethereum. Other networks have market orders only.
 
 ## What is Reclaim SOL?
 

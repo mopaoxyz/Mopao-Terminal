@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
-import { Search, Sparkles, LayoutGrid, Compass, Star, MessageSquareText, CornerDownLeft, Globe2, Wallet } from "lucide-react";
+import { Search, Sparkles, LayoutGrid, Compass, MessageSquareText, CornerDownLeft, Globe2, Wallet } from "lucide-react";
 import clsx from "clsx";
 import { api } from "../lib/api";
 import { usd } from "../lib/format";
@@ -18,7 +18,6 @@ const PAGES: Item[] = [
   { id: "p-home", kind: "page", label: "Home", to: "/", icon: <LayoutGrid size={14} /> },
   { id: "p-explore", kind: "page", label: "Explore", to: "/trenches", icon: <Compass size={14} /> },
   { id: "p-robinhood", kind: "page", label: "Robinhood Chain", hint: "curated on-chain markets", to: "/robinhood", icon: <Globe2 size={14} /> },
-  { id: "p-watch", kind: "page", label: "Watchlist", to: "/watchlist", icon: <Star size={14} /> },
   { id: "p-portfolio", kind: "page", label: "Portfolio", hint: "your holdings, priced and explained", to: "/portfolio", icon: <Wallet size={14} /> },
   { id: "p-analyst", kind: "page", label: "Analyst", to: "/analyst", icon: <MessageSquareText size={14} /> },
   { id: "p-status", kind: "page", label: "Status", to: "/status", icon: <LayoutGrid size={14} /> },

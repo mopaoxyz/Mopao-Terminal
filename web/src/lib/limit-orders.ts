@@ -1,4 +1,12 @@
 import {formatUnits,parseUnits} from 'viem';
+// 1inch limit order contract and wrapped native per EVM chain (Robinhood is held for a later release; its contract is 0x5a705de8982235a7fa45bb83dcacf03a211389c7).
+const ONEINCH_V4='0x111111125421ca6dc452d289314280a0f8842a65';
+export const EVM_LIMIT_CHAINS:Record<string,{contract:string;wrapped:string}>={
+  '56':{contract:ONEINCH_V4,wrapped:'0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c'},
+  '1':{contract:ONEINCH_V4,wrapped:'0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2'},
+  '8453':{contract:ONEINCH_V4,wrapped:'0x4200000000000000000000000000000000000006'},
+};
+export const isLimitChain=(chain:string)=>chain==='501'||Object.hasOwn(EVM_LIMIT_CHAINS,chain);
 export function targetLimitRate(mode:'price'|'mcap',target:string,supply:string|undefined,paymentUsd:string|undefined){
   const match=target.trim().replace(/,/g,'').match(/^\$?\s*(\d+(?:\.\d{1,18})?)\s*([kmb])?$/i);
   if(!match)throw Error('Enter a valid target, such as 100K or 1M.');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync} from 'node:fs';
+import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createMarketArchive} from './market-archive.mjs';
@@ -53,4 +53,14 @@ test('70K to 1K needs fresh confirmation; small declines, nulls and cache replay
  store.remember([{...pool,liquidity:1000}],3000);assert.equal(store.list('56').length,1);
  store.remember([{...pool,liquidity:null}],64000);assert.equal(store.list('56').length,1);
  store.remember([{...pool,liquidity:1000}],65000);assert.equal(store.list('56').length,0);
+});
+
+test('seed restores missing markets once and never overwrites newer records',t=>{
+ const {file}=setup(t),seed=file+'.seed',pool=(id,price)=>({id,chain:'56',address:id,base:{address:id},price});
+ writeFileSync(file,JSON.stringify({version:1,records:[{pool:pool('a',2),discoveredAt:1,observedAt:1}]}));
+ writeFileSync(seed,JSON.stringify({version:1,records:[{pool:pool('a',1),discoveredAt:1,observedAt:1},{pool:pool('b',1),discoveredAt:1,observedAt:1}]}));
+ const first=createMarketArchive(file,seed).list('56');
+ assert.deepEqual(first.map(p=>p.id+':'+p.price).sort(),['a:2','b:1']);
+ writeFileSync(file,JSON.stringify({version:1,records:[]}));
+ assert.equal(createMarketArchive(file,seed).list('56').length,0);
 });

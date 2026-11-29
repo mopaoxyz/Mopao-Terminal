@@ -36,6 +36,8 @@ const T = {
  // Flap Portal (BSC; verified Portal.sol behind a proxy): launches, curve trades, progress, migration to the DEX.
  flapCreated: t('TokenCreated(uint256,address,uint256,address,string,string,string)'), flapBought: t('TokenBought(uint256,address,address,uint256,uint256,uint256,uint256)'),
  flapSold: t('TokenSold(uint256,address,address,uint256,uint256,uint256,uint256)'), flapProgress: t('FlapTokenProgressChanged(address,uint256)'), flapDex: t('LaunchedToDEX(address,address,uint256,uint256)'),
+ // Montra (montramarkets.xyz/docs/events): Graduated(bytes32 indexed poolId) from its hook when the price crosses the graduation line.
+ montraGraduated: t('Graduated(bytes32)'),
  // Doppler Airlock: one Create per Doppler launch (Bankr, Long.xyz, Anoncoin, ...).
  dopplerCreate: t('Create(address,address,address,address)'),
 };
@@ -51,10 +53,48 @@ const CHAINS = {
   stables: ['0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', '0xdac17f958d2ee523a2206206994597c13d831ec7']},
  // Robinhood Chain: ~0.1s blocks (measured 2026-11-13), address-less queries up to 30k blocks, address-filtered 100k.
  '4663': {rpc: null, poolManager: '0x8366a39cc670b4001a1121b8f6a443a643e40951', block: 105, chunk: 100000, factories: null, stables: ['0x5fc5360d0400a0fd4f2af552add042d716f1d168']},
+ // Elysium (Kinetiq L2): ~0.42s blocks (measured 2026-11-25). Two free RPCs share the load (tested 2026-11-25): Kinetiq's own
+ // is the only one taking address-less / >10-address log filters and historical eth_calls (100k blocks, max 10k logs, tight
+ // rate limit) -> `openLogs`; publicnode takes up to 10 addresses over 50k blocks with no log cap and latest-state calls -> `rpc`;
+ // drpc answers historical eth_calls (archive) and batches without a tight limit -> `archive`.
+ // v4 PoolManagers: Uniswap's (Uniswap/contracts deployments/99901.md) plus the launchpads' own forks: eleos, Quoted
+ // (betweenquotes.xyz bundle `poolManager`), Kleos V4 (thekleos.xyz bundle `v4.poolManager`) and Boxa (its pools' Swap emitter).
+ '99901': {splitCreate: true, every: 1500, rpc: 'https://elysium-rpc.publicnode.com', openLogs: 'https://rpc.elysium.kinetiq.xyz', archive: 'https://elysium.drpc.org', poolManager: '0xe2e105d3f7209a9da11f83ccf3e7398a753823f1', poolManagers: ['0xe2e105d3f7209a9da11f83ccf3e7398a753823f1', '0x5c54a7293d96b11a29a0256ee8dfdbc3059637da', '0x5fb015a49f5b35073f9ce01c2adb287a75f89600', '0xb308b5df891c300a5f5a5b8fdbc30108ba842490', '0x06c63714fbf1f5753017123e2fcfdede4540b2c4'],
+  block: 420, chunk: 50000, factories: null, stables: ['0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65']},
  '56': {rpc: 'https://bsc-rpc.publicnode.com', poolManager: '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df', block: 450, chunk: 5000,
   factories: {'0xca143ce32fe78f1f7019d7d551a6402fc5350c73': 'PancakeSwap V2', '0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865': 'PancakeSwap V3', '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df': 'Uniswap V4'},
   stables: ['0x55d398326f99059ff775485246999027b3197955', '0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d', '0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d']},
 };
+// Launchpads whose graduation is a price line on their own launch pool (no curve, no migration): progress =
+// ln(price / opening price) / ln(multiple). Montra: 16.8x the opening price (tick offset 28,200; montramarkets.xyz/docs/build).
+const PRICE_LINE = {Montra: 16.8};
+// A price-line pool is in Final Stretch once it has moved at all toward its line (BasedBot lists Montra pools from 1%).
+const PRICE_LINE_STRETCH = 1;
+// Chains whose launch pools are measured from price instead of the PoolManager's token balance. Elysium launchpads seed
+// a single-sided position from the opening price to the top of the range (volta.family/docs) and some top it up later
+// (eleos: 330M tokens in the pool at launch, 1B later), so the balance says nothing. For such a range the share of the
+// inventory bought is exactly 1 - sqrt(open / price), counted from the Initialize price (dev buys included, like BasedBot,
+// whose Elysium Migrated column lists eleos launches a minute old): >= 3% = Final Stretch, >= 15% = graduated, the same
+// launch-pool bands as other chains. Launchpads with an official line (PRICE_LINE) use that instead.
+const PRICE_PROGRESS = {'99901': true}, PRICE_STRETCH = 3, PRICE_DONE = 15;
+// Graduation events by pool id, per chain: [emitter, topic].
+const GRAD_EVENTS = {'99901': [['0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec', T.montraGraduated]]};
+// Chains whose backfill also loads the most traded launches of the last hours (Elysium: ~1k launches a day, most never
+// trade, so the newest 150 alone leave Graduating / Graduated nearly empty).
+const ACTIVE_BACKFILL = {'99901': 150};
+// Launch history read by the backfill, per chain (default BACKFILL_SPAN).
+const LAUNCH_SPAN = {'99901': 4 * 86400000};
+// Launchpads that run their own PoolManager: a v4 pool there names the token when nothing else did (Boxa launches go
+// through an ERC-4337 EntryPoint, so the launch tx's `to` says nothing).
+const MANAGER_NAMES = {'99901': {'0x5c54a7293d96b11a29a0256ee8dfdbc3059637da': 'eleos', '0xb308b5df891c300a5f5a5b8fdbc30108ba842490': 'Kleos V4', '0x06c63714fbf1f5753017123e2fcfdede4540b2c4': 'Boxa V4'}};
+// Other wrapped-HYPE contracts launchpads pair with (the Kleos and Quoted WETH9 deploys, checked 2026-11-25: totalSupply ==
+// HYPE held, deposit/withdraw): priced as the native coin.
+const NATIVE_ALIASES = {'99901': ['0x0269031ace34a7821e9d9980d087c35ce7c19eef', '0x5ab377328592c03b5e7adb09254adb043f91fa11', '0x01f5d30d9a680b2f806949b3214e9fc5f29490da']};
+const isNativeAlias = (chain, x) => Boolean(NATIVE_ALIASES[chain]?.includes(x));
+/** Every v4 PoolManager of a chain (Elysium has several). */
+const managersOf = chain => CHAINS[chain].poolManagers || (CHAINS[chain].poolManager ? [CHAINS[chain].poolManager] : []);
+/** PoolManagers of these v4 pools (launchpads such as ElysPump / Kleos run their own v4 fork), plus the chain's own. */
+const managersFor = (chain, list) => [...new Set([...managersOf(chain), ...list.map(p => p?.manager).filter(Boolean)])];
 // Launchpad contracts identified from launch transactions (Sourcify names / proxy implementations / metadata host).
 const LAUNCHPADS = {
  // Flap (docs.flap.sh deployed addresses): bonding-curve Portal, VaultPortal (tax token + vault), Pool Launch Portal (BSC,
@@ -107,10 +147,35 @@ const LAUNCHPADS = {
   '0xa3a71925be892c609ac4be4efe918dc9c35fc5e8': 'RealFun',
   '0xd861cb5dc71a0171e8f0f6586cadb069f3a35e4d': 'RobinFun',
  },
+ // Elysium. From each launchpad's own docs (read 2026-11-25): ascendlaunch.gitbook.io/docs/developers/mainnet-contracts,
+ // montramarkets.xyz/docs/contracts (registry), volta.family/docs#contracts, evermor.trade/docs#contracts; eleos from
+ // docs.bitquery.io/docs/blockchain/elysium/elysium-launchpads-api. All matched to launch txs on chain (v4 Initialize hook + tx.to).
+ // ElysPump and Kleos V4 run their own v4 PoolManager forks (DexScreener dexId elyspump / kleos v4 on their pools).
+ // Names follow OKX memepump's protocol names so cards from both sources merge.
+ '99901': {
+  '0x38d3ef3a06d18fa3286fb5deafe611be725fcd15': 'Montra', '0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec': 'Montra', '0xf1e2fa75422f889e565f3142bdbf60b28dce2aa7': 'Montra',
+  '0x9c73d179b2911e89a4edc47cfd78765990bc6761': 'eleos', '0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc': 'eleos',
+  '0xe0def4221b9840a610d4e7d55812a79a6431a8ec': 'Ascend', '0x63f6a8a8d0257c0363251a50cde8a8b1046e4d19': 'Ascend', '0xcde2fffa95c9543dec0dceddfe8d1182ecee438f': 'Ascend',
+  '0x3ab88ddc3cf2a012af88b60828edb4553697e5dc': 'Volta', '0x821e3839923add0100b6f92d217dfcfa9eb272aa': 'Volta', '0x38d47e39beddde96e7db725569d9c5395bd279a0': 'Volta',
+  '0x1b8748756b2f4f56dcadcd5366e90b8c59b4609e': 'Evermor', '0xc5a2ad712ebbca9f416bd9091731a7578c2a68cc': 'Evermor', '0x530b6e7600d24ebe984420d6359d8cf53b29e20d': 'Evermor',
+  // Quoted (betweenquotes.xyz bundle: factory, hook, lister). ElysPump: hook on Quoted's PoolManager (DexScreener dexId elyspump) + its pair contract.
+  '0xf13095464e2cec6074c4c405422188f177deed9d': 'Quoted', '0x92cc902b9ab7cc936ea30ea80d31f43994f4a0cc': 'Quoted', '0x9dd317f12f4ccd11a1643d794b15ed9fd97435b7': 'Quoted',
+  '0xe11cafa5901b0aab51eb78251488400f9e4320cc': 'ElysPump', '0x367f85886af509e364c8190862bc714555fefc3e': 'ElysPump',
+  // Kleos (thekleos.xyz bundle): V4 launchers / hooks / routers on its own PoolManager; v5 + v5Older on Uniswap's; legacy curve launchpads.
+  '0x893217cbf5c054fd6ee56893b313a4b98c4403e4': 'Kleos V4', '0x3ad2ea50c1bffbde6fa47e219d2e1e838b22cb77': 'Kleos V4', '0x0c835e6a51717a514144d95c7f0a1c640179e0cc': 'Kleos V4',
+  '0x772accb053609d361593345e361d2a6854ede8cc': 'Kleos V4', '0xba0b2699a9d21a2a138c494db82dfd2ffce3344c': 'Kleos V4', '0x819741d02bafa76f0eedf9ee8edab2a3eccd37de': 'Kleos V4',
+  '0xc740d88a2ddc206e709f4218f07c8760fa026696': 'Kleos', '0x1c24b6d08220c9584df1e3d8a15ad7b0d9bc2e6a': 'Kleos', '0x15c7ee481ce8c57461bc8620adc5fb784374c240': 'Kleos',
+  '0x0fa71294c909b11a0b805df4763ba576c69c2acc': 'Kleos', '0x1fe9c91651d42a74048dcfcfa63175f8a12eeacc': 'Kleos', '0xb59edafa76b9bc25e48f7afee64c87b449c89214': 'Kleos',
+  '0x5dce834e8b2b3d989569f643c737d0196f273f03': 'Kleos', '0x0a5a6f444f70d708d041ca61ffee8fd845ccb56b': 'Kleos', '0x477ffee27461dbba611b79c0f3f16b65a7071d3e': 'Kleos',
+  '0x2da68edff4588a77b55a829689c382f2acb39502': 'Kleos', '0xb15d5a0159fc11bf1a1f9e383b0de76440ec6fc3': 'Kleos', '0x6e3afddc49f5d43858a1fdd48184426ded11029b': 'Kleos', '0x7700cb672bbd853cf57e82ea14c3ebbaac3ec470': 'Kleos',
+  // Elysium Machines (elysiummachines.xyz bundle: hook, router, locker); full.fun (full.fun bundle `elysiumMainnet.address`).
+  '0x6fe870c2baae410d8204a3a1b2093f615b6fa8c0': 'Elysium Machines', '0xb08fc83f1f00d57d3bd7f2c23cc5acf2f61d51eb': 'Elysium Machines', '0x262e039b5336284b0b1b65b360c92804429f9fd6': 'Elysium Machines',
+  '0xb2d4ff80da351e750b0e05b46849d407e186839f': 'full.fun',
+ },
 };
 // Contracts that touch every token (approvals, routers, account abstraction): never a launchpad.
 const INFRA = new Set(['0x4e3468951d49f2eea976ed0d6e75ffcb44a9a544', '0x5f9eb5f6726fe88d5e39867967f5b833d2fa3215', ZERO, '0x000000000022d473030f116ddee9f6b43ac78ba3', EP06, EP07, '0x58daec3116aae6d93017baaea7749052e8a04fa7', '0x6d0009504d129cf5002dba61d9ae8575aa79314c',
- '0xeb7c034704ef8dcd2d32324c1545f62fb4ad0862', ...Object.values(CHAINS).map(c => c.poolManager), ...Object.values(EVM_CHAINS).map(c => c.wrapped)]);
+ '0xeb7c034704ef8dcd2d32324c1545f62fb4ad0862', ...Object.values(CHAINS).flatMap(c => c.poolManagers || [c.poolManager]), ...Object.values(EVM_CHAINS).map(c => c.wrapped)]);
 // Pons V2 curve factories; Genius.fun (BSC) runs the same contracts (getLaunchedToken / phantomQuote / TokenLaunched / PoolGraduated).
 const PONS = {'4663': {factory: '0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e', name: 'Pons V2'}, '56': {factory: '0x78eae9537c0ef90dfe9b7ae964682fe8138afe31', name: 'Genius.fun'}};
 // LivoLaunchpad per chain (deployments.<chain>.mainnet.md in the Livo repo).
@@ -121,9 +186,9 @@ const LIVO_THRESHOLD = 8.5e18; // ETH collected at graduation (Livo docs); Token
 const FLAP = {'56': '0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0', '8453': '0x0000bc1c4fd15dd79029af8f5d77d68ae4490000', '4663': '0x26605f322f7ff986f381bb9a6e3f5dab0beaeb09'};
 const AIRLOCK = {'4663': '0xeb7c034704ef8dcd2d32324c1545f62fb4ad0862'};
 // Launchpads that launch straight into a DEX pool: they never 'graduate' and are not in Graduating.
-const DIRECT = /^(Sender|Programmable|Stockereum|EtherStreet|Qubits|BaseStonk|O1 Launchpad|o1.exchange|O1 Stocks|Clanker|Zora|Bankr|Doppler|Flaunch|Long\.xyz|Lunch|Anoncoin|fobo\.fun|Pangea|Atomic Green|Noxa\.Fun|Klik|Pools\.trade|RealFun|Booming|Stroid)$/;
+const DIRECT = /^(Montra|eleos|Ascend|Volta|Evermor|Quoted|Kleos|Kleos V4|Boxa V4|Elysium Machines|Sender|Programmable|Stockereum|EtherStreet|Qubits|BaseStonk|O1 Launchpad|o1.exchange|O1 Stocks|Clanker|Zora|Bankr|Doppler|Flaunch|Long\.xyz|Lunch|Anoncoin|fobo\.fun|Pangea|Atomic Green|Noxa\.Fun|Klik|Pools\.trade|RealFun|Booming|Stroid)$/;
 // Metadata hosts -> launchpad.
-const URI_BRANDS = [[/openlaunch/i, 'OpenLaunch'], [/basestonk/i, 'BaseStonk'], [/anoncoin/i, 'Anoncoin'], [/lunch\.social/i, 'Lunch'], [/fobo\.fun/i, 'fobo.fun'], [/long\.xyz|uxento/i, 'Long.xyz'], [/bankr/i, 'Bankr'], [/pons\./i, 'Pons'],
+const URI_BRANDS = [[/montra/i, 'Montra'], [/eleos/i, 'eleos'], [/ascend/i, 'Ascend'], [/elyspump/i, 'ElysPump'], [/kleos/i, 'Kleos'], [/boxa/i, 'Boxa'], [/volta/i, 'Volta'], [/evermor/i, 'Evermor'], [/quoted/i, 'Quoted'], [/openlaunch/i, 'OpenLaunch'], [/basestonk/i, 'BaseStonk'], [/anoncoin/i, 'Anoncoin'], [/lunch\.social/i, 'Lunch'], [/fobo\.fun/i, 'fobo.fun'], [/long\.xyz|uxento/i, 'Long.xyz'], [/bankr/i, 'Bankr'], [/pons\./i, 'Pons'],
  [/noxa/i, 'Noxa.Fun'], [/full\.fun/i, 'full.fun'], [/frontier/i, 'Frontier'], [/torch/i, 'Torch'], [/pangea/i, 'Pangea'], [/pools\.trade/i, 'Pools.trade'], [/zora/i, 'Zora'],
  [/clanker/i, 'Clanker'], [/virtuals/i, 'Virtuals'], [/flaunch/i, 'Flaunch'], [/flap\.sh/i, 'Flap'], [/programmable/i, 'Programmable'], [/strategy/i, 'Strategy']];
 
@@ -164,14 +229,14 @@ async function inLane(url, fn) {
  lane.active++;
  try { return await fn(); } finally { lane.active--; lane.queue.shift()?.(); }
 }
-async function rpc(url, method, params) {
+async function rpc(url, method, params, retries = 5) {
  for (let i = 0; ; i++) {
   const body = await inLane(url, async () => {
    const r = await fetch(url, {method: 'POST', signal: AbortSignal.timeout(12000), headers: {'content-type': 'application/json'}, body: JSON.stringify({jsonrpc: '2.0', id: 1, method, params})});
    return r.json().catch(() => ({error: {code: r.status, message: 'HTTP ' + r.status}}));
   });
   const limited = body.error && (body.error.code === 429 || /rate limit|too many/i.test(body.error.message || ''));
-  if (limited && i < 5) { await sleep(1500 * 2 ** i); continue; }
+  if (limited && i < retries) { await sleep(1500 * 2 ** i); continue; }
   if (body.error) throw Error(body.error.message || 'rpc error ' + body.error.code);
   return body.result;
  }
@@ -199,7 +264,11 @@ async function multiRead(chain, calls) {
  }
  return out;
 }
-const call = (chain, method, params) => rpc(rpcUrl(chain), method, params);
+/** Log filters without an address or with more than 10 go to the chain's `openLogs` endpoint when it has one (Elysium). */
+const urlFor = (chain, filter) => (CHAINS[chain].openLogs && (!filter?.address || (Array.isArray(filter.address) && filter.address.length > 10)) && CHAINS[chain].openLogs) || rpcUrl(chain);
+/** Historical eth_calls (a block number, not 'latest') need an archive node: `openLogs` too. */
+const call = (chain, method, params) => rpc(method === 'eth_getLogs' ? urlFor(chain, params[0])
+ : method === 'eth_call' && params[1] && params[1] !== 'latest' && (CHAINS[chain].archive || CHAINS[chain].openLogs) || rpcUrl(chain), method, params);
 const word = (hex, i) => '0x' + hex.slice(2 + i * 64, 2 + (i + 1) * 64);
 const addressAt = topic => ('0x' + topic.slice(26)).toLowerCase();
 const num = hex => Number(BigInt(hex));
@@ -252,19 +321,25 @@ export function touchEvmStream(chain) {
    if (from > head) return;
    const to = Math.min(head, from + (chain === '4663' ? 2000 : 200)), range = {fromBlock: '0x' + from.toString(16), toBlock: '0x' + to.toString(16)};
    const c = CHAINS[chain], tracked = [...pools[chain].values()];
-   const queries = [logsFor(chain, {...range, ...(c.factories ? {address: Object.keys(c.factories)} : {}), topics: [[T.pairCreated, T.poolCreated, T.initialize]]})];
-   const v4 = tracked.filter(p => p.kind === 'v4').map(p => p.id), v23 = tracked.filter(p => p.kind === 'v2' || p.kind === 'v3').map(p => p.id);
-   if (v4.length) queries.push(call(chain, 'eth_getLogs', [{...range, address: c.poolManager, topics: [T.swapV4, v4]}]));
+   // splitCreate (Elysium): v4 launches are read by PoolManager address from the endpoint without a request limit, so a limit on
+   // the one endpoint that answers address-less filters can never stall new tokens. The rare v2/v3 pools come from that
+   // endpoint without waiting or blocking the tick.
+   const queries = [c.splitCreate
+    ? Promise.all([logsFor(chain, {...range, address: c.poolManagers, topics: [T.initialize]}), rpc(c.openLogs, 'eth_getLogs', [{...range, topics: [[T.pairCreated, T.poolCreated]]}], 0).catch(() => [])]).then(parts => parts.flat())
+    : logsFor(chain, {...range, ...(c.factories ? {address: Object.keys(c.factories)} : {}), topics: [[T.pairCreated, T.poolCreated, T.initialize]]})];
+   const v4Pools = tracked.filter(p => p.kind === 'v4'), v4 = v4Pools.map(p => p.id), v23 = tracked.filter(p => p.kind === 'v2' || p.kind === 'v3').map(p => p.id);
+   if (v4.length) queries.push(call(chain, 'eth_getLogs', [{...range, address: managersFor(chain, v4Pools), topics: [T.swapV4, v4]}]));
    if (v23.length) queries.push(logsFor(chain, {...range, address: v23, topics: [[T.swapV3, T.swapV2, T.sync, T.initV3]]}));
    const curveAddrs = [...curves[chain].keys()];
    if (curveAddrs.length) queries.push(logsFor(chain, {...range, address: curveAddrs, topics: [[T.curveBuy, T.curveSell]]}));
    if (FLAP[chain]) queries.push(call(chain, 'eth_getLogs', [{...range, address: FLAP[chain], topics: [[T.flapBought, T.flapSold, T.flapProgress, T.flapDex]]}]).then(logs => logs.map(l => ({...l, flap: true}))));
    if (LIVO[chain]) queries.push(logsFor(chain, {...range, address: LIVO[chain], topics: [[T.livoLaunched, T.livoBuy, T.livoSell, T.livoGraduated]]}).then(logs => logs.map(l => ({...l, livo: true}))));
+   for (const [address, topic] of GRAD_EVENTS[chain] || []) queries.push(call(chain, 'eth_getLogs', [{...range, address, topics: [topic]}]).then(logs => logs.map(l => ({...l, poolGrad: true}))));
    if (PONS[chain]) queries.push(call(chain, 'eth_getLogs', [{...range, address: PONS[chain].factory, topics: [[T.ponsLaunched, T.ponsGraduated]]}]).then(logs => logs.map(l => ({...l, pons: true}))));
    // Token transfers of tracked launches -> holders, top 10, dev, snipers, bundlers.
    // BSC: transfers of the 60 newest launches only (10 addresses per read there; older cards use evm-holders.mjs).
    const tokens = [...live[chain].values()].filter(i => i.book).sort((a, b) => created(b) - created(a)).slice(0, MAX_LOG_ADDRESSES[chain] ? 60 : Infinity).map(i => i.tokenAddress);
-   if (tokens.length) queries.push(logsFor(chain, {...range, address: tokens, topics: [TRANSFER]}).then(logs => logs.map(l => ({...l, transfer: true}))));
+   if (tokens.length) queries.push(logsFor(chain, {...range, address: tokens, topics: [TRANSFER]}).then(logs => logs.map(l => ({...l, transfer: true})), error => { if (!c.splitCreate) throw error; return []; }));
    const [createdLogs, ...activity] = await Promise.all(queries);
    await Promise.all(createdLogs.map(log => onCreate(chain, log, head, headTime).catch(() => {})));
    for (const log of activity.flat().sort((a, b) => num(a.blockNumber) - num(b.blockNumber) || num(a.logIndex) - num(b.logIndex))) { try { onActivity(chain, log, head, headTime); } catch { /* skip */ } }
@@ -275,7 +350,7 @@ export function touchEvmStream(chain) {
    if (/too many|rate limit|429/i.test(msg)) s.coolUntil = Date.now() + 5000;
    if (!/beyond current head/.test(msg)) pollErrors[chain] = {at: Date.now(), message: msg.slice(0, 160)};
   } finally { s.busy = false; }
- }, chain === '4663' ? 1000 : Math.max(400, Math.min(CHAINS[chain].block / 2, 2000)));
+ }, chain === '4663' ? 2500 : CHAINS[chain].every || Math.max(400, Math.min(CHAINS[chain].block / 2, 2000)));
  timer.unref?.();
 }
 
@@ -299,7 +374,9 @@ function noteUnquotedPool(chain, a, b) {
   }
  }
 }
-const isQuoteToken = (chain, x) => x === ZERO || x === EVM_CHAINS[chain].wrapped || CHAINS[chain].stables.includes(x) || Boolean(learnedQuotes[chain]?.[x]);
+// Elysium launchpads also pair new tokens with KNTQ (Kinetiq; a pair asset in Ascend's docs). Priced by quoteUsd() like any token.
+(learnedQuotes['99901'] ||= {})['0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0'] ||= 1;
+const isQuoteToken = (chain, x) => x === ZERO || x === EVM_CHAINS[chain].wrapped || isNativeAlias(chain, x) || CHAINS[chain].stables.includes(x) || Boolean(learnedQuotes[chain]?.[x]);
 function quoteSide(chain, a, b) {
  const isQuote = x => isQuoteToken(chain, x);
  if (isQuote(a) && !isQuote(b)) return {token: b, quote: a, tokenIs0: false};
@@ -310,7 +387,7 @@ function quoteSide(chain, a, b) {
 // tokens and launchpad tokens like ORBIO are used as Pons V2 pair tokens).
 const pairPrices = new Map();
 function quoteUsd(chain, quote) {
- if (quote === ZERO || quote === EVM_CHAINS[chain].wrapped) return nativePrice[chain] ?? null;
+ if (quote === ZERO || quote === EVM_CHAINS[chain].wrapped || isNativeAlias(chain, quote)) return nativePrice[chain] ?? null;
  if (CHAINS[chain].stables.includes(quote)) return 1;
  const p = pairPrices.get(chain + ':' + quote);
  if (!p || Date.now() - p.time > 60000) {
@@ -471,16 +548,22 @@ async function trackPool(chain, item, log, kind, side, block) {
  const wasCurve = item.venue === 'Bonding curve';
  item.venue = CHAINS[chain].factories?.[log.address.toLowerCase()] || (kind === 'v4' ? 'Uniswap V4' : kind === 'v3' ? 'Uniswap V3' : 'Uniswap V2');
  const qDec = await decimalsFor(chain, side.quote);
- const pool = {id, kind, chain, token: side.token, quote: side.quote, tokenIs0: side.tokenIs0, decimals: item.decimals, quoteDecimals: qDec, supply: item.supply, item};
+ const pool = {id, kind, chain, token: side.token, quote: side.quote, tokenIs0: side.tokenIs0, decimals: item.decimals, quoteDecimals: qDec, supply: item.supply, item, ...(kind === 'v4' ? {manager: log.address.toLowerCase()} : {})};
  item.quoteTokenAddress = side.quote === ZERO ? EVM_CHAINS[chain].wrapped : side.quote;
- item.poolRef = {id, kind, quote: side.quote, tokenIs0: side.tokenIs0, quoteDecimals: qDec};
+ item.poolRef = {id, kind, quote: side.quote, tokenIs0: side.tokenIs0, quoteDecimals: qDec, ...(kind === 'v4' ? {manager: log.address.toLowerCase()} : {})};
+ const byManager = kind === 'v4' && MANAGER_NAMES[chain]?.[log.address.toLowerCase()];
+ if (byManager && (!item.protocolName || GENERIC.test(item.protocolName))) { item.protocolName = byManager; item.protocolId = 'pm:' + log.address.toLowerCase(); }
  if (kind === 'v4') priceFromSqrt(pool, BigInt(word(log.data, 3)));
- else if (kind === 'v3') await call(chain, 'eth_call', [{to: id, data: '0x3850c7bd'}, 'latest']).then(h => priceFromSqrt(pool, BigInt(word(h, 0)))).catch(() => {});
- else await call(chain, 'eth_call', [{to: id, data: '0x0902f1ac'}, 'latest']).then(h => {
+ if (kind === 'v4' && pool.lastPrice && (PRICE_LINE[item.protocolName] || (PRICE_PROGRESS[chain] && DIRECT.test(item.protocolName || '')))) {
+  pool.openPrice = item.poolRef.openPrice = pool.lastPrice; item.launchPool = true; item.priceProgress = true;
+  if (PRICE_LINE[item.protocolName]) { pool.lineMultiple = PRICE_LINE[item.protocolName]; item.priceLine = true; }
+ }
+ if (kind === 'v3') await call(chain, 'eth_call', [{to: id, data: '0x3850c7bd'}, 'latest']).then(h => priceFromSqrt(pool, BigInt(word(h, 0)))).catch(() => {});
+ else if (kind === 'v2') await call(chain, 'eth_call', [{to: id, data: '0x0902f1ac'}, 'latest']).then(h => {
   const r0 = BigInt(word(h, 0)), r1 = BigInt(word(h, 1)), token = Number(pool.tokenIs0 ? r0 : r1) / 10 ** pool.decimals, quote = Number(pool.tokenIs0 ? r1 : r0) / 10 ** qDec;
   if (token > 0) setPrice(pool, quote / token);
  }).catch(() => {});
- item.book?.exclude.add(kind === 'v4' ? CHAINS[chain].poolManager : id);
+ item.book?.exclude.add(kind === 'v4' ? log.address.toLowerCase() : id);
  pools[chain].set(id, pool);
  // Graduation heuristic for curve launchpads without a migration event of their own (not Pons, not direct launchpads):
  // the pool appears well after the launch block.
@@ -490,7 +573,7 @@ async function trackPool(chain, item, log, kind, side, block) {
 
 // ---- Curve launchpads: every token contract born in a block, found from its first mint -------------------
 // Mint logs of brand-new contracts are read with an address-less filter (drpc allows it; publicnode doesn't).
-const MINT_RPC = {'8453': 'https://base.drpc.org', '1': 'https://eth.drpc.org', '56': 'https://bsc.drpc.org', '4663': null};
+const MINT_RPC = {'8453': 'https://base.drpc.org', '1': 'https://eth.drpc.org', '56': 'https://bsc.drpc.org', '4663': null, '99901': 'https://rpc.elysium.kinetiq.xyz'};
 const mintUrl = chain => process.env[`${EVM_CHAINS[chain].key.toUpperCase()}_MINT_RPC`] || MINT_RPC[chain] || rpcUrl(chain);
 const mintCall = (chain, method, params) => rpc(mintUrl(chain), method, params);
 const ZERO_TOPIC = '0x' + '0'.repeat(64);
@@ -542,7 +625,7 @@ async function launch(chain, token, block, hash, head, headTime) {
  const item = newItem(chain, token, {viaEntryPoint, venue: 'Bonding curve', name: text(name) || symbol, symbol, decimals, supply: Number(BigInt(supply)) / 10 ** decimals,
   createdTimestamp: timeOf(chain, block, head, headTime), createdBlock: block, quoteTokenAddress: EVM_CHAINS[chain].wrapped, creatorAddress: creator,
   factory: lp?.factory || ann?.address.toLowerCase() || String(tx?.to || '').toLowerCase() || undefined, protocolName: lp?.name || '', protocolId: lp ? 'factory:' + (lp.factory || lp.name) : ''});
- const book = attachBook(item, chain, {supply: item.supply, creator, block, exclude: [ZERO, token, item.factory, CHAINS[chain].poolManager]});
+ const book = attachBook(item, chain, {supply: item.supply, creator, block, exclude: [ZERO, token, item.factory, ...managersOf(chain)]});
  // Pons V2 curve announced in the same tx.
  for (const l of receipt.logs) if (PONS[chain] && l.address.toLowerCase() === PONS[chain].factory && l.topics[0] === T.ponsLaunched && addressAt(l.topics[1]) === token) attachCurve(chain, item, l);
  live[chain].set(token, item);
@@ -559,6 +642,9 @@ async function launch(chain, token, block, hash, head, headTime) {
   const hook = kind === 'v4' ? ('0x' + word(l.data, 2).slice(26)).toLowerCase() : null;
   if (hook && hook !== ZERO) { item.hook = hook; book.exclude.add(hook); if (!item.protocolName) labelHook(chain, hook, item); }
   await trackPool(chain, item, l, kind, side, block).catch(() => {});
+  // Swaps inside the launch tx (dev buy): price from the last one (the pool's swap poll may not include this block yet).
+  const pool = kind === 'v4' && pools[chain].get(l.topics[1]), lastSwap = pool && receipt.logs.filter(x => x.topics[0] === T.swapV4 && x.topics[1] === l.topics[1]).pop();
+  if (lastSwap) priceFromSqrt(pool, BigInt(word(lastSwap.data, 2)));
  }
  if (item.curve) refreshCurve(chain, item);
  onChange(chain);
@@ -595,6 +681,13 @@ function setPrice(pool, priceInQuote) {
  pool.lastPrice = priceInQuote;
  if (!q) { whenPriced(pool.chain, pool.quote, () => setPrice(pool, pool.lastPrice)); return; }
  pool.item.market.marketCapUsd = String(priceInQuote * q * pool.supply);
+ if (pool.openPrice) {
+  const progress = pool.lineMultiple ? 100 * Math.log(priceInQuote / pool.openPrice) / Math.log(pool.lineMultiple) : 100 * (1 - Math.sqrt(pool.openPrice / priceInQuote));
+  pool.item.bondingPercent = Math.max(0, Math.min(100, progress)).toFixed(1).replace(/\.0$/, '');
+  // Graduates the moment the price crosses the line, whichever path set it (swap, history replay, late quote price);
+  // stays graduated if it falls back.
+  if (progress >= (pool.lineMultiple ? 100 : PRICE_DONE)) markGraduated(pool.chain, pool.token, pool.swapTime || Date.now(), pool.item.venue || 'Uniswap V4');
+ }
  pool.item.priceUsd = String(priceInQuote * q);
 }
 function priceFromSqrt(pool, sqrt) {
@@ -604,6 +697,8 @@ function priceFromSqrt(pool, sqrt) {
 }
 // Recent trades per token (for the token page's Trades tab and on-chain candles).
 const TRADES_KEEP = 400;
+// Swap deltas are signed (negative on one side of every pool trade): buys and sells both get a price.
+export const tradePrice = (usd, tokenAmount) => usd !== null && tokenAmount ? usd / Math.abs(tokenAmount) : null;
 function trade(chain, item, buy, quoteAmount, tokenAmount, quote, log, wallet, headTime, head) {
  const m = item.market, q = quoteUsd(chain, quote);
  m[buy ? 'buyTxCount1h' : 'sellTxCount1h'] = String(Number(m[buy ? 'buyTxCount1h' : 'sellTxCount1h'] || 0) + 1);
@@ -613,7 +708,7 @@ function trade(chain, item, buy, quoteAmount, tokenAmount, quote, log, wallet, h
  if (!log) return;
  const list = item.trades || Object.defineProperty(item, 'trades', {value: [], enumerable: false, writable: true}).trades;
  const time = head ? Number(timeOf(chain, num(log.blockNumber), head, headTime)) : Date.now();
- const price = usd !== null && tokenAmount > 0 ? usd / Math.abs(tokenAmount) : null;
+ const price = tradePrice(usd, tokenAmount);
  list.push({time, buy, usd, tokens: Math.abs(tokenAmount), price, wallet: wallet || null, tx: log.transactionHash, id: log.transactionHash + ':' + num(log.logIndex)});
  if (list.length > TRADES_KEEP) list.splice(0, list.length - TRADES_KEEP);
 }
@@ -639,6 +734,7 @@ function onActivity(chain, log, head, headTime) {
  if (log.pons) { onPons(chain, log, head, headTime); return; }
  if (log.flap) { onFlap(chain, log, head, headTime); return; }
  if (log.livo) { onLivo(chain, log, head, headTime); return; }
+ if (log.poolGrad) { const item = pools[chain].get(log.topics[1])?.item; if (item) markGraduated(chain, item.tokenAddress, head ? Number(timeOf(chain, num(log.blockNumber), head, headTime)) : Date.now(), item.venue || 'Uniswap V4'); return; }
  const topic = log.topics[0];
  if (topic === T.curveBuy || topic === T.curveSell) {
   const item = curves[chain].get(log.address.toLowerCase());
@@ -659,6 +755,7 @@ function onActivity(chain, log, head, headTime) {
   // V4 deltas are from the swapper's side: negative = paid in. Buying the token = paying the quote.
   const [a0, a1, sqrt] = decodeAbiParameters([{type: 'int128'}, {type: 'int128'}, {type: 'uint160'}], log.data);
   const quote = pool.tokenIs0 ? a1 : a0, token = pool.tokenIs0 ? a0 : a1;
+  pool.swapTime = head ? Number(timeOf(chain, num(log.blockNumber), head, headTime)) : Date.now();
   priceFromSqrt(pool, sqrt); trade(chain, pool.item, quote < 0n, Number(quote) / q, Number(token) / d, pool.quote, log, null, headTime, head);
  } else if (topic === T.swapV3) {
   // V3 amounts are from the pool's side: positive = received by the pool.
@@ -829,8 +926,9 @@ function onFlap(chain, log, head, headTime) {
  const item = live[chain].get(token.toLowerCase());
  if (!item) { adoptFlap(chain, token.toLowerCase()); return; }
  item.flap = true; item.venue = item.venue === 'PancakeSwap' ? item.venue : 'Bonding curve';
- const quote = item.flapQuote || ZERO, qDec = 18;
- trade(chain, item, topic === T.flapBought, Number(quoteAmount) / 10 ** qDec, Number(amount) / 1e18, quote, log, trader.toLowerCase(), headTime, head);
+ // The quote token is not always 18 decimals (BSC's Binance-Peg DOGE has 8): assuming 18 drew prices 1e10 too low.
+ const quote = item.flapQuote || ZERO;
+ decimalsFor(chain, quote).then(qDec => trade(chain, item, topic === T.flapBought, Number(quoteAmount) / 10 ** qDec, Number(amount) / 1e18, quote, log, trader.toLowerCase(), headTime, head));
  const q = quoteUsd(chain, quote), price = Number(postPrice) / 1e18;
  if (q && price > 0 && item.supply > 0) { item.market.marketCapUsd = String(price * q * item.supply); item.priceUsd = String(price * q); }
  onChange(chain);
@@ -883,6 +981,11 @@ hookNames['4663:0x4e3468951d49f2eea976ed0d6e75ffcb44a9a544'] = 'Bankr';
 hookNames['4663:0xd23c94bd8cbeb48c169c020e16a844aeab2368cc'] ||= 'Bottom.fun';
 hookNames['4663:0x745d717620052a97a22deee2e5eba59583f3e0cc'] ||= 'Klik';
 hookNames['8453:0x487f034772b128e917b23a4edfd53442aa8de0cc'] ||= 'Klik';
+// Elysium launchpad hooks (each launchpad's docs, see LAUNCHPADS['99901']): set, not ||=, so a wrongly learned name is replaced.
+for (const [hook, name] of [['0x6b1216a40b65c83e9c9e18a562c446697b8cf8ec', 'Montra'], ['0x8680965555dcea2a4c0ed3a29e59a8aa424e6acc', 'eleos'], ['0xe0def4221b9840a610d4e7d55812a79a6431a8ec', 'Ascend'],
+ ['0x3ab88ddc3cf2a012af88b60828edb4553697e5dc', 'Volta'], ['0xc5a2ad712ebbca9f416bd9091731a7578c2a68cc', 'Evermor'], ['0xe11cafa5901b0aab51eb78251488400f9e4320cc', 'ElysPump'],
+ ['0x92cc902b9ab7cc936ea30ea80d31f43994f4a0cc', 'Quoted'], ['0x0c835e6a51717a514144d95c7f0a1c640179e0cc', 'Kleos V4'], ['0x772accb053609d361593345e361d2a6854ede8cc', 'Kleos V4'],
+ ['0x0fa71294c909b11a0b805df4763ba576c69c2acc', 'Kleos'], ['0x1fe9c91651d42a74048dcfcfa63175f8a12eeacc', 'Kleos'], ['0x6fe870c2baae410d8204a3a1b2093f615b6fa8c0', 'Elysium Machines']]) hookNames['99901:' + hook] = name;
 const hookAsked = new Set();
 function saveHooks() { try { mkdirSync(join(process.cwd(), '.cache'), {recursive: true}); writeFileSync(HOOK_FILE + '.tmp', JSON.stringify(hookNames)); renameSync(HOOK_FILE + '.tmp', HOOK_FILE); } catch { /* next learn retries */ } }
 const GENERIC = /^(uniswap|pancakeswap|sushi|aerodrome|aero |slipstream|velodrome|ramses|metric|nami|manta|elfomo|alandale|giga|up\.? ?cl|abyss|robinhood rwa|curve|balancer)/i;
@@ -1032,7 +1135,7 @@ async function logsBack(chain, filter, fromBlock, head, {stopAt, url} = {}) {
  const chunk = CHAINS[chain].chunk;
  for (let to = head; to >= fromBlock; to -= chunk) {
   const from = Math.max(fromBlock, to - chunk + 1);
-  out = out.concat(await logsRange(url || rpcUrl(chain), filter, from, to)); // (spread push overflows the stack on big ranges)
+  out = out.concat(await logsRange(url || urlFor(chain, filter), filter, from, to)); // (spread push overflows the stack on big ranges)
   if (stopAt && out.length >= stopAt) break;
  }
  return out;
@@ -1045,7 +1148,7 @@ async function backfillOnce(chain) {
  try {
   await measureBlockTime(chain);
   const latest = await call(chain, 'eth_getBlockByNumber', ['latest', false]), head = num(latest.number), headTime = num(latest.timestamp) * 1000;
-  const span = Math.round(BACKFILL_SPAN / blockMs[chain]), start = head - span, found = [];
+  const span = Math.round((LAUNCH_SPAN[chain] || BACKFILL_SPAN) / blockMs[chain]), start = head - span, found = [];
   if (metas.length) {
    const topics = [...new Set(metas.map(m => m.topic0))], addresses = metas.map(m => m.factory);
    const logs = await logsBack(chain, {address: addresses, topics: [topics]}, start, head, {stopAt: KEEP_NEW * 3, url: chain === '4663' ? null : mintUrl(chain)}).catch(() => []);
@@ -1068,7 +1171,7 @@ async function backfillOnce(chain) {
    for (const log of logs) { const asset = log.topics.length > 1 ? addressAt(log.topics[1]) : ('0x' + word(log.data, 0).slice(26)).toLowerCase(); found.push({token: asset, factory: AIRLOCK[chain], block: num(log.blockNumber), tx: log.transactionHash, venue: 'Uniswap V4'}); }
   }
   // Uniswap V4 launches whose hook is a known launchpad (named before, or by its verified contract name).
-  const inits = CHAINS[chain].poolManager ? await logsBack(chain, {address: CHAINS[chain].poolManager, topics: [T.initialize]}, start, head).catch(() => []) : [];
+  const inits = managersOf(chain).length ? await logsBack(chain, {address: managersOf(chain), topics: [T.initialize]}, start, head).catch(() => []) : [];
   const hooks = [...new Set(inits.map(l => ('0x' + word(l.data, 2).slice(26)).toLowerCase()).filter(h => h !== ZERO))];
   for (const hook of hooks.slice(0, 30)) if (!hookNames[chain + ':' + hook]) { const brand = await brandOf(chain, hook); if (brand) learnHook(chain, hook, brand); }
   const initsByToken = new Map();
@@ -1077,16 +1180,37 @@ async function backfillOnce(chain) {
    for (const c of [c0, c1]) if (!isQuoteToken(chain, c)) initsByToken.set(c, l);
    const side = quoteSide(chain, c0, c1);
    if (!side) { noteUnquotedPool(chain, c0, c1); continue; }
-   if (hookNames[chain + ':' + hook] && !found.some(f => f.token === side.token)) found.push({token: side.token, factory: hook, block: num(l.blockNumber), tx: l.transactionHash, venue: 'Uniswap V4'});
+   if (hookNames[chain + ':' + hook] && !found.some(f => f.token === side.token)) found.push({token: side.token, factory: hook, block: num(l.blockNumber), tx: l.transactionHash, venue: 'Uniswap V4', pool: l.topics[1], manager: l.address.toLowerCase()});
   }
   const newest = [...new Map(found.sort((a, b) => b.block - a.block).map(f => [f.token, f])).values()].filter(f => !live[chain].has(f.token)).slice(0, KEEP_NEW);
+  const poolGrads = [];
+  if (ACTIVE_BACKFILL[chain]) {
+   // Plus the launches with the most swaps in the last 6 hours and those that graduated (price line crossed) in 48h.
+   const byPool = new Map(found.filter(f => f.pool).map(f => [f.pool, f])), daySpan = Math.round(6 * 3600000 / blockMs[chain]); // 6h: ~20k swaps, ~25s
+   // Swaps of known launch pools only (pool id topic filter, 100 ids per read): the chain's big pools stay out of it.
+   const ids = [...byPool.keys()], count = new Map(), swaps = {length: 0};
+   for (let i = 0; i < ids.length; i += 400) await Promise.all([0, 100, 200, 300].map(o => ids.slice(i + o, i + o + 100)).filter(g => g.length).map(async group => {
+    const logs = await logsBack(chain, {address: managersFor(chain, found.filter(f => f.pool).map(f => ({manager: f.manager}))), topics: [T.swapV4, group]}, head - daySpan, head).catch(() => []);
+    swaps.length += logs.length;
+    for (const l of logs) count.set(l.topics[1], (count.get(l.topics[1]) || 0) + 1);
+   }));
+   for (const [address, topic] of GRAD_EVENTS[chain] || []) for (const l of await logsBack(chain, {address, topics: [topic]}, start, head).catch(() => [])) if (byPool.has(l.topics[1])) poolGrads.push(l);
+   const want = new Set(newest.map(f => f.token));
+   const extra = [...poolGrads.map(l => byPool.get(l.topics[1])), ...[...count].sort((a, b) => b[1] - a[1]).map(([pool]) => byPool.get(pool))]
+    .filter(f => f && !want.has(f.token) && !live[chain].has(f.token) && want.add(f.token)).slice(0, ACTIVE_BACKFILL[chain]);
+   newest.push(...extra);
+   if (process.env.EVM_DEBUG) console.error('active backfill', extra.length, 'swaps', swaps.length, 'graduations', poolGrads.length);
+  }
   if (process.env.EVM_DEBUG) console.error('backfill found', found.length, 'newest', newest.length, 'inits', inits.length);
   const pre = await prefetchTokens(chain, newest).catch(() => new Map());
-  for (let i = 0; i < newest.length; i += 4) await Promise.all(newest.slice(i, i + 4).map(f => backfillToken(chain, f, head, headTime, initsByToken.get(f.token), pre.get(f.token)).catch(e => { if (process.env.EVM_DEBUG) console.error('bt', e.message); })));
+  // Elysium's RPC takes wide bursts: 12 tokens at a time so the columns fill within seconds after a restart.
+  const batch = chain === '99901' ? 12 : 4;
+  for (let i = 0; i < newest.length; i += batch) await Promise.all(newest.slice(i, i + batch).map(f => backfillToken(chain, f, head, headTime, initsByToken.get(f.token), pre.get(f.token)).catch(e => { if (process.env.EVM_DEBUG) console.error('bt', e.message); })));
   const items = newest.map(f => live[chain].get(f.token)).filter(Boolean);
   await backfillHistory(chain, items, head, headTime);
   await flapState(chain, items.filter(i => i.flap)).catch(() => {});
   await priceBackfill(chain, items.filter(i => !(Number(i.market.marketCapUsd) > 0)).map(i => i.tokenAddress));
+  for (const l of poolGrads) { const item = pools[chain].get(l.topics[1])?.item; if (item) markGraduated(chain, item.tokenAddress, Number(timeOf(chain, num(l.blockNumber), head, headTime)), item.venue || 'Uniswap V4'); }
   await backfillGraduated(chain, head, headTime).catch(() => {});
   await nameFactories(chain);
   onChange(chain);
@@ -1137,7 +1261,7 @@ async function backfillToken(chain, f, head, headTime, init, pre) {
  const item = newItem(chain, f.token, {viaEntryPoint, venue: f.venue || 'Bonding curve', name: text(name) || symbol, symbol, decimals, supply: Number(BigInt(supply)) / 10 ** decimals,
   createdTimestamp: timeOf(chain, f.block, head, headTime), createdBlock: f.block, quoteTokenAddress: EVM_CHAINS[chain].wrapped,
   protocolId: named ? 'factory:' + (lp?.factory || f.factory) : '', protocolName: named, creatorAddress: tx && !viaEntryPoint ? tx.from.toLowerCase() : undefined, factory: lp?.factory || f.factory});
- attachBook(item, chain, {supply: item.supply, creator: item.creatorAddress, block: f.block, exclude: [ZERO, f.token, f.factory, CHAINS[chain].poolManager]});
+ attachBook(item, chain, {supply: item.supply, creator: item.creatorAddress, block: f.block, exclude: [ZERO, f.token, f.factory, ...managersOf(chain)]});
  live[chain].set(f.token, item);
  if (f.ponsLog) attachCurve(chain, item, f.ponsLog);
  if (f.factory === FLAP[chain]) { item.flap = true; item.protocolName = 'Flap'; item.protocolId = 'factory:' + f.factory; if (f.flapMeta) { const m = String(f.flapMeta).trim(); f.uriOverride = /^(ipfs|https?):/.test(m) ? m : 'ipfs://' + m; } }
@@ -1174,7 +1298,7 @@ async function backfillHistory(chain, items, head, headTime) {
  const activity = [];
  try {
   if (curveAddrs.length) for (let i = 0; i < curveAddrs.length; i += 200) for (const l of await logsBack(chain, {address: curveAddrs.slice(i, i + 200), topics: [[T.curveBuy, T.curveSell]]}, from, head)) activity.push(l);
-  if (v4.length) for (let i = 0; i < v4.length; i += 100) for (const l of await logsBack(chain, {address: CHAINS[chain].poolManager, topics: [T.swapV4, v4.slice(i, i + 100)]}, from, head)) activity.push(l);
+  if (v4.length) for (let i = 0; i < v4.length; i += 100) for (const l of await logsBack(chain, {address: managersFor(chain, items.map(i => i.poolRef)), topics: [T.swapV4, v4.slice(i, i + 100)]}, from, head)) activity.push(l);
  } catch (e) { if (process.env.EVM_DEBUG) console.error('history', e.message); }
  if (process.env.EVM_DEBUG) console.error('history logs', activity.length, 'curves', curveAddrs.length, 'v4', v4.length);
  for (const log of activity.sort((a, b) => num(a.blockNumber) - num(b.blockNumber) || num(a.logIndex) - num(b.logIndex))) { try { onActivity(chain, log, head, headTime); } catch { /* skip */ } }
@@ -1253,7 +1377,9 @@ const FINAL_STRETCH = 20;
 export function evmGraduating(chain) {
  // Launch-pool tokens (single-sided Uniswap v4 launches: o1, Clanker, Bankr, Long.xyz, Zora...) join with their real
  // launch-pool progress (share of the seeded token inventory already bought out of the pool).
- const pooled = [...(live[chain]?.values() || [])].filter(t => t.launchPool && !graduatedEvm[chain]?.has(t.tokenAddress) && Number(t.bondingPercent) >= LAUNCH_POOL_STRETCH && Number(t.bondingPercent) < LAUNCH_POOL_DONE);
+ const pooled = [...(live[chain]?.values() || [])].filter(t => t.launchPool && !graduatedEvm[chain]?.has(t.tokenAddress) && (t.priceLine ? Number(t.bondingPercent) >= PRICE_LINE_STRETCH && Number(t.bondingPercent) < 100
+  : t.priceProgress ? Number(t.bondingPercent) >= PRICE_STRETCH && Number(t.bondingPercent) < PRICE_DONE
+  : Number(t.bondingPercent) >= LAUNCH_POOL_STRETCH && Number(t.bondingPercent) < LAUNCH_POOL_DONE));
  const open = [...(live[chain]?.values() || [])].filter(t => t.protocolName && !graduatedEvm[chain]?.has(t.tokenAddress) && !DIRECT.test(t.protocolName));
  const withCurve = open.filter(t => (t.curve || t.flap || t.livo) && Number(t.bondingPercent) >= FINAL_STRETCH && Number(t.bondingPercent) < 100).sort((a, b) => Number(b.bondingPercent) - Number(a.bondingPercent));
  const rest = open.filter(t => !t.curve && !t.flap && t.venue === 'Bonding curve' && Number(t.market?.marketCapUsd) > 0).sort((a, b) => Number(b.market.marketCapUsd) - Number(a.market.marketCapUsd));
@@ -1273,17 +1399,23 @@ const BALANCE_OF = '0x70a08231';
 setInterval(async () => {
  for (const chain of Object.keys(CHAINS)) {
   if (Date.now() - (demand[chain] || 0) > IDLE_STOP || !CHAINS[chain].poolManager) continue;
-  const items = [...live[chain].values()].filter(t => DIRECT.test(t.protocolName || '') && t.poolRef?.kind === 'v4' && !graduatedEvm[chain]?.has(t.tokenAddress)).slice(-400);
+  const items = [...live[chain].values()].filter(t => DIRECT.test(t.protocolName || '') && !t.priceProgress && t.poolRef?.kind === 'v4' && !graduatedEvm[chain]?.has(t.tokenAddress)).slice(-400);
   if (!items.length) continue;
-  const pm = CHAINS[chain].poolManager.slice(2).padStart(64, '0');
+  const pmOf = t => (t.poolRef?.manager || CHAINS[chain].poolManager).slice(2).padStart(64, '0');
   try {
    // Seed = the pool's inventory one block after launch (historical read, once per token, 20 per round).
-   for (const t of items.filter(t => !t.poolSeedAtLaunch && t.createdBlock).slice(0, 20)) {
-    const h = await call(chain, 'eth_call', [{to: t.tokenAddress, data: BALANCE_OF + pm}, '0x' + (Number(t.createdBlock) + 1).toString(16)]).catch(() => null);
+   // Elysium (hundreds of launches a day): 100 per round in one JSON-RPC batch to its archive endpoint.
+   const seedBatch = CHAINS[chain].archive ? 100 : 20, todo = items.filter(t => !t.poolSeedAtLaunch && t.createdBlock).slice(0, seedBatch);
+   const seeds = CHAINS[chain].archive
+    ? await rpcBatch(CHAINS[chain].archive || CHAINS[chain].openLogs, todo.map(t => ['eth_call', [{to: t.tokenAddress, data: BALANCE_OF + pmOf(t)}, '0x' + (Number(t.createdBlock) + 1).toString(16)]])).catch(() => null)
+    : null;
+   for (const [k, t] of todo.entries()) {
+    const h = seeds ? seeds[k] : await call(chain, 'eth_call', [{to: t.tokenAddress, data: BALANCE_OF + pmOf(t)}, '0x' + (Number(t.createdBlock) + 1).toString(16)]).catch(() => null);
+    if (seeds && h == null) continue; // refused batch entry: retried next round
     Object.defineProperty(t, 'poolSeedAtLaunch', {value: true, writable: true, configurable: true, enumerable: false});
     if (h && h !== '0x' && BigInt(h) > 0n) Object.defineProperty(t, 'poolSeed', {value: String(BigInt(h)), writable: true, configurable: true, enumerable: false});
    }
-   const res = await multiRead(chain, items.map(t => [t.tokenAddress, BALANCE_OF + pm]));
+   const res = await multiRead(chain, items.map(t => [t.tokenAddress, BALANCE_OF + pmOf(t)]));
    let changed = false;
    items.forEach((t, i) => {
     if (!res[i] || res[i] === '0x') return;
@@ -1385,7 +1517,7 @@ async function backfillGraduated(chain, head, headTime) {
    if (!side || graduatedEvm[chain].has(side.token)) return;
    const receipt = await call(chain, 'eth_getTransactionReceipt', [log.transactionHash]).catch(() => null);
    if (!receipt) return;
-   const launchpad = receipt.logs.map(l => l.address.toLowerCase()).find(a => named.has(a) && a !== c.poolManager);
+   const launchpad = receipt.logs.map(l => l.address.toLowerCase()).find(a => named.has(a) && !managersOf(chain).includes(a));
    if (!launchpad) return;
    const createTopic = createTopics.get(launchpad);
    if (createTopic && receipt.logs.some(l => l.address.toLowerCase() === launchpad && l.topics[0] === createTopic)) return; // a launch, not a migration
@@ -1450,7 +1582,8 @@ try {
    live[chain].set(item.tokenAddress, item);
    if (item.curve && !(entry.graduated || []).some(([t]) => t === item.tokenAddress)) curves[chain].set(item.curve.address, item);
    const p = item.poolRef;
-   if (p) pools[chain].set(p.id, {id: p.id, kind: p.kind, chain, token: item.tokenAddress, quote: p.quote, tokenIs0: p.tokenIs0, decimals: item.decimals, quoteDecimals: p.quoteDecimals, supply: item.supply, item});
+   if (p) pools[chain].set(p.id, {id: p.id, kind: p.kind, chain, token: item.tokenAddress, quote: p.quote, tokenIs0: p.tokenIs0, decimals: item.decimals, quoteDecimals: p.quoteDecimals, supply: item.supply, item,
+    ...(p.openPrice ? {openPrice: p.openPrice, ...(PRICE_LINE[item.protocolName] ? {lineMultiple: PRICE_LINE[item.protocolName]} : {})} : {})});
   }
   for (const [token, g] of entry.graduated || []) if (live[chain].has(token)) graduatedEvm[chain].set(token, g);
  }
@@ -1466,7 +1599,7 @@ async function rebuildRestored(chain) {
  if (!latest) { rebuilt.delete(chain); return; }
  const head = num(latest.number), span = Math.round(BACKFILL_SPAN / blockMs[chain]);
  const recent = items.filter(t => head - t.createdBlock <= span);
- for (const t of recent) attachBook(t, chain, {supply: t.supply, creator: t.creatorAddress, block: t.createdBlock, exclude: [ZERO, t.tokenAddress, t.factory, CHAINS[chain].poolManager, t.hook, t.curve?.address, t.poolRef?.kind === 'v2' || t.poolRef?.kind === 'v3' ? t.poolRef.id : null]});
+ for (const t of recent) attachBook(t, chain, {supply: t.supply, creator: t.creatorAddress, block: t.createdBlock, exclude: [ZERO, t.tokenAddress, t.factory, ...managersOf(chain), t.hook, t.curve?.address, t.poolRef?.kind === 'v2' || t.poolRef?.kind === 'v3' ? t.poolRef.id : null]});
  for (let i = 0; i < recent.length; i += 100) {
   const group = recent.slice(i, i + 100);
   const transfers = await logsBack(chain, {address: group.map(t => t.tokenAddress), topics: [TRANSFER]}, Math.min(...group.map(t => t.createdBlock)), head).catch(() => null);
@@ -1517,7 +1650,7 @@ export function evmTerminal(chain, address, kind, bar) {
  if (kind === 'trade-pool') {
   const pool = item.poolRef;
   if (pool?.kind !== 'v4') return null;
-  return {...pool, manager: CHAINS[chain].poolManager, createdBlock: item.createdBlock,
+  return {...pool, manager: pool.manager || CHAINS[chain].poolManager, createdBlock: item.createdBlock,
    tokenDecimals: item.decimals, quoteUsd: quoteUsd(chain,pool.quote)};
  }
  if (kind === 'active-curve') {

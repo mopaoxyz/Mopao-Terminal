@@ -1,6 +1,6 @@
 # 资产（Portfolio）
 
-资产页显示你的 Mopao 交易钱包持有什么，以及你的交易表现如何。覆盖 Solana、BNB Chain、Ethereum、Base 和 Robinhood Chain。
+资产页显示你的 Mopao 交易钱包持有什么，以及你的交易表现如何。覆盖 Solana、BNB Chain、Ethereum、Base、Robinhood Chain 和 Elysium。
 
 ## 余额
 

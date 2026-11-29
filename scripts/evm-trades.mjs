@@ -12,7 +12,7 @@ const V3_SWAP = '0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcc
 const PCS_V3_SWAP = '0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83';
 const V4_SWAP = '0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f'; // Swap(bytes32 id, sender, int128 a0, int128 a1, ...)
 const POOL_TOPICS = [V2_SWAP, AERO_V2_SWAP, V3_SWAP, PCS_V3_SWAP];
-const V4_POOL_MANAGER = {'1': '0x000000000004444c5dc75cb358380d2e3de08a90', '8453': '0x498581ff718922c3f8e6a244956af099b2652b2b', '56': '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df'};
+const V4_POOL_MANAGER = {'99901': '0xe2e105d3f7209a9da11f83ccf3e7398a753823f1', '1': '0x000000000004444c5dc75cb358380d2e3de08a90', '8453': '0x498581ff718922c3f8e6a244956af099b2652b2b', '56': '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df'};
 // Log-friendly endpoints (some defaults cap or refuse eth_getLogs) and how far back to look. Robinhood makes blocks
 // very fast (400k blocks ~ 12 h) and its RPC answers wide ranges in ~0.5 s.
 const LOGS = {
@@ -20,6 +20,7 @@ const LOGS = {
  '8453': {url: 'https://base-rpc.publicnode.com', near: 2_000, far: 5_000},
  '1': {url: null, near: 1_000, far: 5_000},
  '4663': {url: null, near: 40_000, far: 400_000},
+ '99901': {url: null, near: 10_000, far: 100_000}, // Elysium ~0.42s blocks, Kinetiq RPC answers 100k-block ranges
 };
 const WANT = 60;
 
@@ -50,6 +51,7 @@ const signed = (data, i) => BigInt.asIntN(256, word(data, i));
 const units = (raw, decimals) => { const neg = raw < 0n, v = neg ? -raw : raw, s = v.toString().padStart(decimals + 1, '0'); const n = Number(s.slice(0, s.length - decimals) + '.' + s.slice(s.length - decimals)); return neg ? -n : n; };
 const decimalsOf = v => v && v !== '0x' ? Number(BigInt(v)) : 18;
 
+const SECOND_RPC = {'99901': 'https://elysium-rpc.publicnode.com'};
 const poolInfo = new Map(); // chain:pool -> {tokenIs0, tokenDecimals, quoteDecimals}
 async function pool(chain, address, token, quote) {
  const key = chain + ':' + address;
@@ -143,10 +145,24 @@ async function read(chain, address, knownPool) {
   rpcBatch(chain, [...new Set([hi, lo])].map(n => ['eth_getBlockByNumber', [hex(n), false]])).catch(() => []),
   rpcBatch(chain, hashes.map(h => ['eth_getTransactionByHash', [h]])).catch(() => []),
  ]);
- const hiTs = refs[0]?.timestamp ? Number(BigInt(refs[0].timestamp)) : 0, loTs = refs[1]?.timestamp ? Number(BigInt(refs[1].timestamp)) : hiTs;
+ // A throttled batch answers empty: ask for the newest block alone before giving up. Rows without a time are never
+ // returned (the page showed them as 7:00:00 AM).
+ for (let attempt = 0; !refs[0]?.timestamp && attempt < 3; attempt++) {
+  await new Promise(resolve => setTimeout(resolve, 400 * (attempt + 1)));
+  refs[0] = await rpc(chain, 'eth_getBlockByNumber', [hex(hi), false]).catch(() => null);
+ }
+ if (!refs[0]?.timestamp) return null;
+ const hiTs = Number(BigInt(refs[0].timestamp)), loTs = refs[1]?.timestamp ? Number(BigInt(refs[1].timestamp)) : hiTs;
  const perBlock = hi > lo && hiTs > loTs ? (hiTs - loTs) / (hi - lo) : 0;
  const timeOf = new Map(logs.map(l => { const n = Number(BigInt(l.blockNumber)); return [l.blockNumber, hiTs ? Math.round((hiTs - (hi - n) * perBlock) * 1000) : 0]; }));
  const fromOf = new Map(hashes.map((h, i) => [h, txRows[i]?.from || '']));
+ // Senders a throttled batch left empty: ask once more in small steps, on a second public RPC where there is one.
+ const missing = hashes.filter(h => !fromOf.get(h));
+ for (let i = 0; i < missing.length; i += 10) {
+  const part = missing.slice(i, i + 10);
+  const again = await rpcBatch(chain, part.map(h => ['eth_getTransactionByHash', [h]]), SECOND_RPC[chain]).catch(() => []);
+  part.forEach((h, n) => fromOf.set(h, again[n]?.from || ''));
+ }
  const rows = [];
  for (const log of logs) {
   const [a0, a1] = deltas(log);

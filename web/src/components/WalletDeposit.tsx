@@ -1,11 +1,11 @@
 import { copyText } from "../lib/clipboard";
-import {portfolioEvmChains} from '../lib/portfolio-chain';
+import {walletEvmChains} from '../lib/portfolio-chain';
 import {isTradeChain} from '../lib/chains';
 import portfolioNetworks from '../lib/portfolio-networks.json';
 import {useEffect,useRef,useState} from 'react';
 import {QRCodeSVG} from 'qrcode.react';
 import {ArrowLeft,ChevronRight,Copy,Check,X,ExternalLink,Globe2} from 'lucide-react';
-export const depositNetworks=portfolioNetworks.map(n=>({id:n.id,name:n.name,logo:n.logo,live:isTradeChain(n.id),explorer:n.id==='501'?'https://solscan.io/account/':portfolioEvmChains.find(c=>String(c.id)===n.id)?.blockExplorers?.default.url+'/address/'}));
+export const depositNetworks=portfolioNetworks.map(n=>({id:n.id,name:n.name,logo:n.logo,live:isTradeChain(n.id),explorer:n.id==='501'?'https://solscan.io/account/':walletEvmChains.find(c=>String(c.id)===n.id)?.blockExplorers?.default.url+'/address/'}));
 type DepositNetwork={id:string;name:string;logo?:string;explorer?:string;live?:boolean};
 export function WalletDeposit({evmAddress,solAddress,onClose,initialNetwork}:{evmAddress?:string;solAddress?:string;onClose:()=>void;initialNetwork?:DepositNetwork}){
  const [selected,setSelected]=useState<string|null>(initialNetwork?.id??null);const [copied,setCopied]=useState(false);const [error,setError]=useState('');const dialog=useRef<HTMLDivElement>(null);

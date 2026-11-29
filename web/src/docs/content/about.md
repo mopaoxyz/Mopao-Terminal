@@ -18,7 +18,7 @@ Mopao is built for traders who buy early on launchpads and for traders who want 
 
 ## Networks
 
-Trading runs on Solana, BNB Chain, Ethereum, Base and Robinhood Chain. Elysium is supported for deposits and bridging, with trading planned. See the [Roadmap](/docs/roadmap).
+Trading runs on Solana, BNB Chain, Ethereum, Base, Robinhood Chain and Elysium. See the [Roadmap](/docs/roadmap).
 
 ## How Mopao Handles Data
 

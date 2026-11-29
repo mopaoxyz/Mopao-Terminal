@@ -53,7 +53,7 @@ test('BSC quotes compare 0x and OKX with the same recipient and 50bps',async()=>
 test('missing integrator fee excludes 0x and provider failure falls back independently',async()=>{
  const q=await createSpotRouter({riskCheck:async()=>{},env,fetcher:evmFetcher({badFee:true}).fetcher}).quote(input);assert.equal(q.provider,'OKX');assert.deepEqual(q.unavailableProviders,['0x']);
  const q2=await createSpotRouter({riskCheck:async()=>{},env,fetcher:evmFetcher({failOKX:true}).fetcher}).quote(input);assert.equal(q2.provider,'0x');
- await assert.rejects(createSpotRouter({riskCheck:async()=>{},env,fetcher:evmFetcher({badFee:true,failOKX:true}).fetcher}).quote(input),/No executable/);
+ await assert.rejects(createSpotRouter({riskCheck:async()=>{},env,fetcher:evmFetcher({badFee:true,failOKX:true}).fetcher}).quote(input),/0x: .*fee.*; OKX: /); // refused, naming why each router failed
 });
 async function solSetup({wrongOwner=false,missingFee=false}={}){
  const wallet=await Keypair.generate(),beneficiary=(await Keypair.generate()).publicKey.toBase58(),referral=(await Keypair.generate()).publicKey.toBase58();
@@ -77,7 +77,7 @@ async function solSetup({wrongOwner=false,missingFee=false}={}){
  return {router,request,wallet,executed:()=>executed,expire:()=>now+=30000};
 }
 test('Jupiter validates referral beneficiary and rejects silent fee fallback',async()=>{
- for(const opts of [{wrongOwner:true},{missingFee:true}]){const s=await solSetup(opts);await assert.rejects(s.router.quote(s.request),/No executable/);assert.equal(s.executed(),0);}
+ for(const opts of [{wrongOwner:true},{missingFee:true}]){const s=await solSetup(opts);await assert.rejects(s.router.quote(s.request),/Jupiter: .*; OKX: /);assert.equal(s.executed(),0);}
 });
 test('Jupiter execute requires exact reviewed message and genuine user signature, and is idempotent',async()=>{
  const s=await solSetup(),q=await s.router.quote(s.request);

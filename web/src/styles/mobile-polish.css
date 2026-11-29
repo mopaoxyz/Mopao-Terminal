@@ -102,6 +102,28 @@
   html:root[data-theme="dark"] body .mopao-app .trench-audit, html:root[data-theme="light"] body .mopao-app .trench-audit { grid-template-columns: repeat(4, 42px) !important; gap: 3px !important; width: max-content !important; max-width: 100%; }
   html:root[data-theme] body .mopao-app .trench-audit .holder-metric { min-width: 0; gap: 2px !important; padding-left: 2px !important; padding-right: 2px !important; overflow: visible; letter-spacing: -.2px; }
   html:root[data-theme] body .mopao-app .trench-audit .holder-metric svg { width: 10px !important; height: 10px !important; flex: none; }
+  /* One card, two zones: identity with market cap and quick buy on top, all seven checks in one line below. No boxed tiles. */
+  html:root[data-theme] body .mopao-app .trench-board .trench-token { height: auto !important; min-height: 0 !important; contain-intrinsic-size: auto 122px !important; padding-top: 7px !important; padding-bottom: 6px !important; }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-avatar { top: 9px !important; }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token:has(.trench-qb) .trench-audit { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important; grid-auto-rows: 27px; gap: 0 !important; width: auto !important; max-width: none; margin: 39px 0 0 -79px !important; padding: 6px 0 0 !important; border-top: 1px solid var(--mp-line); }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-audit .holder-metric { display: flex !important; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center !important; height: 27px !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; gap: 2px !important; font-size: 9.5px !important; }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-audit .holder-metric svg { opacity: .65; }
+  /* A short name under each value: phones have no hover to explain the icons. */
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-audit .holder-metric::before { content: attr(data-short); order: 3; width: 100%; text-align: center; font-family: var(--font-sans); font-size: 8px; line-height: 10px; color: var(--mp-ink-2); opacity: .8; white-space: nowrap; }
+  /* The wrapper painted a square behind the rounded button. */
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-qb { background: transparent !important; box-shadow: none !important; }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-qb { top: 48px; bottom: auto; right: 8px; }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-qb .qb-btn { height: 30px; min-height: 30px !important; min-width: 62px !important; }
+  /* Long names and socials stop before the market cap and quick-buy column. */
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-identity { margin-right: 112px; overflow: hidden; }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-identity strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-token-meta { margin-right: 66px; overflow: hidden; }
+  @media (max-width: 340px) {
+    html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-token-meta { gap: 3px !important; }
+    html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-token-meta > * { margin-inline: 0 !important; }
+    html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-audit .holder-metric { font-size: 8.5px !important; gap: 1px !important; }
+    html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-audit .holder-metric svg { width: 9px !important; height: 9px !important; }
+  }
   html:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; border-color: transparent !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
   /* Header logo in Dark on phones: the same 3D lockup as Light (transparent file), instead of the CSS bao + text. */
   html:root[data-theme="dark"] body .mopao-logo-full-dark { display: block !important; height: 37px; width: 93px; max-width: none; margin-left: -8px; object-fit: contain; }
@@ -135,6 +157,19 @@
   html:root[data-theme] body .mopao-app .vault-profit-pair { gap: 8px !important; border: 0 !important; margin-top: 14px !important; }
   html:root[data-theme] body .mopao-app .vault-profit-pair > div { background: var(--mp-surface-2) !important; border: 1px solid var(--mp-line) !important; border-radius: 12px !important; padding: 11px 12px !important; min-width: 0; }
   html:root[data-theme] body .mopao-app .vault-fund-button { min-height: 46px !important; border-radius: 12px !important; box-shadow: none !important; margin-top: 14px !important; }
+  /* Deposit and Withdraw: one row, two equal buttons (Withdraw had no phone style, so it was shorter, grey and sat higher). */
+  /* Portfolio alignment: the cards touched the screen edges and every block had its own inner left edge (1px, 15px, 21px). Now a 12px page gutter and one 16px inner edge for all blocks. */
+  html:root[data-theme] body .mopao-app .vault-dashboard { padding-left: 12px !important; padding-right: 12px !important; box-sizing: border-box !important; }
+  html:root[data-theme] body .mopao-app .vault-balance-panel { padding-left: 16px !important; padding-right: 16px !important; }
+  html:root[data-theme] body .mopao-app .vault-pnl-panel > header, html:root[data-theme] body .mopao-app .vault-lower > header { padding-left: 16px !important; padding-right: 16px !important; }
+  html:root[data-theme] body .mopao-app .vault-performance-strip { padding-left: 16px !important; padding-right: 16px !important; }
+  html:root[data-theme] body .mopao-app .vault-lower > :is(nav, [role="tablist"], .vault-tabs, .vault-search, label) { margin-left: 16px !important; margin-right: 16px !important; }
+  html:root[data-theme] body .mopao-app .vault-title-tabs { padding-left: 14px !important; padding-right: 12px !important; box-sizing: border-box; }
+  html:root[data-theme] body .mopao-app .vault-fund-actions > :only-child { grid-column: 1 / -1 !important; }
+  html:root[data-theme] body .mopao-app .vault-fund-actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; margin-top: 14px !important; align-items: stretch !important; }
+  html:root[data-theme] body .mopao-app .vault-fund-actions > :is(.vault-fund-button, .vault-withdraw-button) { margin: 0 !important; min-height: 46px !important; height: 46px !important; border-radius: 12px !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; font-size: 15px !important; font-weight: 700 !important; box-sizing: border-box; width: 100% !important; }
+  html:root[data-theme] body .mopao-app .vault-fund-actions > .vault-withdraw-button { background: var(--mp-surface-2) !important; border: 1px solid var(--mp-line) !important; color: var(--mp-ink) !important; }
+  html:root[data-theme] body .mopao-app .vault-fund-actions > .vault-withdraw-button:disabled { opacity: .55; }
   html:root[data-theme] body .mopao-app .vault-performance-strip { gap: 8px !important; padding: 10px 14px 16px !important; border: 0 !important; box-shadow: none !important; background: transparent !important; outline: 0 !important; }
   html:root[data-theme] body .mopao-app .vault-performance-strip > div { background: var(--mp-surface-2) !important; border: 1px solid var(--mp-line) !important; border-left: 1px solid var(--mp-line) !important; border-radius: 12px !important; padding: 10px 10px !important; }
   html:root[data-theme] body .mopao-app .vault-performance-strip span { font-size: 10px !important; white-space: nowrap; }
@@ -188,3 +223,10 @@
 
 /* The Token Info fold toggle only exists on phones. */
 .token-info-toggle { display: none; }
+
+/* Phones: Home, Trenches and Spot open with the same header card. */
+@media (max-width: 767px) {
+  html:root[data-theme] body .mopao-app .home-workspace .home-heading, html:root[data-theme] body .mopao-app .trench-toolbar { padding: 8px !important; border-radius: 12px !important; }
+  html:root[data-theme] body .mopao-app[data-route="/spot"] .markets-heading { margin: 8px 10px 0 !important; padding: 8px !important; border: 1px solid var(--mp-line) !important; border-radius: 12px !important; }
+  html:root[data-theme] body .mopao-app[data-route="/spot"] .markets-heading .markets-search { min-height: 38px !important; height: 38px; }
+}

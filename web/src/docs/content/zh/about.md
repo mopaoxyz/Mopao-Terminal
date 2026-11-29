@@ -18,7 +18,7 @@ Mopao 既适合在发射平台上抢早期的交易者，也适合想交易成�
 
 ## 支持的网络
 
-交易支持 Solana、BNB Chain、Ethereum、Base 和 Robinhood Chain。Elysium 目前支持充值和跨链，交易功能已在计划中。详见[路线图](/docs/roadmap)。
+交易支持 Solana、BNB Chain、Ethereum、Base、Robinhood Chain 和 Elysium。详见[路线图](/docs/roadmap)。
 
 ## Mopao 如何处理数据
 

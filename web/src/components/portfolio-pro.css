@@ -31,3 +31,5 @@
 /* Data-source note above the portfolio table (fallback balances, Mopao-ledger PnL, last saved snapshot). */
 .pf-source-note { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--mp-teal) 8%, transparent); color: var(--mp-ink-2); font-size: 11.5px; line-height: 1.4; }
 .pf-source-note.is-stale { background: rgba(214, 140, 30, .12); color: #7a4d0c; }
+/* The older ".vault-table-wrap td:first-child img" rule made the chain badge as big as the logo, hiding it. */
+.vault-table-wrap td:first-child .pf-avatar>img{margin:0;width:30px;height:30px}.vault-table-wrap td:first-child .pf-avatar>img.pf-chain-badge{width:15px;height:15px}

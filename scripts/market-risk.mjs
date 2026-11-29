@@ -58,7 +58,7 @@ export async function checkMarketRisk(chain,address,{fetcher=fetch,advancedReque
  const task=(async()=>{
   let data,advanced;
   const results=await Promise.allSettled([
-   (async()=>{const path=isEvm(chain)?'token_security/'+EVM_CHAINS[chain].goplus:'solana/token_security';const body=await fetchRiskData(fetcher,'https://api.gopluslabs.io/api/v1/'+path+'?contract_addresses='+address);return body.result?.[address];})(),
+   (async()=>{if(isEvm(chain)&&!EVM_CHAINS[chain].goplus)throw Error('GoPlus has no data for this network');const path=isEvm(chain)?'token_security/'+EVM_CHAINS[chain].goplus:'solana/token_security';const body=await fetchRiskData(fetcher,'https://api.gopluslabs.io/api/v1/'+path+'?contract_addresses='+address);return body.result?.[address];})(),
    advancedRequest('/api/v6/dex/market/token/advanced-info',{chainIndex:chain,tokenContractAddress:address}),
   ]);
   if(results[0].status==='fulfilled')data=results[0].value;

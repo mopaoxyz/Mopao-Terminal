@@ -294,8 +294,7 @@ html:has(.tv-terminal-chart[data-expanded="true"]) { overflow: hidden; }
   .home-workspace :is(.home-pulse-grid, .home-market-grid) { gap: 10px; }
   :root[data-theme] .mopao-app[data-route="/"] .home-heading h1 { font-size: 21px; }
   :root[data-theme] .mopao-app[data-route="/"] .home-networks {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
     overflow: visible;
     gap: 4px;
   }
@@ -368,8 +367,7 @@ html:has(.tv-terminal-chart[data-expanded="true"]) { overflow: hidden; }
   }
   .markets-phone-tools { display: flex; grid-area: 3 / 2; align-items: center; }
   :root[data-theme] .mopao-app :is(.trench-toolbar, .markets-heading) .phone-chain-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex !important;
     grid-column: 1 / -1;
     gap: 4px;
     width: 100%;
@@ -1461,3 +1459,23 @@ body:has(.trade-phone-dialog[open][data-lock-page-scroll]) {
 .trade-phone-dialog .trade-preset-editor { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .trade-phone-dialog .trade-preset-editor input { font-size: 16px; }
 .trade-phone-dialog .trade-preset-editor footer > button { min-height: 40px; }
+
+/* Phones: one row of network logos; the chosen one widens and shows its name. */
+@media (max-width: 767px) {
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 3px !important; overflow: hidden !important; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button { display: flex !important; flex: 1 1 0 !important; min-width: 0 !important; min-height: 36px !important; align-items: center; justify-content: center; gap: 5px; padding: 0 !important; border: 1px solid transparent !important; border-radius: 18px !important; font-size: 12px !important; white-space: nowrap; overflow: hidden; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button[aria-pressed="false"] { background: transparent !important; box-shadow: none !important; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button[aria-pressed="true"] { flex: 0 0 auto !important; padding: 0 10px !important; border-color: var(--mp-accent) !important; background: var(--mp-accent-dim) !important; box-shadow: none !important; outline: 0 !important; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button > :is(img, svg) { flex: none; width: 20px !important; height: 20px !important; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button > img { border-radius: 50% !important; }
+  /* Names stay readable by screen readers while hidden. With several networks chosen, only the highlight shows. */
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button[aria-pressed="false"] > span, html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid):has(> [aria-pressed="true"] ~ [aria-pressed="true"]) > button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid):has(> [aria-pressed="true"] ~ [aria-pressed="true"]) > button { flex: 1 1 0 !important; padding: 0 !important; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button { position: relative; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) .phone-chain-all { display: none; }
+  /* Doubled attribute: the theme sheets paint the chosen chip grey. */
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button[aria-pressed="true"][aria-pressed="true"][aria-pressed] { border-color: var(--mp-accent) !important; background: var(--mp-accent-dim) !important; background-image: none !important; color: var(--mp-accent-2) !important; }
+  html:root[data-theme] body .mopao-app[data-route] :is(.home-networks, .phone-chain-grid) > button[aria-pressed="true"][aria-pressed] * { color: inherit !important; }
+  /* The bolt says quick buy; the words only squeezed the search box. */
+  html:root[data-theme] body .mopao-app :is(.trench-toolbar, .markets-heading) .qb-size > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

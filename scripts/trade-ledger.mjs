@@ -16,6 +16,7 @@ export const USD_STABLES = {
  '1': ['0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', '0xdac17f958d2ee523a2206206994597c13d831ec7', '0x6b175474e89094c44da98b954eedeac495271d0f'],
  '8453': ['0x833589fcd6edb6e08f4c7c32d4f71b54bda02913', '0x50c5725949a6f0c72e6c4a641f24049a917db0cb'],
  '4663': ['0x5fc5360d0400a0fd4f2af552add042d716f1d168'],
+ '99901': ['0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65'],
  [SOLANA]: ['EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'],
 };
 const isStable = (chain, address) => (USD_STABLES[chain] || []).includes(addressKey(chain, address));
@@ -81,16 +82,27 @@ async function readEvm(chain, hash) {
  return {wallet, time: head?.timestamp ? Number(BigInt(head.timestamp)) * 1000 : Date.now(), nativeRaw: native, nativeDecimals: 18, deltas, decimals};
 }
 
+/** Reads until the transaction is visible. Every attempt is bounded: in production one read never settled right after
+ *  a trade, so the buy and the sell were never recorded. A transient RPC error is retried; a failed tx is not. */
+export async function confirmedFlow(read, {attempts = 15, timeout = 10000, wait = 3000} = {}) {
+ for (let attempt = 0; attempt < attempts; attempt++) {
+  let timer;
+  try {
+   const flow = await Promise.race([read(), new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Read timed out')), timeout); })]);
+   if (flow) return flow;
+  } catch (error) {
+   if (/failed on-chain/.test(error.message)) throw error;
+  } finally { clearTimeout(timer); }
+  if (attempt < attempts - 1) await new Promise(r => setTimeout(r, wait));
+ }
+ throw Error('Transaction not found yet');
+}
+
 /** Verify a confirmed trade on-chain and add it to its signer's ledger. Retries while the tx propagates (~45s). */
 export async function recordTrade(chain, txHash) {
  if (!isTradeChain(chain)) throw Error('Unsupported network');
  if (!(isEvm(chain) ? /^0x[0-9a-fA-F]{64}$/ : /^[1-9A-HJ-NP-Za-km-z]{64,90}$/).test(txHash)) throw Error('Invalid transaction hash');
- let flow = null;
- for (let attempt = 0; attempt < 15 && !flow; attempt++) {
-  flow = isEvm(chain) ? await readEvm(chain, txHash) : await readSolana(txHash);
-  if (!flow) await new Promise(r => setTimeout(r, 3000));
- }
- if (!flow) throw Error('Transaction not found yet');
+ const flow = await confirmedFlow(() => isEvm(chain) ? readEvm(chain, txHash) : readSolana(txHash));
  const key = walletKey(chain, flow.wallet), list = ledger[key] ||= [];
  if (list.some(e => e.tx === txHash)) return list.filter(e => e.tx === txHash);
  let usdLeg = null;

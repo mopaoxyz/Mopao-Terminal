@@ -1,3 +1,4 @@
+import './rpc-pool.mjs'; // RPC failover across providers for every chain (wraps fetch, so it comes first)
 import {gateStats} from './api-gate.mjs'; // first: rate-limits DexScreener / GeckoTerminal for every module
 import { candleFeed, recentSecondCandles } from "./candle-feed.mjs";
 import { createHmac } from 'node:crypto';
@@ -95,6 +96,8 @@ import {solanaHolders, setSolanaHoldersListener} from './solana-holders.mjs';
 import {evmHolders, evmHolderList, evmHolderState, setEvmHoldersListener} from './evm-holders.mjs';
 import {solanaChainTrades} from './solana-trades.mjs';
 import {graduatedMarket, graduatedState, graduatedLogo, graduatedTime, setGraduatedListener, pairPaid} from './graduated-market.mjs';
+import {tokenPrice} from './price-consensus.mjs';
+import {securityTags, securityStats, holderList} from './security-fill.mjs';
 import {contractAudit, auditEnabled} from './contract-audit.mjs';
 import {portfolioSnapshot, portfolioHistory, portfolioNetworks, validatePortfolioWallet} from './portfolio-provider.mjs';
 
@@ -145,7 +148,7 @@ const OKX_GAP = 220, DEMAND_WINDOW = 20000;
 // Base / Ethereum / Robinhood: OKX's default list is the newest 30 across all launchpads, so one busy
 // launchpad fills it. Also pull the launchpads with the most 1h volume (ranked from a sweep of every
 // launchpad on the chain plus volumes seen live). BSC/Solana keep the plain list.
-const MULTI_LAUNCHPAD = ['8453', '1', '4663'];
+const MULTI_LAUNCHPAD = ['8453', '1', '4663', '99901'];
 const TOP_LAUNCHPADS = 6, SWEEP_EVERY = 10 * 60000, NEW_EXTRA_MAX_AGE = 6 * 3600000;
 const jobs = new Map(), rawLists = new Map(), protocolVolume = new Map(), lastSweep = new Map(), sweepQueue = [];
 const refreshEvery = (stage, protocolId) => protocolId ? (stage === 'NEW' ? 6000 : 20000) : (stage === 'NEW' ? 1200 : 5000);
@@ -180,7 +183,7 @@ setInterval(() => {
 function publish(chain, stage) {
  const base = rawLists.get(`${chain}:${stage}:`);
  const backup = okxUnhealthy(chain, stage) ? fallbackItems(chain, stage) : null;
- if (!base && !backup?.items.length && !(stage === 'NEW' && NEW_SOURCES[chain]) && !streamChains.includes(chain) && !['8453', '1', '4663'].includes(chain)) return;
+ if (!base && !backup?.items.length && !(stage === 'NEW' && NEW_SOURCES[chain]) && !streamChains.includes(chain) && !['8453', '1', '4663', '99901'].includes(chain)) return;
  let items = base?.items || [];
  if (backup?.items.length) {
   // Fresh fallback rows first; older OKX rows stay (New only while still "just launched").
@@ -208,7 +211,7 @@ function publish(chain, stage) {
  if (stage === 'NEW') streamed = streamItems(chain);
  if (stage === 'MIGRATED') streamed = streamGraduated(chain);
  if (streamed.length) items = mergeStream(streamed, items);
- if (stage === 'MIGRATING' && (streamChains.includes(chain) || ['8453', '1', '4663'].includes(chain))) {
+ if (stage === 'MIGRATING' && (streamChains.includes(chain) || ['8453', '1', '4663', '99901'].includes(chain))) {
   // Like other terminals: bonding % and MC move with every trade; tokens leave the moment their curve completes.
   const {overlay, extras, done} = streamGraduating(chain), key = a => chain === '501' ? String(a) : String(a).toLowerCase();
   items = items.filter(t => !done.has(key(t.tokenAddress))).map(t => {
@@ -300,6 +303,18 @@ function publish(chain, stage) {
    return {...t, logoUrl: t.logoUrl || r.image || '', social: {...(r.social || {}), ...Object.fromEntries(Object.entries(t.social || {}).filter(([, v]) => v !== undefined && v !== ''))}, tags: {...r.tags, ...own}};
   });
  }
+ // Whatever the holder paths above still couldn't give (OKX's holder / advanced-info became paid): free providers, RugCheck on
+ // Solana and GoPlus on EVM chains (security-fill.mjs). Values a card already has win; only the first cards are asked.
+ {
+  const ranked = new Set([...items.slice(0, 60), ...[...items].sort((a, b) => rank(stage, b) - rank(stage, a)).slice(0, 60)].map(t => t.tokenAddress));
+  items = items.map(t => {
+   const tg = t.tags || {};
+   if (tg.totalHolders !== undefined && tg.top10HoldingsPercent !== undefined && tg.devHoldingsPercent !== undefined && (chain !== '501' || tg.insidersPercent !== undefined)) return t;
+   if (!ranked.has(t.tokenAddress)) return t;
+   const s = securityTags(chain, t.tokenAddress || t.tokenContractAddress, true);
+   return s ? {...t, tags: {...s, ...Object.fromEntries(Object.entries(tg).filter(([, v]) => v !== undefined))}} : t;
+  });
+ }
  // Trenches shows launchpad tokens only (like other terminals): rows from the on-chain pool stream or GeckoTerminal
  // that are just a DEX pool (existing tokens, stock tokens, spam pairs) are left out until a launchpad is identified.
  // No launchpad found but the token trades on a plain DEX pool (deployed and paired by hand, or by a one-off
@@ -326,7 +341,7 @@ function publish(chain, stage) {
 // Graduated = a curve that migrated to a DEX, nothing else (direct-to-pool launches like Clanker / Zora never graduate).
 // Virtuals' curve migrations come from its own API (status AVAILABLE + lpCreatedAt).
 // Chains whose columns merge launchpad APIs / extra real graduations (BSC: Gang, o1, Pangea).
-const DIRECT_CHAINS = ['8453', '1', '4663', '56'];
+const DIRECT_CHAINS = ['8453', '1', '4663', '56', '99901'];
 // Virtuals curves (Final Stretch) and graduations (Graduated) from its API, refreshed every 2 min while viewed.
 const virtualsCache = new Map();
 function virtualsRows(chain, stage) {
@@ -511,7 +526,7 @@ setInterval(async () => {
   if (!batch.length) continue;
   batch.forEach(a => { queue.delete(a); logoTries.set(chain + ':' + a, (logoTries.get(chain + ':' + a) || 0) + 1); });
   try {
-   const network = chain === '501' ? 'solana' : {'56': 'bsc', '1': 'ethereum', '8453': 'base', '4663': 'robinhood'}[chain];
+   const network = chain === '501' ? 'solana' : {'56': 'bsc', '1': 'ethereum', '8453': 'base', '4663': 'robinhood', '99901': 'elysium'}[chain];
    const pairs = await (await fetch(`https://api.dexscreener.com/tokens/v1/${network}/${batch.join(',')}`, {signal: AbortSignal.timeout(8000)})).json();
    let found = false;
    for (const pair of Array.isArray(pairs) ? pairs : []) {
@@ -732,12 +747,17 @@ createServer(async(req,res)=>{
     const row=kind==='stats'&&isTradeChain(chainQ)&&validAddress(chainQ,addressQ)?await fallbackStats(chainQ,addressQ,card,()=>candleFeed(chainQ,addressQ,'1H')).catch(()=>null):null;
     if(row){res.end(JSON.stringify({items:[withPumpReserve(chainQ,addressQ,row,card)]}));return;}
    }
-   res.writeHead(502);res.end('{"error":"Token data unavailable"}');}return;
+   // No provider has it: free holder list / cached holder metrics, else an empty answer (the page shows its empty state, not an error).
+   const valid=isTradeChain(chainQ)&&validAddress(chainQ,addressQ);
+   if(valid&&kind==='holders'){const rows=await holderList(chainQ,addressQ).catch(()=>[]);res.end(JSON.stringify({items:rows}));return;}
+   if(valid&&kind==='advanced'){const tg=securityTags(chainQ,addressQ,true);res.end(JSON.stringify({items:tg?[{top10HoldPercent:tg.top10HoldingsPercent,devHoldingPercent:tg.devHoldingsPercent,tokenTags:[]}]:[]}));return;}
+   if(valid){res.end('{"items":[]}');return;}
+   res.writeHead(400);res.end('{"error":"Invalid token"}');}return;
  }
  if(url.pathname==='/api/trenches/grad-state'){res.end(JSON.stringify(graduatedState(url.searchParams.get('chain')||'',url.searchParams.get('address')||'')));return;}
  if(url.pathname==='/api/trenches/holder-state'){res.end(JSON.stringify(evmHolderState(url.searchParams.get('chain')||'',url.searchParams.get('address')||'')));return;}
  if(url.pathname==='/api/trenches/unknown-launchers'){const chain=url.searchParams.get('chain')||'8453';const by={};for(const t of evmItems(chain)){if(t.protocolName)continue;const k=(t.factory||'-')+'|'+(t.venue||'')+'|'+(t.pooled?'pool':'nopool');(by[k]??=[]).push(t.tokenAddress);}res.end(JSON.stringify(Object.entries(by).map(([k,v])=>[k,v.length,v.slice(0,3)]).sort((x,y)=>y[1]-x[1])));return;}
- if(url.pathname==='/api/trenches/gate'){res.end(JSON.stringify({gate:gateStats(),pollErrors,bscFlapGraduating:evmGraduating('56').filter(t=>t.flap).length}));return;}
+ if(url.pathname==='/api/trenches/gate'){res.end(JSON.stringify({gate:gateStats(),security:securityStats(),pollErrors:Object.fromEntries(Object.entries(pollErrors).filter(([,e])=>Date.now()-e.at<60000)),bscFlapGraduating:evmGraduating('56').filter(t=>t.flap).length}));return;}
  if(url.pathname==='/api/trenches/candles'){
   const chain=url.searchParams.get('chain'),address=url.searchParams.get('address'),bar=url.searchParams.get('bar')||'1m';
   if(!isTradeChain(chain)||!address||!validAddress(chain,address)||!['1s','15s','30s','1m','3m','5m','15m','30m','1H','2H','4H','6H','12H','1D','1W','1M'].includes(bar)){res.writeHead(400);res.end('{}');return;}
@@ -829,6 +849,14 @@ createServer(async(req,res)=>{
  }
  if(url.pathname==='/api/trenches/trade-config'){
   const config=tradeConfiguration();res.end(JSON.stringify({feeBps:config.feeBps,feePercent:config.feePercent,bscFeeConfigured:Boolean(config.recipients.bsc),solanaFeeConfigured:Boolean(config.recipients.solana),executionEnabled:config.executionEnabled}));return;
+ }
+ // One price per token for the token page header: the consensus of every source (the same number the cards use).
+ if(url.pathname==='/api/trenches/price'){
+  const chain=url.searchParams.get('chain'),address=url.searchParams.get('address');
+  if(!isTradeChain(chain)||!address||!validAddress(chain,address)){res.writeHead(400);res.end('{}');return;}
+  try{const value=await tokenPrice(chain,address);res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({item:value}));}
+  catch{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end('{"item":null}');}
+  return;
  }
  if(url.pathname==='/api/trenches/quote'){
   const chain=url.searchParams.get('chain'),address=url.searchParams.get('address');

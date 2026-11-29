@@ -1,6 +1,6 @@
 # Portfolio
 
-Portfolio shows what your Mopao trading wallets hold and how your trades have done. It covers Solana, BNB Chain, Ethereum, Base and Robinhood Chain.
+Portfolio shows what your Mopao trading wallets hold and how your trades have done. It covers Solana, BNB Chain, Ethereum, Base, Robinhood Chain and Elysium.
 
 ## Balances
 

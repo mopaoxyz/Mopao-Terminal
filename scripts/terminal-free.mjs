@@ -80,15 +80,17 @@ export async function freeTrades(chain, address) {
 // Page bars -> GeckoTerminal timeframe/aggregate (minute 1/5/15, hour 1/4/12, day 1) + client-side grouping.
 const BARS = {'1s': ['minute', 1, 60], '15s': ['minute', 1, 60], '30s': ['minute', 1, 60], '1m': ['minute', 1, 60], '3m': ['minute', 1, 180], '5m': ['minute', 5, 300], '15m': ['minute', 15, 900],
  '30m': ['minute', 15, 1800], '1H': ['hour', 1, 3600], '2H': ['hour', 1, 7200], '4H': ['hour', 4, 14400], '6H': ['hour', 1, 21600], '12H': ['hour', 12, 43200], '1D': ['day', 1, 86400], '1W': ['day', 1, 604800], '1M': ['day', 1, 2592000]};
-function poolCandlePath(chain,pair,frame,aggregate) {
- return '/networks/' + geckoNetwork(chain) + '/pools/' + pair.pairAddress + '/ohlcv/' + frame + '?aggregate=' + aggregate + '&limit=1000&currency=usd&token=base';
+// token=<our address>, never token=base: GeckoTerminal can order a pool's two sides differently from DexScreener, and
+// token=base then drew the OTHER token's price (a chart ending at 0.0002 while the token traded at 0.0011).
+function poolCandlePath(chain,address,pair,frame,aggregate) {
+ return '/networks/' + geckoNetwork(chain) + '/pools/' + pair.pairAddress + '/ohlcv/' + frame + '?aggregate=' + aggregate + '&limit=1000&currency=usd&token=' + address;
 }
 
 export function cachedMinuteCandles(chain,address,seconds) {
  if (seconds < 60 || seconds % 60) return null;
  const pair = pairCache.get(chain + ':' + norm(chain,address))?.pair;
  if (!pair?.pairAddress) return null;
- const hit = geckoCache.get(poolCandlePath(chain,pair,'minute',1));
+ const hit = geckoCache.get(poolCandlePath(chain,address,pair,'minute',1));
  return hit?.data && Date.now() - hit.at < 60000 ? normalizePoolCandles(hit.data,seconds) : null;
 }
 
@@ -97,7 +99,7 @@ export async function freeCandles(chain,address,bar) {
  const pair = await bestPair(chain,address);
  if (!pair?.pairAddress) return null;
  const [frame,aggregate,seconds] = BARS[bar] || BARS['1m'];
- const body = await cachedGecko(poolCandlePath(chain,pair,frame,aggregate),frame === 'minute' ? 15000 : 60000,true);
+ const body = await cachedGecko(poolCandlePath(chain,address,pair,frame,aggregate),frame === 'minute' ? 15000 : 60000,true);
  return normalizePoolCandles(body,seconds);
 }
 

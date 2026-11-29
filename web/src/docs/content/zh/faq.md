@@ -14,7 +14,7 @@ Mopao 中的按钮就是确认操作。点击 **Buy**、**Sell**、**Bridge** �
 
 ## 可以在哪些网络上交易？
 
-Solana、BNB Chain、Ethereum、Base 和 Robinhood Chain。Elysium 目前支持充值和跨链，暂不支持交易。
+Solana、BNB Chain、Ethereum、Base、Robinhood Chain 和 Elysium。
 
 ## 为什么我的交易失败了？
 
@@ -34,7 +34,7 @@ Mopao 没有该代币的可靠价格。没有价格的代币不会计入你的�
 
 ## 所有网络都支持限价单吗？
 
-不是。限价单支持 BNB Chain 和 Solana，其他网络目前只支持市价单。
+不是。限价单支持 BNB Chain、Solana、Base 和 Ethereum，其他网络目前只支持市价单。
 
 ## 什么是回收 SOL？
 

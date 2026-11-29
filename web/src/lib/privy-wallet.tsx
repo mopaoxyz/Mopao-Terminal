@@ -1,6 +1,7 @@
+import {EVM_LIMIT_CHAINS} from './limit-orders';
 import type {ReactNode} from 'react';
 
-import {PrivyProvider,usePrivy,useWallets,useSendTransaction,useExportWallet} from '@privy-io/react-auth';
+import {PrivyProvider,usePrivy,useWallets,useSendTransaction,useSignTypedData,useExportWallet} from '@privy-io/react-auth';
 
 import {useWallets as useSolanaWallets,useSignAndSendTransaction,useSignTransaction,useExportWallet as useExportSolanaWallet,toSolanaWalletConnectors} from '@privy-io/react-auth/solana';
 
@@ -22,7 +23,7 @@ import {MopaoWalletContext,type MopaoWalletState} from './mopao-wallet';
 
 function Bridge({children}:{children:ReactNode}){
 
- const auth=usePrivy();const evm=useWallets();const sol=useSolanaWallets();const {sendTransaction}=useSendTransaction();const {signAndSendTransaction}=useSignAndSendTransaction();const {signTransaction}=useSignTransaction();const evmExport=useExportWallet();const solExport=useExportSolanaWallet();
+ const auth=usePrivy();const evm=useWallets();const sol=useSolanaWallets();const {sendTransaction}=useSendTransaction();const {signTypedData}=useSignTypedData();const {signAndSendTransaction}=useSignAndSendTransaction();const {signTransaction}=useSignTransaction();const evmExport=useExportWallet();const solExport=useExportSolanaWallet();
 
  // Login wallets establish identity only. Never use an external wallet for execution.
 
@@ -38,7 +39,7 @@ function Bridge({children}:{children:ReactNode}){
 
  exportWallet:async(chain)=>{const address=chain==='501'?solWallet?.address:evmWallet?.address;if(!address)throw Error('Trading wallet is not ready');document.documentElement.classList.add('mopao-export-mode');try{if(chain==='501')await solExport.exportWallet({address});else await evmExport.exportWallet({address});}finally{document.documentElement.classList.remove('mopao-export-mode');}},
 
- signEvmOrder:async(typedData)=>{if(!evmWallet||!auth.authenticated)throw Error('Sign in to your Mopao trading wallet');const domain=typedData.domain as {chainId?:number;verifyingContract?:string};if(Number(domain?.chainId)!==56||domain.verifyingContract?.toLowerCase()!=='0x111111125421ca6dc452d289314280a0f8842a65')throw Error('Unsupported order signing domain');await evmWallet.switchChain(56);const provider=await evmWallet.getEthereumProvider();return await provider.request({method:'eth_signTypedData_v4',params:[evmWallet.address,JSON.stringify(typedData)]}) as `0x${string}`;},
+ signEvmOrder:async(typedData)=>{if(!evmWallet||!auth.authenticated)throw Error('Sign in to your Mopao trading wallet');const domain=typedData.domain as {chainId?:number;verifyingContract?:string};const chainId=Number(domain?.chainId),limit=EVM_LIMIT_CHAINS[String(chainId)];if(!limit||domain.verifyingContract?.toLowerCase()!==limit.contract)throw Error('Unsupported order signing domain');await evmWallet.switchChain(chainId);const result=await signTypedData(typedData as unknown as Parameters<typeof signTypedData>[0],{address:evmWallet.address,uiOptions:{showWalletUIs:false}});return result.signature as `0x${string}`;},
 
  sendEvm:async(tx,quiet=false)=>{if(!evmWallet||!auth.authenticated)throw Error('Sign in to your Mopao trading wallet');const chainId=tx.chainId??56;if(!walletEvmChains.some(c=>c.id===chainId))throw Error('Unsupported network');await evmWallet.switchChain(chainId);const result=await sendTransaction({...tx,chainId},{address:evmWallet.address,uiOptions:{showWalletUIs:!quiet}});return result.hash;},
 

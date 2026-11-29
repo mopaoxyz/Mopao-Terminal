@@ -5,6 +5,7 @@
 // Verdicts are cached in memory and on disk (.cache/contract-audits.json) and refreshed after 30 min.
 import {readFileSync, writeFileSync, mkdirSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
+import {EVM_CHAINS} from '../shared/chains.mjs';
 
 const FILE = join(process.cwd(), '.cache', 'contract-audits.json');
 const SLUG = {'501': 'solana', '56': 'bsc', '1': 'ethereum', '8453': 'base', '4663': 'robinhood'};
@@ -108,6 +109,7 @@ async function goplusFetch(chain, addresses) {
  for (const [a, v] of Object.entries(body.result || {})) goplusResults.set(chain + ':' + a.toLowerCase(), {v, at: Date.now()});
 }
 async function auditGoplus(chain, address, batch = [address]) {
+ if (chain !== '501' && !EVM_CHAINS[chain]?.goplus) return null; // GoPlus doesn't index this network (Elysium)
  const k = chain + ':' + String(address).toLowerCase(), hit = goplusResults.get(k);
  if (!hit || Date.now() - hit.at > 60000) await goplusFetch(chain, batch);
  const result = goplusResults.get(k)?.v;

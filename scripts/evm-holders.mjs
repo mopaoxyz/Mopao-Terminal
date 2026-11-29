@@ -13,10 +13,10 @@ import {fourFetch, fourPaused} from './four-limit.mjs';
 
 const TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
 const ZERO = '0x0000000000000000000000000000000000000000', DEAD = '0x000000000000000000000000000000000000dead';
-const LOGS = {'56': {url: 'https://bsc-rpc.publicnode.com', span: 50_000}, '8453': {url: 'https://base-rpc.publicnode.com', span: 5_000}, '4663': {url: null, span: 100_000}};
+const LOGS = {'56': {url: 'https://bsc-rpc.publicnode.com', span: 50_000}, '8453': {url: 'https://base-rpc.publicnode.com', span: 5_000}, '4663': {url: null, span: 100_000}, '99901': {url: null, span: 100_000}};
 // publicnode answers "Rate limit exceeded" to short bursts and no other free Base / BNB endpoint serves wide log reads
 // (drpc, 1rpc, blastapi cap ranges at 0-10k blocks or refuse eth_getLogs): a limited read waits and retries.
-const MAX_AGE = {'56': 24 * 3600e3, '8453': 24 * 3600e3, '4663': 72 * 3600e3}; // Robinhood logs are cheap (100k blocks per read); Pons graduates stay listed for days
+const MAX_AGE = {'56': 24 * 3600e3, '8453': 24 * 3600e3, '4663': 72 * 3600e3, '99901': 72 * 3600e3}; // Robinhood logs are cheap (100k blocks per read); Pons graduates stay listed for days
 const REFRESH = 60_000, MAX_TRACKED = 400;
 const INFRA = new Set([ZERO, DEAD, '0x5c952063c7fc8610ffdb798152d69f0b9550762b', '0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0',
  '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df', '0x498581ff718922c3f8e6a244956af099b2652b2b', '0x8366a39cc670b4001a1121b8f6a443a643e40951', '0x000000000022d473030f116ddee9f6b43ac78ba3']);
@@ -98,7 +98,7 @@ async function logs(chain, token, from, to) {
 // Tokens with no launch time or block on their card (some backfilled curves): the block of the first mint, found by
 // reading mint Transfer logs (from = 0x0) backwards in log-sized steps, up to ~14 days. Cached per token.
 const mintBlocks = new Map();
-const MINT_SCAN = {'56': 3_500_000, '8453': 610_000, '4663': 4_000_000};
+const MINT_SCAN = {'56': 3_500_000, '8453': 610_000, '4663': 4_000_000, '99901': 1_000_000};
 async function mintBlock(chain, token, head) {
  const key = chain + ':' + token;
  if (mintBlocks.has(key)) return mintBlocks.get(key);
@@ -131,7 +131,7 @@ async function replay(job) {
   const from = '0x' + l.topics[1].slice(26), to = '0x' + l.topics[2].slice(26), amount = Number(BigInt(l.data || '0x0')) / 10 ** s.decimals, block = Number(BigInt(l.blockNumber));
   if (!s.book) {
    // Launch = first transfer seen (the mint); sniper window ~ 3s of blocks.
-   const window = {'56': 7, '8453': 2, '4663': 30}[job.chain] || 2;
+   const window = {'56': 7, '8453': 2, '4663': 30, '99901': 7}[job.chain] || 2;
    s.book = new HolderBook({supply: s.supply, creator: s.creator, launchMark: block, sniperWindow: window, exclude: [...INFRA, job.token]});
   }
   s.book.apply(from, -amount, block);
@@ -238,7 +238,7 @@ async function metaDetail(job) {
 
 // ---- Lane: newest request first, one at a time (four.meme detail jobs are cheap and run beside it) -------------
 // Concurrent holder reads per chain (BSC log reads are heavy; Base / Ethereum / Robinhood take a few at once).
-const LANES = {'56': 1, '8453': 3, '1': 3, '4663': 2};
+const LANES = {'56': 1, '8453': 3, '1': 3, '4663': 2, '99901': 2};
 const busy = new Map();
 const lastError = new Map(); // chain:token -> last replay / Blockscout error (diagnostics)
 /** Holder pipeline state of one token (diagnostics endpoint). */
@@ -281,7 +281,7 @@ setInterval(() => {
 // Cards still without a logo after their own metadata was read are asked here, one batch per chain every 3s.
 const dsWant = new Map(); // chain -> Set(token)
 const dsDone = new Map(); // chain:token -> time
-const DS_CHAIN = {'56': 'bsc', '8453': 'base', '1': 'ethereum', '4663': 'robinhood'};
+const DS_CHAIN = {'56': 'bsc', '8453': 'base', '1': 'ethereum', '4663': 'robinhood', '99901': 'elysium'};
 export function wantDexImage(chain, token) {
  const key = chain + ':' + token;
  if (!DS_CHAIN[chain] || extras.get(key)?.image || Date.now() - (dsDone.get(key) || 0) < 10 * 60_000) return;

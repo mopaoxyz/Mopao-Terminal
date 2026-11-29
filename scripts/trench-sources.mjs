@@ -83,6 +83,7 @@ export const NEW_SOURCES = {
  '8453': [{id: 'zora', every: 3000, load: zoraNew}, {id: 'clanker', every: 3000, load: clankerNew}, {id: 'gecko', every: 20000, load: () => geckoNewPools('8453')}],
  '1': [{id: 'clanker', every: 3000, load: clankerNew}, {id: 'gecko', every: 20000, load: () => geckoNewPools('1')}],
  '4663': [{id: 'gecko', every: 20000, load: () => geckoNewPools('4663')}],
+ '99901': [{id: 'gecko', every: 20000, load: () => geckoNewPools('99901')}],
 };
 
 // ---- Fallback feeds used while OKX memepump is unavailable (quota/outage) ----------------------------

@@ -42,7 +42,7 @@ setInterval(async () => {
 
 // DexScreener's latest token profiles (a profile = a paid DEX listing), polled every 30s: tokens that just paid show
 // "Paid" right away, before their turn in the orders lane.
-const PROFILE_CHAINS = {solana: '501', bsc: '56', base: '8453', ethereum: '1', robinhood: '4663'};
+const PROFILE_CHAINS = {solana: '501', bsc: '56', base: '8453', ethereum: '1', robinhood: '4663', elysium: '99901'};
 setInterval(async () => {
  try {
   const r = await fetch('https://api.dexscreener.com/token-profiles/latest/v1', {signal: AbortSignal.timeout(8000)});

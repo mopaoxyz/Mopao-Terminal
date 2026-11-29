@@ -6,6 +6,7 @@
 // Streams run only while someone views a Trenches column of that chain (stopped after 60s without demand).
 // Cards use the OKX memepump shape; unknown values stay undefined. Images/socials are filled in asynchronously.
 import {createHash} from 'node:crypto';
+import {solanaWsUrl, solanaWsFailed} from './rpc-pool.mjs';
 import {pumpQuote, setPumpQuoteListener} from './pump-quote.mjs';
 import {decodeAbiParameters} from 'viem';
 import {nativeUsd} from './native-prices.mjs';
@@ -179,12 +180,14 @@ function base58(bytes) {
 let pump = null;
 function startPump() {
  if (pump) return;
- const url = process.env.SOLANA_WS_URL || (process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com').replace(/^http/, 'ws');
- const ws = new WebSocket(url);
+ const ws = new WebSocket(solanaWsUrl());
  pump = ws;
- const idle = setInterval(() => { if (Date.now() - demand['501'] > IDLE_STOP) ws.close(); }, 10000);
+ let heard = Date.now(), gotAny = false;
+ // A connection that opens but stays silent (quota used up) counts as failed, so the next endpoint is used.
+ const idle = setInterval(() => { if (Date.now() - demand['501'] > IDLE_STOP) ws.close(); else if (Date.now() - heard > 45000) { solanaWsFailed(); ws.close(); } }, 10000);
  ws.onopen = () => ws.send(JSON.stringify({jsonrpc: '2.0', id: 1, method: 'logsSubscribe', params: [{mentions: [PUMP]}, {commitment: 'processed'}]}));
  ws.onmessage = message => {
+  heard = Date.now(); gotAny = true;
   let logs, slot, sig, n = 0;
   try { const result = JSON.parse(message.data).params?.result; logs = result?.value?.logs; slot = result?.context?.slot; sig = result?.value?.signature; } catch { return; }
   if (!logs) return;
@@ -193,6 +196,7 @@ function startPump() {
  ws.onclose = ws.onerror = () => {
   clearInterval(idle);
   if (pump !== ws) return;
+  if (!gotAny) solanaWsFailed();
   pump = null;
   // Reconnect only while the column is still viewed.
   if (Date.now() - demand['501'] < IDLE_STOP) setTimeout(startPump, 1000);
@@ -414,11 +418,11 @@ const pads = new Map();
 function startLaunchpads() {
  for (const pad of LAUNCHPADS) {
   if (pads.has(pad.program)) continue;
-  const url = process.env.SOLANA_WS_URL || (process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com').replace(/^http/, 'ws');
-  const ws = new WebSocket(url);
+  const ws = new WebSocket(solanaWsUrl());
+  let opened = false;
   pads.set(pad.program, ws);
   const idle = setInterval(() => { if (Date.now() - demand['501'] > IDLE_STOP) ws.close(); }, 10000);
-  ws.onopen = () => ws.send(JSON.stringify({jsonrpc: '2.0', id: 1, method: 'logsSubscribe', params: [{mentions: [pad.program]}, {commitment: 'processed'}]}));
+  ws.onopen = () => { opened = true; ws.send(JSON.stringify({jsonrpc: '2.0', id: 1, method: 'logsSubscribe', params: [{mentions: [pad.program]}, {commitment: 'processed'}]})); };
   ws.onmessage = message => {
    let value;
    try { value = JSON.parse(message.data).params?.result?.value; } catch { return; }
@@ -434,6 +438,7 @@ function startLaunchpads() {
   ws.onclose = ws.onerror = () => {
    clearInterval(idle);
    if (pads.get(pad.program) !== ws) return;
+   if (!opened) solanaWsFailed();
    pads.delete(pad.program);
    if (Date.now() - demand['501'] < IDLE_STOP) setTimeout(startLaunchpads, 1000);
   };

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState, type AnchorHTMLAttributes, t
 import { useNavigate } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { CHAIN_META, TRADE_CHAINS } from "../lib/chains";
-import { appUrl, isLandingHost } from "../lib/site";
+import { appUrl, isDocsHost, isLandingHost } from "../lib/site";
 import { useMopaoWallet } from "../lib/mopao-wallet";
 
 /* Landing page (mopao.xyz). Sign up first, then the app.
@@ -54,7 +54,7 @@ export function useEnterApp() {
   const navigate = useNavigate();
   const [target, setTarget] = useState<string | null>(null);
   const go = useCallback((path: string) => {
-    if (isLandingHost()) window.location.assign(appUrl(path));
+    if (isLandingHost() || isDocsHost() || /^\/(?:docs|welcome)(?:\/|$)/.test(window.location.pathname)) window.location.assign(appUrl(path + (path.includes("?") ? "&" : "?") + "signin=1"));
     else navigate(path);
   }, [navigate]);
   useEffect(() => {

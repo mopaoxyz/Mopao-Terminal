@@ -16,7 +16,7 @@ const input=()=>({chain:'56',wallet:maker.address,from:'0xbb4CdB9CBd36B01bD1cBaE
 
 const fees={protocolFeeReceiver:'0x90cbe4bdd538d6e9b379bff5fe72c3d67a521de5',extensionAddress:'0xc0dfdb9e7a392c3dbbe7c6fbe8fbc1789c9fe05e',feeBps:30,whitelistDiscountPercent:0,whitelist:{},source:'67c9e089'};
 
-function mock(){const writes=[];const fetcher=async(url,options={})=>{if(url.includes('fee-info'))return Response.json(fees);if(url.includes('/order/'))return Response.json({data:{maker:maker.address,makerTraits:'0'}});if(url.includes('/address/'))return Response.json({items:[],meta:{nextCursor:'next'}});if(url.includes('binance.org')){const i=JSON.parse(options.body);return Response.json({result:i.params[0].data.startsWith('0x70a08231')?'0x0':'0x'+(2n**255n).toString(16)});}writes.push(JSON.parse(options.body));return new Response(null,{status:201});};return {writes,fetcher};}
+function mock(){const writes=[];const fetcher=async(url,options={})=>{if(url.includes('fee-info'))return Response.json(fees);if(url.includes('/order/'))return Response.json({data:{maker:maker.address,makerTraits:'0'}});if(url.includes('/address/'))return Response.json({items:[],meta:{hasMore:true,nextCursor:'next'}});if(url.includes('binance.org')){const i=JSON.parse(options.body);return Response.json({result:i.params[0].data.startsWith('0x70a08231')?'0x0':'0x'+(2n**255n).toString(16)});}writes.push(JSON.parse(options.body));return new Response(null,{status:201});};return {writes,fetcher};}
 
 test('BSC unsigned order, exact signature submission and replay coalescing',async()=>{const m=mock(),service=createLimitService({env,fetcher:m.fetcher,riskCheck:async()=>{}});const p=await service.prepare(input());assert.equal(p.feeBps,60);assert.equal(p.steps.length,0);const signature=await maker.signTypedData(p.typedData);const [a,b]=await Promise.all([service.submit({id:p.id,signature}),service.submit({id:p.id,signature})]);assert.equal(a.orderHash,b.orderHash);assert.equal(m.writes.length,1);assert.ok(m.writes[0].data.extension.length>2);});
 
@@ -82,4 +82,11 @@ test('USD market-cap targets convert through supply and real payment price; miss
  assert.throws(()=>targetLimitRate('mcap','100K',undefined,'100'),/supply/);
  assert.throws(()=>targetLimitRate('mcap','100K','1000000000',undefined),/price/);
  assert.throws(()=>targetLimitRate('mcap','0','1000000000','100'));
+});
+
+test('Base orders sign for chain 8453 and held or unsupported chains are rejected',async()=>{
+ const m=mock(),service=createLimitService({env,riskCheck:async()=>{},fetcher:async(url,options)=>url.includes('base.org')?Response.json({result:'0x'+(2n**255n).toString(16)}):m.fetcher(url,options)});
+ const p=await service.prepare({...input(),chain:'8453',from:'0x4200000000000000000000000000000000000006',to:'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'});
+ assert.equal(Number(p.typedData.domain.chainId),8453);
+ for(const chain of ['4663','99901'])await assert.rejects(service.prepare({...input(),chain}),/Invalid order wallet/);
 });

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useMopaoWallet } from "./lib/mopao-wallet";
 import { appUrl, isDocsHost, isLandingHost } from "./lib/site";
 import { Shell } from "./components/Shell";
 import Home from "./pages/Home";
@@ -10,7 +11,6 @@ import TokenTrade from "./pages/TokenTrade";
 import Markets from "./pages/Markets";
 import RobinhoodPoolPage from "./pages/RobinhoodPool";
 import CoinPage from "./pages/Coin";
-import Watchlist from "./pages/Watchlist";
 import MopaoPortfolio from "./pages/MopaoPortfolio";
 import Analyst from "./pages/Analyst";
 import Status from "./pages/Status";
@@ -31,6 +31,22 @@ function ToApp() {
 function DocsRedirect() {
   const { pathname, hash } = useLocation();
   return <Navigate to={pathname.replace(/^\/docs/, "") + hash} replace />;
+}
+
+/** Links from the docs and landing site add ?signin=1: the app then opens the Privy sign-in first, like the rest of the entry flow. */
+function SignInFromLink() {
+  const wallet = useMopaoWallet();
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    if (params.get("signin") !== "1" || !wallet.ready) return;
+    params.delete("signin");
+    const rest = params.toString();
+    navigate(pathname + (rest ? `?${rest}` : ""), { replace: true });
+    if (wallet.configured && !wallet.authenticated) wallet.login().catch(() => {});
+  }, [search, pathname, wallet, navigate]);
+  return null;
 }
 
 export default function App() {
@@ -60,7 +76,7 @@ export default function App() {
       <Route path="docs/:slug" element={<Docs />} />
       <Route path="welcome-2" element={<Navigate to="/welcome" replace />} />
       <Route path="welcome-3" element={<Navigate to="/welcome" replace />} />
-      <Route element={<Shell />}>
+      <Route element={<><SignInFromLink /><Shell /></>}>
         <Route index element={<Home />} />
         <Route path="trenches" element={<Explore />} />
         <Route path="explore" element={<Explore />} />
@@ -75,7 +91,6 @@ export default function App() {
         <Route path="mopao-listing" element={<MopaoListingApply />} />
         <Route path="robinhood/pool/:address" element={<RobinhoodPoolPage />} />
         <Route path="coin/:id" element={<CoinPage />} />
-        <Route path="watchlist" element={<Watchlist />} />
         <Route path="portfolio" element={<MopaoPortfolio />} />
         <Route path="analyst" element={<Analyst />} />
         <Route path="status" element={<Status />} />

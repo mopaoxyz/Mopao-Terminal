@@ -31,6 +31,7 @@ function explorerTx(chain: string, hash: string) {
   if (chain === '8453') return `https://basescan.org/tx/${hash}`;
   if (chain === '1') return `https://etherscan.io/tx/${hash}`;
   if (chain === '4663') return `https://robinhoodchain.blockscout.com/tx/${hash}`;
+  if (chain === '99901') return `https://elysium.kinetiq.xyz/tx/${hash}`;
   return '';
 }
 

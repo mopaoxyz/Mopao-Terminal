@@ -14,7 +14,7 @@ Signing in later works the same way. Use the same Google account or wallet each 
 
 Mopao creates two embedded wallets for your account:
 
-- One **EVM address**, used on BNB Chain, Ethereum, Base and Robinhood Chain.
+- One **EVM address**, used on BNB Chain, Ethereum, Base, Robinhood Chain and Elysium.
 - One **Solana address**.
 
 They are created once and stay tied to your account. See [Your Trading Wallets](/docs/trading-wallets).

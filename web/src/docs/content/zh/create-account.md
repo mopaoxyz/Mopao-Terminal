@@ -14,7 +14,7 @@ Mopao 账户基于 Privy 运行，无需单独管理用户名或密码。
 
 Mopao 会为你的账户创建两个内置钱包：
 
-- 一个 **EVM 地址**，用于 BNB Chain、Ethereum、Base 和 Robinhood Chain。
+- 一个 **EVM 地址**，用于 BNB Chain、Ethereum、Base、Robinhood Chain 和 Elysium。
 - 一个 **Solana 地址**。
 
 钱包只创建一次，并始终与你的账户绑定。详见[你的交易钱包](/docs/trading-wallets)。

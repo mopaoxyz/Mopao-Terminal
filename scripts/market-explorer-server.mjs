@@ -1,3 +1,4 @@
+import './rpc-pool.mjs'; // RPC failover across providers for every chain (wraps fetch, so it comes first)
 import './api-gate.mjs'; // first: rate-limits DexScreener / GeckoTerminal for every module
 import {createServer} from 'node:http';
 import {marketExplorerPage,geckoGet} from './market-explorer.mjs';

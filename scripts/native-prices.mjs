@@ -3,7 +3,7 @@
 import {EVM_CHAINS, SOLANA, dexscreenerNetwork, geckoNetwork, isEvm} from '../shared/chains.mjs';
 
 const WSOL = 'So11111111111111111111111111111111111111112';
-const nativeSymbol = chain => chain === SOLANA ? 'SOL' : EVM_CHAINS[chain]?.native === 'BNB' ? 'BNB' : 'ETH';
+const nativeSymbol = chain => chain === SOLANA ? 'SOL' : ['BNB', 'HYPE'].includes(EVM_CHAINS[chain]?.native) ? EVM_CHAINS[chain].native : 'ETH';
 export const wrappedNative = chain => chain === SOLANA ? WSOL : EVM_CHAINS[chain]?.wrapped;
 const cache = new Map();
 function cached(key, ttl, load) {
@@ -23,7 +23,8 @@ async function json(url) {
 const positive = v => Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null;
 let lastNative = {};
 
-/** USD price of the chain's native coin (SOL / BNB / ETH). Falls back to the last good value for 10 minutes. */
+/** USD price of the chain's native coin (SOL / BNB / ETH / HYPE): Binance, then the wrapped native on DexScreener, then
+ *  DefiLlama coins. Falls back to the last good value for 10 minutes. */
 export async function nativeUsd(chain) {
  const symbol = nativeSymbol(String(chain));
  try {
@@ -31,6 +32,7 @@ export async function nativeUsd(chain) {
    let price = null;
    try { price = positive((await json(`https://api.binance.com/api/v3/ticker/price?symbol=${symbol}USDT`)).price); } catch { /* try DexScreener */ }
    if (!price) price = (await tokenPricesUsd(String(chain), [wrappedNative(String(chain))])).get(key(String(chain), wrappedNative(String(chain))))?.price ?? null;
+   if (!price) try { const id = `${chain === SOLANA ? 'solana' : EVM_CHAINS[chain].key}:${wrappedNative(String(chain))}`; price = positive((await json(`https://coins.llama.fi/prices/current/${id}`)).coins?.[id]?.price); } catch { /* none left */ }
    if (!price) throw Error('Native price unavailable');
    lastNative[symbol] = {price, time: Date.now()};
    return price;

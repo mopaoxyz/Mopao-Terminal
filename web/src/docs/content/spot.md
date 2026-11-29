@@ -18,4 +18,4 @@ Choose **Market**, then **Buy** or **Sell**. Enter an amount, pick what to pay w
 
 ## Limit Orders
 
-On BNB Chain and Solana you can also place limit orders with a target price or target market cap. Step by step: [How to Place a Limit Order](/docs/limit-orders).
+On BNB Chain, Solana, Base and Ethereum you can also place limit orders with a target price or target market cap. Step by step: [How to Place a Limit Order](/docs/limit-orders).

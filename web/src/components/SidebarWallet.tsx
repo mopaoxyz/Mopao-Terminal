@@ -15,6 +15,7 @@ export function SidebarWallet() {
   const base = usePortfolioBalanceSnapshot("8453", wallet.evmAddress);
   const eth = usePortfolioBalanceSnapshot("1", wallet.evmAddress);
   const hood = usePortfolioBalanceSnapshot("4663", wallet.evmAddress);
+  const ely = usePortfolioBalanceSnapshot("99901", wallet.evmAddress);
 
   if (!wallet.configured) return null;
   if (!wallet.authenticated) {
@@ -27,7 +28,7 @@ export function SidebarWallet() {
     );
   }
 
-  const snaps = [sol, bsc, base, eth, hood];
+  const snaps = [sol, bsc, base, eth, hood, ely];
   const values = snaps.map(q => knownTotal(q.data)).filter((v): v is number => typeof v === "number");
   const loading = values.length === 0 && snaps.some(q => q.isLoading);
   const total = values.length ? values.reduce((a, b) => a + b, 0) : null;

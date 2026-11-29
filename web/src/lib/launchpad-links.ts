@@ -28,6 +28,10 @@ const LINKS: Record<string, (a: string, chain: string) => string | undefined> = 
   Occupy: a => `https://occupy.virtuals.io/tokens/base/${a}`,
   Pons: (a, c) => c === '4663' ? `https://ponsfamily.com/launchpad/${a}` : undefined,
   'Pons V2': (a, c) => c === '4663' ? `https://ponsfamily.com/launchpad/${a}` : undefined,
+  // Elysium launchpads (token links read from each site's own HTML, 2026-11-25).
+  Montra: (a, c) => c === '99901' ? `https://montramarkets.xyz/token/${a}` : undefined,
+  Volta: (a, c) => c === '99901' ? `https://www.volta.family/token/${a}` : undefined,
+  ElysPump: (a, c) => c === '99901' ? `https://elyspump.fun/#/token/${a}` : undefined,
 };
 /** `direct` is a link the feed already carries (launchpads whose pages use their own ids, e.g. Pangea slugs). */
 export function launchpadUrl(name: string | undefined, chain: string, address: string, direct?: string): string | undefined {

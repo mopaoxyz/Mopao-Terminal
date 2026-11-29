@@ -443,3 +443,4 @@
 @media (prefers-reduced-motion: reduce) { .lp-skel::after { animation: none; } }
 .cr .lp-detail { animation: none; }
 @media (min-width: 1001px) and (max-width: 1500px) { .cr .cr-feature small { white-space: normal; line-height: 1.25; font-size: 12px; } .cr .cr-feature { padding-top: 8px; padding-bottom: 8px; } }
+

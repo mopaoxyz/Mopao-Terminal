@@ -19,6 +19,7 @@ export const CHAIN_META: Record<string, ChainMeta> = {
   '8453': {id: '8453', name: 'Base', short: 'Base', slug: 'base', logo: '/networks/base.png', native: 'ETH', decimals: 18, explorer: 'https://basescan.org', reserve: 0.00005, presets: ['0.001', '0.005', '0.01', '0.05'], wrapped: '0x4200000000000000000000000000000000000006'},
   '1': {id: '1', name: 'Ethereum', short: 'Ethereum', slug: 'eth', logo: '/networks/ethereum.png', native: 'ETH', decimals: 18, explorer: 'https://etherscan.io', reserve: 0.0015, presets: ['0.005', '0.01', '0.05', '0.1'], wrapped: '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2'},
   '4663': {id: '4663', name: 'Robinhood Chain', short: 'Robinhood', slug: 'robinhood', logo: '/networks/robinhood.png', native: 'ETH', decimals: 18, explorer: 'https://robinhoodchain.blockscout.com', reserve: 0.00005, presets: ['0.001', '0.005', '0.01', '0.05'], wrapped: '0x0bd7d308f8e1639fab988df18a8011f41eacad73'},
+  '99901': {id: '99901', name: 'Elysium', short: 'Elysium', slug: 'elysium', logo: '/networks/elysium.png', native: 'HYPE', decimals: 18, explorer: 'https://elysium.kinetiq.xyz', reserve: 0.002, presets: ['0.05', '0.1', '0.5', '2'], wrapped: '0xba876237b0f021a6c6d852d6c26e107997cc5e81'},
 };
 
 export const chainMeta = (chain: string): ChainMeta => CHAIN_META[chain] ?? CHAIN_META['56'];

@@ -12,10 +12,10 @@ export type MarketPage = {chain: string; page: number; pools: MarketPool[]; hasM
 export type MarketView = 'all' | 'hot' | 'new' | 'listed' | 'gainers' | 'losers' | 'saved';
 export type MarketSort = 'price' | 'change24h' | 'change6h' | 'marketCap' | 'volume' | 'liquidity' | 'fdv' | 'discoveredAt';
 export type PairFilter = 'all' | 'native' | 'stable' | 'other';
-const native = new Set(['56:0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c', '501:So11111111111111111111111111111111111111112', '1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2', '8453:0x4200000000000000000000000000000000000006', '4663:0x0bd7d308f8e1639fab988df18a8011f41eacad73']);
+const native = new Set(['56:0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c', '501:So11111111111111111111111111111111111111112', '1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2', '8453:0x4200000000000000000000000000000000000006', '4663:0x0bd7d308f8e1639fab988df18a8011f41eacad73', '99901:0xba876237b0f021a6c6d852d6c26e107997cc5e81']);
 const stable = new Set([
   '56:0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d', '56:0x55d398326f99059ff775485246999027b3197955', '56:0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d',
-  '1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', '1:0xdac17f958d2ee523a2206206994597c13d831ec7', '8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913', '4663:0x5fc5360d0400a0fd4f2af552add042d716f1d168',
+  '1:0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', '1:0xdac17f958d2ee523a2206206994597c13d831ec7', '8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913', '4663:0x5fc5360d0400a0fd4f2af552add042d716f1d168', '99901:0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65',
   '501:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', '501:Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', '501:USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB',
 ]);
 export {marketTokenKey, primaryMarketPools} from '../../../shared/market-assets.mjs';
@@ -28,7 +28,7 @@ export function quoteCategory(pool: MarketPool): PairFilter {
  *  no liquidity/market-cap/age floor (the user wants the full catalog; ~1.9K assets).
  *  Mopao Listed assets always show. Confirmed sell-traps are already removed server-side. */
 const CASH_LIKE = new Set(['USDC','USDT','USDG','PYUSD','DAI','USDE','USD1','FDUSD','TUSD','USDS','BUSD','USDB','RLUSD','FRAX','LUSD','GHO','CRVUSD','USDBC','USDC.E','USDT0','EURC','WETH','WBNB','WSOL','CBBTC','WBTC','BTCB','TBTC','LBTC','SOLVBTC','WSTETH','CBETH','RETH','WEETH','STETH']);
-const WRAPPED_NATIVE = new Set(['56:0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c','501:So11111111111111111111111111111111111111112','1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2','8453:0x4200000000000000000000000000000000000006','4663:0x0bd7d308f8e1639fab988df18a8011f41eacad73']);
+const WRAPPED_NATIVE = new Set(['56:0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c','501:So11111111111111111111111111111111111111112','1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2','8453:0x4200000000000000000000000000000000000006','4663:0x0bd7d308f8e1639fab988df18a8011f41eacad73','99901:0xba876237b0f021a6c6d852d6c26e107997cc5e81']);
 export function spotEligible(pool: MarketPool) {
   if (pool.listed) return true;
   const symbol = String(pool.base.symbol || '').toUpperCase().trim();

@@ -6,6 +6,7 @@
 import { createServer, request as httpRequest } from 'node:http';
 import { spawn } from 'node:child_process';
 import { timingSafeEqual } from 'node:crypto';
+import { totalmem } from 'node:os';
 
 const PORT = Number(process.env.PORT || 8080);
 const TOKEN = process.env.MOPAO_PROXY_TOKEN || '';
@@ -14,9 +15,17 @@ const UPSTREAMS = [
   ['/api/markets', 3104, 'scripts/market-explorer-server.mjs'],
 ];
 
+// Node sizes its heap from the container (about half of a small one), which killed the feed in production. Give the feed
+// a larger share only when the container really has it; a 512 MB one is left alone apart from a small step up.
+const LIMIT_MB = Math.round((process.constrainedMemory?.() || totalmem()) / 1048576);
+// The container can report less than its real limit at boot (439 MB seen on a 1 GB service), so a host may pin the size.
+const FEED_HEAP_MB = Number(process.env.FEED_HEAP_MB) || Math.min(1536, LIMIT_MB >= 1500 ? Math.round(LIMIT_MB * 0.5) : LIMIT_MB >= 900 ? Math.round(LIMIT_MB * 0.55) : 320);
+console.log(`[gateway] container memory ${LIMIT_MB} MB, feed heap ${FEED_HEAP_MB} MB`);
+
 const children = new Map();
 function start([, port, file]) {
-  const child = spawn(process.execPath, [file], { stdio: 'inherit', env: { ...process.env, PORT: undefined, MOPAO_FEED_PORT: undefined } });
+  const args = file.endsWith('trenches-server.mjs') ? [`--max-old-space-size=${FEED_HEAP_MB}`, file] : [file];
+  const child = spawn(process.execPath, args, { stdio: 'inherit', env: { ...process.env, PORT: undefined, MOPAO_FEED_PORT: undefined } });
   children.set(file, child);
   child.on('exit', (code) => {
     console.error(`[gateway] ${file} exited (${code}); restarting in 3s`);

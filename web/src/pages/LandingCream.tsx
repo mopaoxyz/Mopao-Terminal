@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Link } from "react-router-dom";
 import { CHAIN_META } from "../lib/chains";
 import { CHAINS, DOCS_URL, SOCIALS, addressOf, age, column, num, usd, useCatalog, useFeed, type FeedToken } from "./landing-shared";
-import { FEATURES, INTEGRATIONS, PartnerLogo, ArrowIcon } from "./landing-shared";
+import { FEATURES, INTEGRATIONS, PartnerLogo, ArrowIcon, EnterApp } from "./landing-shared";
 import { LiveProduct } from "./LandingProduct";
 import { docsPath, isLandingHost } from "../lib/site";
 import "./landing-cream.css";
@@ -180,7 +180,7 @@ export default function LandingCream() {
         </nav>
         <div className="cr-nav-actions">
           {SOCIALS.map(s => <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={`Mopao on ${s.label}`} className="cr-round"><img src={s.icon} alt="" /></a>)}
-          <button className="cr-btn cr-btn--sm" type="button" disabled>Coming Soon</button>
+          <EnterApp className="cr-btn cr-btn--sm">Launch App</EnterApp>
         </div>
       </header>
 
@@ -190,7 +190,7 @@ export default function LandingCream() {
           <h1>Every new launch, <em>served hot.</em></h1>
           <p>Find, check and trade fresh tokens across chains. Live launches, onchain trades and holders, risk checks and an AI assistant, all in one terminal.</p>
           <div className="cr-cta">
-            <button className="cr-btn" type="button" disabled>Coming Soon</button>
+            <EnterApp className="cr-btn">Launch App</EnterApp>
             <DocsLink className="cr-btn cr-btn--ghost">
               <span>Learn More</span><ArrowIcon />
             </DocsLink>

@@ -2,16 +2,20 @@ import {randomUUID,createPublicKey,createHash,verify} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {encodeFunctionData,verifyTypedData} from 'viem';
 import {getLimitOrderContract} from '@1inch/limit-order-sdk';
-import {buildBscLimitOrder} from './spot-limit-order.mjs';
-import {assertMarketTradable} from './market-risk.mjs';
+import {buildEvmLimitOrder} from './spot-limit-order.mjs';
+import {assertMarketTradable} from './market-risk.mjs';
+import {EVM_CHAINS} from '../shared/chains.mjs';
 const requireWeb=createRequire(new URL('../web/package.json',import.meta.url));
 const requireServer=createRequire(import.meta.url);
 const {PublicKey,VersionedTransaction,Connection,TransactionMessage}=requireServer('@solana/web3.js');
 const bs58=requireWeb('bs58').default;
-const NATIVE='0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee',WBNB='0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c',SOL='So11111111111111111111111111111111111111112';
+// 1inch Orderbook chains. One EVM fee receiver serves all of them.
+// Robinhood ('4663') is held for a later release: add it here and in web/src/lib/limit-orders.ts.
+const EVM_LIMIT=['56','1','8453'];
+const NATIVE='0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee',SOL='So11111111111111111111111111111111111111112';
 const referralProgram=new PublicKey('REFER4ZgmyYx9c6He5XfaTMiGfdLwRnkV4RPp9t9iF3');
 const triggerProject='45ruCyfdRkWpRNGEqWzjCiXRHkZs8WXCLQ67Pnpye7Hp';
-const valid=(chain,a)=>typeof a==='string'&&(chain==='56'?/^0x[0-9a-f]{40}$/i:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).test(a);
+const valid=(chain,a)=>typeof a==='string'&&(EVM_LIMIT.includes(chain)?/^0x[0-9a-f]{40}$/i:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).test(a);
 const same=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
 const approveAbi=[{type:'function',name:'approve',inputs:[{name:'spender',type:'address'},{name:'amount',type:'uint256'}],outputs:[{type:'bool'}],stateMutability:'nonpayable'}];
 const cancelAbi=[{type:'function',name:'cancelOrder',inputs:[{name:'makerTraits',type:'uint256'},{name:'orderHash',type:'bytes32'}],outputs:[],stateMutability:'nonpayable'}];
@@ -19,32 +23,32 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
  const prepared=new Map();
  const store=record=>{for(const [id,v]of prepared)if(v.expiresAt<clock())prepared.delete(id);if(prepared.size>=500)throw Error('Limit order service is busy');const id=randomUUID();prepared.set(id,{...record,expiresAt:clock()+240000});return id;};
  async function json(url,options={}){const r=await fetcher(url,{...options,signal:AbortSignal.timeout(18000)});const text=await r.text();let body;try{body=text?JSON.parse(text):{};}catch{throw Error('Order provider returned an invalid response');}if(!r.ok||body?.error)throw Error(String(body.description||body.message||body.error||'Order provider unavailable').slice(0,240));return body;}
- const inch=(path,options={})=>{if(!env.ONEINCH_API_KEY)throw Error('BSC limit orders are not configured');return json('https://api.1inch.com/orderbook/v4.1/56'+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.ONEINCH_API_KEY}});};
+ const inch=(chain,path,options={})=>{if(!env.ONEINCH_API_KEY)throw Error('Limit orders are not configured');return json('https://api.1inch.com/orderbook/v4.1/'+chain+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.ONEINCH_API_KEY}});};
  const jup=(path,options={})=>{if(!env.JUPITER_API_KEY)throw Error('Solana limit orders are not configured');return json('https://api.jup.ag/trigger/v1/'+path,{...options,headers:{'Content-Type':'application/json','x-api-key':env.JUPITER_API_KEY}});};
- async function rpc(method,params){const d=await json(env.BSC_RPC_URL||'https://bsc-dataseed.binance.org/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(d.error||d.result==null)throw Error('BSC network unavailable');return d.result;}
- const ethCall=(to,data)=>rpc('eth_call',[{to,data},'latest']);
- function checkWallet(chain,wallet){if(!['56','501'].includes(chain)||!valid(chain,wallet))throw Error('Invalid order wallet');}
+ async function rpc(chain,method,params){const d=await json(EVM_CHAINS[chain].rpc(env),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(d.error||d.result==null)throw Error(EVM_CHAINS[chain].name+' network unavailable');return d.result;}
+ const ethCall=(chain,to,data)=>rpc(chain,'eth_call',[{to,data},'latest']);
+ function checkWallet(chain,wallet){if(![...EVM_LIMIT,'501'].includes(chain)||!valid(chain,wallet))throw Error('Invalid order wallet');}
  function validate(input){checkWallet(input.chain,input.wallet);if(![input.from,input.to].every(a=>valid(input.chain,a))||input.from===input.to)throw Error('Invalid order assets');for(const amount of[input.makingAmount,input.takingAmount])if(typeof amount!=='string'||!/^\d{1,78}$/.test(amount)||BigInt(amount)<=0n||BigInt(amount)>=2n**256n)throw Error('Invalid order amount');const expiry=Number(input.expiresAt);if(!Number.isSafeInteger(expiry)||expiry<=clock()/1000+30||expiry>clock()/1000+30*86400)throw Error('Invalid order expiry');}
- function status(){return {'56':{configured:Boolean(env.ONEINCH_API_KEY&&env.MOPAO_LIMIT_BSC_RECIPIENT),provider:'1inch'},'501':{configured:Boolean(env.JUPITER_API_KEY&&env.JUPITER_TRIGGER_REFERRAL_ACCOUNT&&env.MOPAO_SOLANA_FEE_RECIPIENT),provider:'Jupiter Trigger'},feeBps:60};}
+ function status(){return {...Object.fromEntries(EVM_LIMIT.map(chain=>[chain,{configured:Boolean(env.ONEINCH_API_KEY&&env.MOPAO_LIMIT_BSC_RECIPIENT),provider:'1inch'}])),'501':{configured:Boolean(env.JUPITER_API_KEY&&env.JUPITER_TRIGGER_REFERRAL_ACCOUNT&&env.MOPAO_SOLANA_FEE_RECIPIENT),provider:'Jupiter Trigger'},feeBps:60};}
  async function prepare(input){
   validate(input);const {chain,wallet}=input;
   await Promise.all([input.from,input.to].filter(a=>a!==NATIVE).map(a=>riskCheck(chain,a)));
-  if(chain==='56'){
-   const from=same(input.from,NATIVE)?WBNB:input.from,to=same(input.to,NATIVE)?WBNB:input.to;
+  if(EVM_LIMIT.includes(chain)){
+   const {wrapped,native}=EVM_CHAINS[chain],from=same(input.from,NATIVE)?wrapped:input.from,to=same(input.to,NATIVE)?wrapped:input.to;
    if(same(from,to))throw Error('Choose different assets');
-   const spender=getLimitOrderContract(56),steps=[];
+   const spender=getLimitOrderContract(Number(chain)),steps=[];
    if(same(input.from,NATIVE)){
-    const wrapped=BigInt(await ethCall(WBNB,'0x70a08231'+wallet.slice(2).padStart(64,'0'))),needed=BigInt(input.makingAmount)-wrapped;
-    if(needed>0n)steps.push({label:'Wrap BNB',transaction:{to:WBNB,data:'0xd0e30db0',value:String(needed)}});
+    const held=BigInt(await ethCall(chain,wrapped,'0x70a08231'+wallet.slice(2).padStart(64,'0'))),needed=BigInt(input.makingAmount)-held;
+    if(needed>0n)steps.push({label:'Wrap '+native,transaction:{to:wrapped,data:'0xd0e30db0',value:String(needed)}});
    }
-   const allowance=BigInt(await ethCall(from,'0xdd62ed3e'+wallet.slice(2).padStart(64,'0')+spender.slice(2).padStart(64,'0')));
+   const allowance=BigInt(await ethCall(chain,from,'0xdd62ed3e'+wallet.slice(2).padStart(64,'0')+spender.slice(2).padStart(64,'0')));
    if(allowance<BigInt(input.makingAmount)){
     if(allowance>0n)steps.push({label:'Reset Token Approval',transaction:{to:from,data:encodeFunctionData({abi:approveAbi,functionName:'approve',args:[spender,0n]}),value:'0'}});
     steps.push({label:'Approve Token',transaction:{to:from,data:encodeFunctionData({abi:approveAbi,functionName:'approve',args:[spender,BigInt(input.makingAmount)]}),value:'0'}});
    }
-   const feeInfo=await inch('/fee-info?'+new URLSearchParams({makerAsset:from,takerAsset:to,makerAmount:input.makingAmount,takerAmount:input.takingAmount}));
-   const order=buildBscLimitOrder({...input,maker:wallet,makerAsset:from,takerAsset:to,unwrapNative:same(input.to,NATIVE)},feeInfo,env);
-   const typedData=order.getTypedData(56),hash=order.getOrderHash(56);
+   const feeInfo=await inch(chain,'/fee-info?'+new URLSearchParams({makerAsset:from,takerAsset:to,makerAmount:input.makingAmount,takerAmount:input.takingAmount}));
+   const order=buildEvmLimitOrder({...input,maker:wallet,makerAsset:from,takerAsset:to,unwrapNative:same(input.to,NATIVE)},feeInfo,env);
+   const typedData=order.getTypedData(Number(chain)),hash=order.getOrderHash(Number(chain));
    const id=store({chain,wallet,order,typedData,hash,input});
    return {id,chain,provider:'1inch',typedData,steps,orderHash:hash,feeBps:60,expiresAt:input.expiresAt,minimumReceive:input.takingAmount};
   }
@@ -70,10 +74,10 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
  }
  async function submit({id,signature,signedTransaction}){
   const record=prepared.get(id);if(!record||record.expiresAt<=clock())throw Error('Order review expired. Review again');
-  if(record.chain==='56'){
+  if(EVM_LIMIT.includes(record.chain)){
    if(typeof signature!=='string'||!/^0x[0-9a-f]{130}$/i.test(signature))throw Error('Invalid order signature');
    if(!await verifyTypedData({...record.typedData,address:record.wallet,signature}))throw Error('Order signer does not match your wallet');
-   if(!record.task)record.task=(async()=>{await inch('/',{method:'POST',body:JSON.stringify({orderHash:record.hash,signature,data:{...record.order.build(),extension:record.order.extension.encode()}})});return {orderHash:record.hash,status:'Open'};})();
+   if(!record.task)record.task=(async()=>{await inch(record.chain,'/',{method:'POST',body:JSON.stringify({orderHash:record.hash,signature,data:{...record.order.build(),extension:record.order.extension.encode()}})});return {orderHash:record.hash,status:'Open'};})();
    return record.task;
   }
   if(typeof signedTransaction!=='string'||signedTransaction.length>20000)throw Error('Invalid signed order');
@@ -92,21 +96,21 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
  }
  async function orders({chain,wallet,history=false,cursor='',token=''}){
   checkWallet(chain,wallet);if(cursor.length>1000)throw Error('Invalid order cursor');
-  if(chain==='56'){
-   const r=await inch('/address/'+wallet+'?'+new URLSearchParams({limit:'50',statuses:history?'3':'1,2',...(cursor?{cursor}:{}),sortBy:'createDateTime'}));
+  if(EVM_LIMIT.includes(chain)){
+   const r=await inch(chain,'/address/'+wallet+'?'+new URLSearchParams({limit:'50',statuses:history?'3':'1,2',...(cursor?{cursor}:{}),sortBy:'createDateTime'}));
    const list=Array.isArray(r)?r:r.items||r.data||[];
-   return {orders:list.filter(o=>!token||[o.data?.makerAsset,o.data?.takerAsset].some(a=>same(a,token))).map(o=>({id:o.orderHash,inputMint:o.data?.makerAsset,outputMint:o.data?.takerAsset,makingAmount:o.data?.makingAmount,takingAmount:o.data?.takingAmount,remainingAmount:o.remainingMakerAmount,createdAt:o.createDateTime,status:history?(BigInt(o.remainingMakerAmount||'0')===0n?'Filled / Closed':'Closed'):o.orderInvalidReason?.length?'Pending':'Open',canCancel:!history})),nextCursor:r.meta?.nextCursor||r.nextCursor||null};
+   return {orders:list.filter(o=>!token||[o.data?.makerAsset,o.data?.takerAsset].some(a=>same(a,token))).map(o=>({id:o.orderHash,inputMint:o.data?.makerAsset,outputMint:o.data?.takerAsset,makingAmount:o.data?.makingAmount,takingAmount:o.data?.takingAmount,remainingAmount:o.remainingMakerAmount,createdAt:o.createDateTime,status:history?(BigInt(o.remainingMakerAmount||'0')===0n?'Filled / Closed':'Closed'):o.orderInvalidReason?.length?'Pending':'Open',canCancel:!history})),nextCursor:(r.meta?.hasMore??list.length>=50)?r.meta?.nextCursor||r.nextCursor||null:null};
   }
   const r=await jup('getTriggerOrders?'+new URLSearchParams({user:wallet,orderStatus:history?'history':'active',page:cursor||'1'}));
   return {orders:(r.orders||[]).filter(o=>!token||o.inputMint===token||o.outputMint===token).map(o=>({id:o.orderKey||o.orderPubkey||o.order,inputMint:o.inputMint,outputMint:o.outputMint,makingAmount:o.makingAmount,takingAmount:o.takingAmount,remainingAmount:o.remainingMakingAmount,createdAt:o.createdAt,status:o.status||o.orderStatus||(history?'Closed':'Open'),canCancel:!history})),nextCursor:r.hasMoreData?String(Number(cursor||1)+1):null};
  }
  async function cancel({chain,wallet,orderHash,cursor=''}){
   checkWallet(chain,wallet);
-  if(chain==='56'){
+  if(EVM_LIMIT.includes(chain)){
    if(!/^0x[0-9a-f]{64}$/i.test(orderHash||''))throw Error('Invalid order');
-   const order=await inch('/order/'+orderHash);if(!same(order.data?.maker,wallet))throw Error('Order belongs to another wallet');
+   const order=await inch(chain,'/order/'+orderHash);if(!same(order.data?.maker,wallet))throw Error('Order belongs to another wallet');
    if(!/^\d+$/.test(order.data?.makerTraits||''))throw Error('Order details unavailable');
-   return {chain,transaction:{to:getLimitOrderContract(56),data:encodeFunctionData({abi:cancelAbi,functionName:'cancelOrder',args:[BigInt(order.data.makerTraits),orderHash]}),value:'0'}};
+   return {chain,transaction:{to:getLimitOrderContract(Number(chain)),data:encodeFunctionData({abi:cancelAbi,functionName:'cancelOrder',args:[BigInt(order.data.makerTraits),orderHash]}),value:'0'}};
   }
   if(!valid('501',orderHash))throw Error('Invalid order');
   const found=await orders({chain,wallet,cursor});if(!found.orders.some(o=>o.id===orderHash))throw Error('Order is not an active order for this wallet');

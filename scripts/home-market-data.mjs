@@ -1,5 +1,5 @@
 import {TRADE_CHAINS} from '../shared/chains.mjs';
-const LLAMA_SLUGS = {'56': 'bsc', '501': 'solana', '8453': 'base', '1': 'ethereum', '4663': 'robinhood'};
+const LLAMA_SLUGS = {'56': 'bsc', '501': 'solana', '8453': 'base', '1': 'ethereum', '4663': 'robinhood', '99901': 'elysium'};
 import {hourlyMarketData} from './home-hourly.mjs';
 const cache = new Map();
 const pending = new Map();

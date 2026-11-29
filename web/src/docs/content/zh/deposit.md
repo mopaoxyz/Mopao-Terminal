@@ -22,7 +22,7 @@
 | Ethereum | ETH | 是 |
 | Base | ETH | 是 |
 | Robinhood Chain | ETH | 是 |
-| Elysium | HYPE | 暂不支持。请先跨链到其他网络再交易 |
+| Elysium | HYPE | 是 |
 
 ## 保留一些原生币
 

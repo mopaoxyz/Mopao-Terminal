@@ -6,6 +6,7 @@ import {explainSendFailure, friendlySolanaError} from '../lib/solana-preflight';
 import { Flame as NavFlame, ChartCandlestick as NavSpot, MessageSquareText as NavAI, X } from "lucide-react";
 import './spot-trade.css';
 import { SpotLimitPanel, SpotOpenOrders } from '../components/SpotLimitPanel';
+import { isLimitChain } from '../lib/limit-orders';
 import { SpotTradeHeader } from '../components/SpotTradeDetails';
 import { refreshTradingPortfolio, usePortfolioSnapshot, type PortfolioPosition } from '../lib/portfolio-data';
 import { useMopaoWallet } from '../lib/mopao-wallet';
@@ -143,8 +144,8 @@ export default function TokenTrade({ mode = "trenches" }: {
     const { chain = '', address = '' } = useParams();
     const isSol = chain === '501';
     const valid = isTradeChain(chain) && Boolean(address);
-    // Limit orders (1inch / Jupiter Trigger) are only wired for BSC and Solana.
-    const limitSupported = chain === '56' || chain === '501';
+    // Limit orders: 1inch on EVM chains, Jupiter Trigger on Solana.
+    const limitSupported = isLimitChain(chain);
     const mopaoWallet = useMopaoWallet();
     const publicClient = portfolioPublicClient(chain);
     const [side, setSide] = useState<'buy' | 'sell'>(() => phoneViewport && location.state?.mobileOrderSide === 'sell' ? 'sell' : 'buy');
@@ -165,7 +166,7 @@ export default function TokenTrade({ mode = "trenches" }: {
         setOrderType('market');
         setPhonePane('order', nextSide);
     }
-    const metadata = useQuery({ queryKey: ['quote-asset', chain, address], enabled: valid, queryFn: async () => { const r = await fetch(`/api/trenches/quote?chain=${chain}&address=${encodeURIComponent(address)}`); if (!r.ok)
+    const metadata = useQuery({ queryKey: ['quote-asset', chain, address], enabled: valid, retry: 3, refetchInterval: q => q.state.data ? false : 8000, queryFn: async () => { const r = await fetch(`/api/trenches/quote?chain=${chain}&address=${encodeURIComponent(address)}`); if (!r.ok)
             throw Error('Token information unavailable'); return await r.json() as {
             symbol: string;
             name: string;
@@ -208,8 +209,16 @@ export default function TokenTrade({ mode = "trenches" }: {
         if (k[0] === 'token-candles' && k[1] === chain && k[2] === address) read(e.query.state.data);
       });
     }, [candleClient, chain, address]);
+    // One price per token: the server reads every source (Jupiter, GeckoTerminal, DexScreener) and answers with the ones that agree,
+    // the same number the Trenches cards show. Only when at least two sources agree; otherwise the chart's newest candle drives the header.
+    const consensusPrice = useQuery({ queryKey: ['token-price', chain, address], enabled: valid && !isSpot, refetchInterval: 5000, staleTime: 3000, retry: false,
+        queryFn: async ({ signal }) => { const r = await fetch('/api/trenches/price?' + new URLSearchParams({ chain, address }), { signal }); if (!r.ok) return null;
+            return ((await r.json()) as { item: { price: number; marketCap: number | null; sources: string[] } | null }).item; } });
+    const agreed = consensusPrice.data && consensusPrice.data.sources.length >= 2 && consensusPrice.data.price > 0 ? consensusPrice.data : null;
     const supplyNum = Number(merged?.circSupply);
-    const market: MarketStats | undefined = chartLast && Date.now() - chartLast.t < 30 * 60_000
+    const market: MarketStats | undefined = agreed
+      ? {...merged, price: String(agreed.price), ...(agreed.marketCap ? {marketCap: String(agreed.marketCap)} : {})}
+      : chartLast && Date.now() - chartLast.t < 30 * 60_000
       ? {...merged, price: String(chartLast.close), ...(supplyNum > 0 ? {marketCap: String(chartLast.close * supplyNum)} : {})}
       : merged;
     const wallet = isSol ? mopaoWallet.solAddress : mopaoWallet.evmAddress;
@@ -218,7 +227,8 @@ export default function TokenTrade({ mode = "trenches" }: {
     // profiles); a broken image falls back to the ticker letter.
     const [logoFailed, setLogoFailed] = useState('');
     const headerLogo = token?.logo && logoFailed !== token.logo ? token.logo : card?.logoUrl && logoFailed !== card.logoUrl ? card.logoUrl : '';
-    const symbol = token?.symbol || 'Token';
+    // A failed token lookup must not rename the page: the Spot list and the Trenches card know the ticker too.
+    const symbol = token?.symbol || spotPool.data?.base.symbol || (card as {symbol?: string} | undefined)?.symbol || 'Token';
     const [paymentSymbol, setPaymentSymbol] = useState('');
     const payment = paymentAssets(chain).find(a => a.symbol === paymentSymbol) || paymentAssets(chain)[0];
     const paymentBalance = usePaymentBalance(chain, wallet, payment);

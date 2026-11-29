@@ -22,7 +22,7 @@ const ZEROX_ALLOWANCE_HOLDERS=['0x0000000000001ff3684f28c67538d4d072c22734','0x0
 const requestHeaders=origin=>({'Content-Type':'application/json',...origin});
 export function routerAvailability(env=process.env){
  const okx={provider:'OKX',configured:Boolean(env.OKX_API_KEY&&env.OKX_SECRET_KEY&&env.OKX_API_PASSPHRASE)};
- return Object.fromEntries(TRADE_CHAINS.map(chain=>[chain,isEvm(chain)?[{provider:'0x',configured:Boolean(env.ZEROX_API_KEY?.trim())},okx,...(chain==='56'?[]:[{provider:'KyberSwap',configured:true}])]:[{provider:'Jupiter',configured:Boolean(env.JUPITER_API_KEY&&address('501',env.JUPITER_REFERRAL_ACCOUNT))},okx]]));
+ return Object.fromEntries(TRADE_CHAINS.map(chain=>[chain,isEvm(chain)?[...(EVM_CHAINS[chain].zeroX===false?[]:[{provider:'0x',configured:Boolean(env.ZEROX_API_KEY?.trim())}]),okx,...(chain==='56'?[]:[{provider:'KyberSwap',configured:true}])]:[{provider:'Jupiter',configured:Boolean(env.JUPITER_API_KEY&&address('501',env.JUPITER_REFERRAL_ACCOUNT))},okx]]));
 }
 export function validateSpotInput(input){
  const {chain,from,to,amount,wallet,slippage}=input;

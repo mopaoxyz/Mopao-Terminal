@@ -18,11 +18,11 @@ export function useQuickBuy() {
   // Fixed hook order: one snapshot + native balance per trade network.
   const snaps: Record<string, ReturnType<typeof usePortfolioBalanceSnapshot>> = {
     '501': usePortfolioBalanceSnapshot('501', wallet.solAddress), '56': usePortfolioBalanceSnapshot('56', wallet.evmAddress),
-    '8453': usePortfolioBalanceSnapshot('8453', wallet.evmAddress), '1': usePortfolioBalanceSnapshot('1', wallet.evmAddress), '4663': usePortfolioBalanceSnapshot('4663', wallet.evmAddress),
+    '8453': usePortfolioBalanceSnapshot('8453', wallet.evmAddress), '1': usePortfolioBalanceSnapshot('1', wallet.evmAddress), '4663': usePortfolioBalanceSnapshot('4663', wallet.evmAddress), '99901': usePortfolioBalanceSnapshot('99901', wallet.evmAddress),
   };
   const balances: Record<string, ReturnType<typeof useNativePortfolioBalance>> = {
     '501': useNativePortfolioBalance('501', wallet.solAddress), '56': useNativePortfolioBalance('56', wallet.evmAddress),
-    '8453': useNativePortfolioBalance('8453', wallet.evmAddress), '1': useNativePortfolioBalance('1', wallet.evmAddress), '4663': useNativePortfolioBalance('4663', wallet.evmAddress),
+    '8453': useNativePortfolioBalance('8453', wallet.evmAddress), '1': useNativePortfolioBalance('1', wallet.evmAddress), '4663': useNativePortfolioBalance('4663', wallet.evmAddress), '99901': useNativePortfolioBalance('99901', wallet.evmAddress),
   };
   const price = (chain: string) => { const p = snaps[chain]?.data?.assets?.find(a => a.native)?.price; return p && p > 0 ? p : null; };
   const balance = (chain: string) => { const raw = balances[chain]?.data; return raw == null ? null : Number(formatUnits(BigInt(raw), nativeDecimals(chain))); };

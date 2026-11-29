@@ -12,6 +12,7 @@ const EVM_PAYMENTS:Record<string,PaymentAsset[]>={
  '1':[ETH('1'),asset('USDC','0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',6),asset('USDT','0xdac17f958d2ee523a2206206994597c13d831ec7',6)],
  '8453':[ETH('8453'),asset('USDC','0x833589fcd6edb6e08f4c7c32d4f71b54bda02913',6)],
  '4663':[ETH('4663'),asset('USDG','0x5fc5360d0400a0fd4f2af552add042d716f1d168',6)],
+ '99901':[{...asset('HYPE','0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee',18),native:true,logo:'/networks/elysium.png'},asset('USDC','0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65',6)],
 };
 export function paymentAssets(chain:string):PaymentAsset[]{if(EVM_PAYMENTS[chain])return EVM_PAYMENTS[chain];return chain==='501'?[
  {...asset('SOL','So11111111111111111111111111111111111111112',9),native:true,logo:'/networks/solana.png'},

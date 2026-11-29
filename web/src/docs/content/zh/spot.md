@@ -18,4 +18,4 @@
 
 ## 限价单
 
-在 BNB Chain 和 Solana 上，你还可以按目标价格或目标市值下限价单。分步说明：[如何下限价单](/docs/limit-orders)。
+在 BNB Chain、Solana、Base 和 Ethereum 上，你还可以按目标价格或目标市值下限价单。分步说明：[如何下限价单](/docs/limit-orders)。

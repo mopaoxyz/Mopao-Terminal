@@ -2,8 +2,8 @@ import {readFile, mkdir, writeFile, rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createMarketArchive} from './market-archive.mjs';
 import {discoverOkxMarkets} from './market-okx-discovery.mjs';
-import {TRADE_CHAINS, geckoNetwork, isEvm, addressKey, validAddress} from '../shared/chains.mjs';
-const archive = createMarketArchive(process.env.MARKET_ARCHIVE_FILE || '.cache/market-pool-archive.json');
+import {TRADE_CHAINS, dexscreenerNetwork, geckoNetwork, isEvm, addressKey, validAddress} from '../shared/chains.mjs';
+const archive = createMarketArchive(process.env.MARKET_ARCHIVE_FILE || '.cache/market-pool-archive.json', process.env.MARKET_ARCHIVE_FILE ? undefined : 'config/market-archive-seed.json');
 const refreshCursor = new Map();
 const sourceCache = new Map(), sourcePending = new Map();
 
@@ -70,14 +70,68 @@ export function normalizeMarketPools(payload, chain, listings = []) {
   });
 }
 
+const readListings = () => readFile(new URL('../config/market-listings.json', import.meta.url), 'utf8').then(JSON.parse).then(v => Array.isArray(v) ? v : []).catch(() => []);
+
+/** DexScreener pairs of a Mopao Listed token, in the Spot pool shape (a bonding-curve token is not on GeckoTerminal). */
+export function listedPools(pairs, listing) {
+  const chain = listing.chain, same = value => addressKey(chain, String(value)) === addressKey(chain, String(listing.tokenAddress));
+  // One row per token: its deepest pool.
+  const depth = p => Number(p.liquidity?.usd) || 0;
+  return (Array.isArray(pairs) ? pairs : []).filter(p => p?.pairAddress && same(p.baseToken?.address)).sort((a, b) => depth(b) - depth(a)).slice(0, 1).map(p => ({
+    id: chain + ':' + addressKey(chain, p.pairAddress), chain, address: p.pairAddress, name: p.baseToken.symbol + ' / ' + p.quoteToken?.symbol,
+    base: {address: p.baseToken.address, name: p.baseToken.name || null, symbol: p.baseToken.symbol || null, logo: p.info?.imageUrl || listing.logo || null, coinId: null},
+    quote: {address: p.quoteToken?.address, name: p.quoteToken?.name || null, symbol: p.quoteToken?.symbol || null, logo: null, coinId: null},
+    dex: String(p.dexId || ''), price: numeric(p.priceUsd), change24h: numeric(p.priceChange?.h24), change6h: numeric(p.priceChange?.h6),
+    marketCap: numeric(p.marketCap), fdv: numeric(p.fdv), volume: numeric(p.volume?.h24), liquidity: numeric(p.liquidity?.usd),
+    activity: Object.fromEntries(['m5', 'h1'].map(period => [period, {volume: numeric(p.volume?.[period]), buys: numeric(p.txns?.[period]?.buys), sells: numeric(p.txns?.[period]?.sells), change: numeric(p.priceChange?.[period])}])),
+    createdAt: p.pairCreatedAt ? new Date(p.pairCreatedAt).toISOString() : null, listed: true,
+  }));
+}
+
+/** A quiet bonding-curve token can drop off DexScreener. The listing names its pool, so it stays on Spot,
+ *  priced from the data server's own on-chain trades. */
+export function fallbackListedPool(listing, stats) {
+  const positive = value => Number(value) > 0 ? Number(value) : null;
+  return {
+    id: listing.chain + ':' + addressKey(listing.chain, listing.pool), chain: listing.chain, address: listing.pool, name: listing.symbol,
+    base: {address: listing.tokenAddress, name: listing.name || listing.symbol, symbol: listing.symbol, logo: listing.logo || null, coinId: null},
+    quote: {address: null, name: null, symbol: null, logo: null, coinId: null},
+    dex: '', price: positive(stats?.price), change24h: null, change6h: null, marketCap: positive(stats?.marketCap), fdv: null,
+    volume: null, liquidity: null, activity: {m5: {}, h1: {}}, createdAt: null, listed: true,
+  };
+}
+const TRENCHES_STATS = 'http://127.0.0.1:3102/api/trenches/terminal?kind=stats';
+
+// A cold network still waits for discovery: a listed token alone does not make the list warm.
+const warm = chain => archive.list(chain).some(p => !p.listed);
+const listedChecked = new Map();
+async function refreshListed(chain) {
+  if (Date.now() - (listedChecked.get(chain) || 0) < 60000) return;
+  listedChecked.set(chain, Date.now());
+  await Promise.all((await readListings()).filter(l => l.approved === true && l.chain === chain).map(async listing => {
+    try {
+      const response = await fetch(`https://api.dexscreener.com/tokens/v1/${dexscreenerNetwork(chain)}/${listing.tokenAddress}`, {signal: AbortSignal.timeout(5000)});
+      if (!response.ok) return;
+      let pools = listedPools(await response.json(), listing);
+      if (!pools.length && listing.pool) {
+        const stats = await fetch(`${TRENCHES_STATS}&chain=${chain}&address=${listing.tokenAddress}`, {signal: AbortSignal.timeout(5000)})
+          .then(r => r.json()).then(r => r.items?.[0]).catch(() => null);
+        pools = [fallbackListedPool(listing, stats)];
+      }
+      archive.remember(pools);
+    } catch { /* the last retained values stay listed */ }
+  }));
+}
+
 export async function marketExplorerPage(chain, kind = 'all', page = 1, search = '') {
   if (!networkIds[chain] || !['all', 'new'].includes(kind) || !Number.isInteger(page) || page < 1 || page > 10 || typeof search !== 'string' || search.length > 100) throw new Error('Invalid market request.');
   if(page===1)void discoverOkxMarkets(chain,(pools,time)=>archive.remember(pools,time)).catch(()=>{});
+  if(page===1)await refreshListed(chain);
   const key = JSON.stringify([chain, kind, page, search]);
   const previous = cache.get(key);
   if (previous && Date.now() - previous.time < 60000) return {...previous.data,pools:archive.list(chain).filter(p => !search || `${p.name} ${p.base.name} ${p.base.symbol} ${p.base.address}`.toLowerCase().includes(search.toLowerCase()))};
   const retainedResponse = () => ({chain, page, pools: archive.list(chain).filter(p => !search || `${p.name} ${p.base.symbol} ${p.base.address} ${p.address}`.toLowerCase().includes(search.toLowerCase())), hasMore: true, asOf: Date.now(), stale: archive.list(chain).some(p => Date.now() - p.observedAt > 300000)});
-  if (pending.has(key)) return archive.list(chain).length ? retainedResponse() : pending.get(key);
+  if (pending.has(key)) return warm(chain) ? retainedResponse() : pending.get(key);
   const task = (async () => {
     const now = Date.now(), demoKey = process.env.COINGECKO_DEMO_API_KEY?.trim();
     calls = calls.filter(time => now - time < 60000);
@@ -91,8 +145,8 @@ export async function marketExplorerPage(chain, kind = 'all', page = 1, search =
     const topPath = index => `/networks/${network}/pools?${params(index)}&sort=h24_volume_usd_desc`;
     const newPath = `/networks/${network}/new_pools?${params(1)}`;
     const path=trendingPath(page);
-    const listings = await readFile(new URL('../config/market-listings.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => []);
-    const remember = payload => archive.remember(normalizeMarketPools(payload, chain, Array.isArray(listings) ? listings : []), payload._observedAt || Date.now());
+    const listings = await readListings();
+    const remember = payload => archive.remember(normalizeMarketPools(payload, chain, listings), payload._observedAt || Date.now());
     let payload;
     try {payload=await get(path,page===1?60000:6*3600000);remember(payload);} catch(error) {
       if (!archive.list(chain).length) throw error;
@@ -132,7 +186,7 @@ export async function marketExplorerPage(chain, kind = 'all', page = 1, search =
   }).finally(() => pending.delete(key));
   pending.set(key, task);
   // Warm discovery in the background; never block existing markets on API limits.
-  if (archive.list(chain).length) return retainedResponse();
+  if (warm(chain)) return retainedResponse();
   // Cold network: answer as soon as either source (OKX discovery or GeckoTerminal) admits markets.
-  return Promise.race([task, (async () => {for (let i = 0; i < 90 && !archive.list(chain).length; i++) await new Promise(resolve => setTimeout(resolve, 1000)); return archive.list(chain).length ? retainedResponse() : task;})()]);
+  return Promise.race([task, (async () => {for (let i = 0; i < 90 && !warm(chain); i++) await new Promise(resolve => setTimeout(resolve, 1000)); return warm(chain) ? retainedResponse() : task;})()]);
 }
