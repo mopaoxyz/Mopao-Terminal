@@ -18,7 +18,7 @@ import {runItUpRows, pickhooksRows, setRunItUpListener} from './runitup.mjs';
 import {touchStream, streamItems, setStreamListener, learnMetadata, streamGraduating, streamGraduated, streamChains, solanaTerminal} from './trench-stream.mjs';
 import {readFileSync, writeFileSync, mkdirSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
-import {recordTrade} from './trade-ledger.mjs';
+import {recordTrade, ledgerTrades} from './trade-ledger.mjs';
 import {decorateProtocol, learnProtocolLogo, canonicalProtocol} from './launchpad-logos.mjs';
 import {learnHooksFrom, evmTerminal, evmGraduating, pollErrors, factoryBrand, evmItems} from './trench-evm-stream.mjs';
 import {dexPaid, setDexPaidListener} from './dex-paid.mjs';
@@ -841,6 +841,12 @@ createServer(async(req,res)=>{
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>8192)throw Error('Request too large');}const input=JSON.parse(raw);res.end(JSON.stringify(await buildTradeQuote(input)));}catch(error){res.writeHead(422);res.end(JSON.stringify({error:error.message||'Quote unavailable'}));}return;
  }
  // Mopao trade ledger: the client reports a confirmed tx hash; amounts and the wallet are re-read on-chain.
+ if(url.pathname==='/api/trenches/ledger'&&req.method==='GET'){
+  res.setHeader('Cache-Control','no-store');
+  const chain=url.searchParams.get('chain')||'',wallet=url.searchParams.get('wallet')||'',token=url.searchParams.get('token')||'';
+  if(!isTradeChain(chain)||!validAddress(chain,wallet)||!validAddress(chain,token)){res.writeHead(400);res.end('{"error":"Invalid request"}');return;}
+  res.end(JSON.stringify({entries:ledgerTrades(chain,wallet,token)}));return;
+ }
  if(url.pathname==='/api/trenches/ledger'&&req.method==='POST'){
   res.setHeader('Cache-Control','no-store');
   const origin=req.headers.origin;

@@ -31,6 +31,10 @@ function save() {
 }
 const walletKey = (chain, wallet) => `${chain}:${addressKey(chain, wallet)}`;
 export const ledgerEntries = (chain, wallet) => ledger[walletKey(chain, wallet)] || [];
+/** One token's trades for the chart: only what the chart draws, oldest first. */
+export const ledgerTrades = (chain, wallet, token) => ledgerEntries(chain, wallet)
+ .filter(e => addressKey(chain, e.token) === addressKey(chain, token))
+ .map(({tx, side, amount, usd, time}) => ({tx, side, amount, usd, time}));
 
 /** Token/USD flows of one transaction for its signer. Returns null while the tx isn't visible yet. */
 async function readSolana(signature) {

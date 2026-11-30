@@ -34,7 +34,7 @@ Mopao 没有该代币的可靠价格。没有价格的代币不会计入你的�
 
 ## 所有网络都支持限价单吗？
 
-不是。限价单支持 BNB Chain、Solana、Base 和 Ethereum，其他网络目前只支持市价单。
+不是。限价单支持 BNB Chain、Solana、Base、Ethereum、Robinhood Chain 和 Elysium，其他网络目前只支持市价单。
 
 ## 什么是回收 SOL？
 

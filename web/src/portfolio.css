@@ -239,3 +239,5 @@
 /* Four tabs on phones (the theme grid was written for three). */
 @media(max-width:767px){:root[data-theme] body .mopao-app[data-route] .vault-positions.vault-positions [role=tablist]{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){:root[data-theme] body .vault-orders .vault-orders-table td[data-label]:not([data-label=Side]){text-align:left!important}}
+
+.vault-order-usd{display:block;font-size:10px;color:var(--mp-ink-3);white-space:nowrap}

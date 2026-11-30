@@ -8,7 +8,9 @@ The order details list the **Mopao fee**, any **provider fee** from the route, a
 
 ## Limit Orders
 
-The review step shows the **service fee** next to the limit price and minimum received.
+The order panel shows the **service fee** (0.6%) with the minimum received, before you place the order.
+
+On BNB Chain, Solana, Base, Ethereum and Robinhood Chain the fee is taken when the order fills. On **Elysium** it is charged when the order is placed, on top of your amount, and is **not refunded** if you cancel or the order expires.
 
 ## Bridge
 

@@ -38,7 +38,7 @@ Spot only lists tokens that meet the minimum liquidity, market cap and volume, a
 
 ## Are limit orders available on every network?
 
-No. Limit orders work on BNB Chain, Solana, Base and Ethereum. Other networks have market orders only.
+No. Limit orders work on BNB Chain, Solana, Base, Ethereum, Robinhood Chain and Elysium. Other networks have market orders only.
 
 ## What is Reclaim SOL?
 

@@ -1,10 +1,13 @@
 import {formatUnits,parseUnits} from 'viem';
-// 1inch limit order contract and wrapped native per EVM chain (Robinhood is held for a later release; its contract is 0x5a705de8982235a7fa45bb83dcacf03a211389c7).
+// Limit order contract (1inch unless noted) and wrapped native per EVM chain (Robinhood has its own deployment).
 const ONEINCH_V4='0x111111125421ca6dc452d289314280a0f8842a65';
 export const EVM_LIMIT_CHAINS:Record<string,{contract:string;wrapped:string}>={
   '56':{contract:ONEINCH_V4,wrapped:'0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c'},
   '1':{contract:ONEINCH_V4,wrapped:'0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2'},
   '8453':{contract:ONEINCH_V4,wrapped:'0x4200000000000000000000000000000000000006'},
+  '4663':{contract:'0x5a705de8982235a7fa45bb83dcacf03a211389c7',wrapped:'0x0bd7d308f8e1639fab988df18a8011f41eacad73'},
+  // Elysium has no 1inch orderbook: KyberSwap's limit order contract.
+  '99901':{contract:'0x2c1cd24649c30a3048bd0d58802e601f858e835a',wrapped:'0xba876237b0f021a6c6d852d6c26e107997cc5e81'},
 };
 export const isLimitChain=(chain:string)=>chain==='501'||Object.hasOwn(EVM_LIMIT_CHAINS,chain);
 export function targetLimitRate(mode:'price'|'mcap',target:string,supply:string|undefined,paymentUsd:string|undefined){

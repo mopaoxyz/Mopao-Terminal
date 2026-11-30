@@ -1,6 +1,6 @@
 # 如何下限价单
 
-限价单会在代币达到你的目标时买入或卖出。限价单目前支持 **BNB Chain**、**Solana**、**Base** 和 **Ethereum** 的现货市场，其他网络暂时只支持市价单；更多网络见[路线图](/docs/roadmap)。
+限价单会在代币达到你的目标时买入或卖出。限价单目前支持 **BNB Chain**、**Solana**、**Base**、**Ethereum**、**Robinhood Chain** 和 **Elysium** 的现货市场，其他网络暂时只支持市价单；更多网络见[路线图](/docs/roadmap)。
 
 ## 步骤
 
@@ -12,7 +12,9 @@
 6. 核对按钮上方显示的最少收到数量和服务费。
 7. 点击 **Place Buy Order** 或 **Place Sell Order**，一键下单。
 
-订单会一直挂单，直到成交、被你取消或到期。Solana 订单通过 Jupiter 执行，BNB Chain、Base 和 Ethereum 订单通过 1inch 执行。
+订单会一直挂单，直到成交、被你取消或到期。Solana 订单通过 Jupiter 执行，BNB Chain、Base、Ethereum 和 Robinhood Chain 订单通过 1inch 执行，Elysium 订单通过 KyberSwap 执行。
+
+> 在 Elysium 上，0.6% 服务费在下单时收取（在订单金额之外）。取消订单或订单过期均不退还。
 
 ## 如何管理订单
 

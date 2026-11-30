@@ -4,35 +4,46 @@ import {encodeFunctionData,verifyTypedData} from 'viem';
 import {getLimitOrderContract} from '@1inch/limit-order-sdk';
 import {buildEvmLimitOrder} from './spot-limit-order.mjs';
 import {assertMarketTradable} from './market-risk.mjs';
-import {EVM_CHAINS} from '../shared/chains.mjs';
+import {EVM_CHAINS} from '../shared/chains.mjs';
+import {createKyberLimit,KYBER_CHAIN} from './spot-limit-kyber.mjs';
 const requireWeb=createRequire(new URL('../web/package.json',import.meta.url));
 const requireServer=createRequire(import.meta.url);
 const {PublicKey,VersionedTransaction,Connection,TransactionMessage}=requireServer('@solana/web3.js');
 const bs58=requireWeb('bs58').default;
 // 1inch Orderbook chains. One EVM fee receiver serves all of them.
-// Robinhood ('4663') is held for a later release: add it here and in web/src/lib/limit-orders.ts.
-const EVM_LIMIT=['56','1','8453'];
+// Keep in step with EVM_LIMIT_CHAINS in web/src/lib/limit-orders.ts. Elysium has no 1inch orderbook, so it goes to KyberSwap.
+const EVM_LIMIT=['56','1','8453','4663'];
 const NATIVE='0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee',SOL='So11111111111111111111111111111111111111112';
 const referralProgram=new PublicKey('REFER4ZgmyYx9c6He5XfaTMiGfdLwRnkV4RPp9t9iF3');
 const triggerProject='45ruCyfdRkWpRNGEqWzjCiXRHkZs8WXCLQ67Pnpye7Hp';
-const valid=(chain,a)=>typeof a==='string'&&(EVM_LIMIT.includes(chain)?/^0x[0-9a-f]{40}$/i:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).test(a);
+const valid=(chain,a)=>typeof a==='string'&&(EVM_LIMIT.includes(chain)||chain===KYBER_CHAIN?/^0x[0-9a-f]{40}$/i:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).test(a);
 const same=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
 const approveAbi=[{type:'function',name:'approve',inputs:[{name:'spender',type:'address'},{name:'amount',type:'uint256'}],outputs:[{type:'bool'}],stateMutability:'nonpayable'}];
 const cancelAbi=[{type:'function',name:'cancelOrder',inputs:[{name:'makerTraits',type:'uint256'},{name:'orderHash',type:'bytes32'}],outputs:[],stateMutability:'nonpayable'}];
 export function createLimitService({env=process.env,fetcher=fetch,riskCheck=assertMarketTradable,clock=Date.now,connectionFactory=url=>new Connection(url)}={}){
  const prepared=new Map();
  const store=record=>{for(const [id,v]of prepared)if(v.expiresAt<clock())prepared.delete(id);if(prepared.size>=500)throw Error('Limit order service is busy');const id=randomUUID();prepared.set(id,{...record,expiresAt:clock()+240000});return id;};
- async function json(url,options={}){const r=await fetcher(url,{...options,signal:AbortSignal.timeout(18000)});const text=await r.text();let body;try{body=text?JSON.parse(text):{};}catch{throw Error('Order provider returned an invalid response');}if(!r.ok||body?.error)throw Error(String(body.description||body.message||body.error||'Order provider unavailable').slice(0,240));return body;}
+ async function json(url,options={}){const r=await fetcher(url,{...options,signal:AbortSignal.timeout(18000)});const text=await r.text();let body;try{body=text?JSON.parse(text):{};}catch{throw Error('Order provider returned an invalid response');}if(!r.ok||body?.error)throw Error(String(body.description||body.message||body.error?.message||body.error||'Order provider unavailable').slice(0,240));return body;}
  const inch=(chain,path,options={})=>{if(!env.ONEINCH_API_KEY)throw Error('Limit orders are not configured');return json('https://api.1inch.com/orderbook/v4.1/'+chain+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.ONEINCH_API_KEY}});};
  const jup=(path,options={})=>{if(!env.JUPITER_API_KEY)throw Error('Solana limit orders are not configured');return json('https://api.jup.ag/trigger/v1/'+path,{...options,headers:{'Content-Type':'application/json','x-api-key':env.JUPITER_API_KEY}});};
- async function rpc(chain,method,params){const d=await json(EVM_CHAINS[chain].rpc(env),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(d.error||d.result==null)throw Error(EVM_CHAINS[chain].name+' network unavailable');return d.result;}
+ // Elysium's public endpoints refuse some callers, so try the next one before giving up.
+ const rpcUrls=chain=>[EVM_CHAINS[chain].rpc(env),...(chain===KYBER_CHAIN?['https://elysium-rpc.publicnode.com','https://elysium.drpc.org']:[])];
+ async function rpc(chain,method,params){
+  for(const url of rpcUrls(chain)){
+   try{const d=await json(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(d.result!=null)return d.result;}
+   catch(error){console.warn('[limit] rpc failed',chain,new URL(url).host,error.message);}
+  }
+  throw Error(EVM_CHAINS[chain].name+' network unavailable');
+ }
  const ethCall=(chain,to,data)=>rpc(chain,'eth_call',[{to,data},'latest']);
- function checkWallet(chain,wallet){if(![...EVM_LIMIT,'501'].includes(chain)||!valid(chain,wallet))throw Error('Invalid order wallet');}
+ const kyber=createKyberLimit({env,json,ethCall,store});
+ function checkWallet(chain,wallet){if(![...EVM_LIMIT,KYBER_CHAIN,'501'].includes(chain)||!valid(chain,wallet))throw Error('Invalid order wallet');}
  function validate(input){checkWallet(input.chain,input.wallet);if(![input.from,input.to].every(a=>valid(input.chain,a))||input.from===input.to)throw Error('Invalid order assets');for(const amount of[input.makingAmount,input.takingAmount])if(typeof amount!=='string'||!/^\d{1,78}$/.test(amount)||BigInt(amount)<=0n||BigInt(amount)>=2n**256n)throw Error('Invalid order amount');const expiry=Number(input.expiresAt);if(!Number.isSafeInteger(expiry)||expiry<=clock()/1000+30||expiry>clock()/1000+30*86400)throw Error('Invalid order expiry');}
- function status(){return {...Object.fromEntries(EVM_LIMIT.map(chain=>[chain,{configured:Boolean(env.ONEINCH_API_KEY&&env.MOPAO_LIMIT_BSC_RECIPIENT),provider:'1inch'}])),'501':{configured:Boolean(env.JUPITER_API_KEY&&env.JUPITER_TRIGGER_REFERRAL_ACCOUNT&&env.MOPAO_SOLANA_FEE_RECIPIENT),provider:'Jupiter Trigger'},feeBps:60};}
+ function status(){return {...Object.fromEntries(EVM_LIMIT.map(chain=>[chain,{configured:Boolean(env.ONEINCH_API_KEY&&env.MOPAO_LIMIT_BSC_RECIPIENT),provider:'1inch'}])),[KYBER_CHAIN]:{configured:kyber.configured(),provider:'KyberSwap'},'501':{configured:Boolean(env.JUPITER_API_KEY&&env.JUPITER_TRIGGER_REFERRAL_ACCOUNT&&env.MOPAO_SOLANA_FEE_RECIPIENT),provider:'Jupiter Trigger'},feeBps:60};}
  async function prepare(input){
   validate(input);const {chain,wallet}=input;
   await Promise.all([input.from,input.to].filter(a=>a!==NATIVE).map(a=>riskCheck(chain,a)));
+  if(chain===KYBER_CHAIN)return kyber.prepare(input);
   if(EVM_LIMIT.includes(chain)){
    const {wrapped,native}=EVM_CHAINS[chain],from=same(input.from,NATIVE)?wrapped:input.from,to=same(input.to,NATIVE)?wrapped:input.to;
    if(same(from,to))throw Error('Choose different assets');
@@ -74,6 +85,7 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
  }
  async function submit({id,signature,signedTransaction}){
   const record=prepared.get(id);if(!record||record.expiresAt<=clock())throw Error('Order review expired. Review again');
+  if(record.chain===KYBER_CHAIN)return kyber.submit(record,signature);
   if(EVM_LIMIT.includes(record.chain)){
    if(typeof signature!=='string'||!/^0x[0-9a-f]{130}$/i.test(signature))throw Error('Invalid order signature');
    if(!await verifyTypedData({...record.typedData,address:record.wallet,signature}))throw Error('Order signer does not match your wallet');
@@ -96,6 +108,7 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
  }
  async function orders({chain,wallet,history=false,cursor='',token=''}){
   checkWallet(chain,wallet);if(cursor.length>1000)throw Error('Invalid order cursor');
+  if(chain===KYBER_CHAIN)return kyber.orders({wallet,history,cursor,token});
   if(EVM_LIMIT.includes(chain)){
    const r=await inch(chain,'/address/'+wallet+'?'+new URLSearchParams({limit:'50',statuses:history?'3':'1,2',...(cursor?{cursor}:{}),sortBy:'createDateTime'}));
    const list=Array.isArray(r)?r:r.items||r.data||[];
@@ -106,6 +119,7 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
  }
  async function cancel({chain,wallet,orderHash,cursor=''}){
   checkWallet(chain,wallet);
+  if(chain===KYBER_CHAIN)return kyber.cancel({wallet,orderHash});
   if(EVM_LIMIT.includes(chain)){
    if(!/^0x[0-9a-f]{64}$/i.test(orderHash||''))throw Error('Invalid order');
    const order=await inch(chain,'/order/'+orderHash);if(!same(order.data?.maker,wallet))throw Error('Order belongs to another wallet');

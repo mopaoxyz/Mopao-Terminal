@@ -16,11 +16,13 @@ import {TradeBalanceSlider} from './TradeBalanceSlider';
 
 import {EVM_LIMIT_CHAINS,limitAmounts,targetLimitRate} from '../lib/limit-orders';
 import {portfolioPublicClient} from '../lib/portfolio-chain';
+import {limitPayment,useOrderLevels} from '../lib/limit-levels';
+import {compactNumber} from './TerminalData';
 import {useTerminalData,type MarketStats,number} from './TerminalData';
 
 type Tx={to:Address;data:Hex;value:string};
 
-type Prepared={id:string;chain:string;provider:string;typedData?:Record<string,unknown>;steps?:{label:string;transaction:Tx}[];transaction?:string;setup?:boolean;orderHash?:string;feeBps:number;minimumReceive?:string};
+type Prepared={id:string;chain:string;provider:string;typedData?:Record<string,unknown>;steps?:{label:string;transaction:Tx}[];transaction?:string;setup?:boolean;orderHash?:string;feeBps:number;minimumReceive?:string;feeTransaction?:Tx|null};
 
 type LimitResult={signature?:string;orderHash?:string;status:string;setup?:boolean};
 
@@ -43,7 +45,7 @@ export function SpotLimitPanel({chain,address,symbol,decimals,market,onBusy,init
 
  const wallet=useMopaoWallet(),owner=chain==='501'?wallet.solAddress:wallet.evmAddress;
 
- const evm=EVM_LIMIT_CHAINS[chain],client=portfolioPublicClient(chain),cache=useQueryClient();
+ const evm=EVM_LIMIT_CHAINS[chain],kyber=chain==='99901',client=portfolioPublicClient(chain),cache=useQueryClient();
 
  const [side,setSide]=useState(initialSide),[amount,setAmount]=useState(''),[price,setPrice]=useState(''),[expiry,setExpiry]=useState('86400'),[payment,setPayment]=useState<PaymentAsset>(paymentAssets(chain)[0]);
 
@@ -67,10 +69,19 @@ export function SpotLimitPanel({chain,address,symbol,decimals,market,onBusy,init
 
  async function buildOrder(wallet_:string){
   const amounts=amountsNow();
-  if(balance.data!=null&&BigInt(amounts.makingAmount)>BigInt(balance.data))throw Error('Insufficient '+asset.symbol+' balance.');
+  const needed=BigInt(amounts.makingAmount)+(kyber?BigInt(amounts.makingAmount)*60n/10000n:0n);
+  if(balance.data!=null&&needed>BigInt(balance.data))throw Error('Insufficient '+asset.symbol+' balance'+(kyber?' for the order plus the 0.6% fee.':'.'));
   const data=await limitRequest<Prepared>('prepare',{chain,wallet:wallet_,from:side==='buy'?payment.address:address,to:side==='buy'?address:payment.address,...amounts,expiresAt:Math.floor(Date.now()/1000)+Number(expiry)});
   if(data.feeBps!==60||data.chain!==chain)throw Error('Order fee verification failed.');
   return data;
+ }
+
+ async function payPlacementFee(order:Prepared){
+  const tx=order.feeTransaction;if(!tx)return;
+  // The server names the receiver; the amount may never exceed 0.6% of this order.
+  const charged=tx.data==='0x'?BigInt(tx.value):tx.data.startsWith('0xa9059cbb')?BigInt('0x'+tx.data.slice(-64)):null;
+  if(charged==null||charged>BigInt(amountsNow().makingAmount)*60n/10000n)throw Error('Order fee verification failed.');
+  const hash=await wallet.sendEvm({...tx,value:BigInt(tx.value),chainId:Number(chain)},true);const receipt=await client!.waitForTransactionReceipt({hash});if(receipt.status!=='success')throw Error('Fee transfer reverted.');
  }
 
  async function execute(order:Prepared){
@@ -79,6 +90,8 @@ export function SpotLimitPanel({chain,address,symbol,decimals,market,onBusy,init
    for(const step of order.steps||[]){setMessage(step.label+'…');const hash=await wallet.sendEvm({...step.transaction,value:BigInt(step.transaction.value),chainId:Number(chain)},true);const receipt=await client!.waitForTransactionReceipt({hash});if(receipt.status!=='success')throw Error(step.label+' reverted.');}
    setMessage('Placing your limit order…');const signature=await wallet.signEvmOrder(order.typedData);
    const result=await limitRequest<LimitResult>('submit',{id:order.id,signature});if(!result.orderHash)throw Error('Order confirmation unavailable. Check Open Orders before retrying.');
+   // After acceptance only, so a rejected order costs no fee. A failed transfer does not undo the order.
+   await payPlacementFee(order).catch(()=>{});
   }else{
    if(!order.transaction)throw Error('Order transaction unavailable.');
    const signed=await wallet.signSol(decode(order.transaction),true);await limitRequest<LimitResult>('submit',{id:order.id,signedTransaction:encode(signed)});
@@ -116,7 +129,7 @@ export function SpotLimitPanel({chain,address,symbol,decimals,market,onBusy,init
 
  <div className="spot-limit-expiry"><span>Expires In</span><LimitExpiry value={expiry} onChange={setExpiry} disabled={busy}/></div>
 
- {minimumReceive&&<div className="spot-limit-review"><div>Minimum Received <b>{Number(formatUnits(BigInt(minimumReceive),side==='buy'?decimals:payment.decimals)).toLocaleString('en-US',{maximumSignificantDigits:8})} {side==='buy'?symbol:payment.symbol}</b></div><div>Service Fee <b>0.6% on Fill</b></div><details><summary>Order Details<ChevronDown size={12}/></summary><div>Execution <b>{evm?'1inch':'Jupiter Trigger'}</b></div>{targetMode==='mcap'&&<p>Market cap is converted to a fixed token rate when you place the order. USD value can change before it fills.</p>}<p>{evm?'Funds stay in your wallet. Keep the order balance available. Approval, wrapping, and cancellation can require network fees.':'Order funds are held by the Trigger program until execution or cancellation. Network fees and account rent apply.'}</p></details></div>}
+ {minimumReceive&&kyber&&<p className="spot-limit-fee">Fee 0.6% · non-refundable</p>}{minimumReceive&&!kyber&&<div className="spot-limit-review"><div>Minimum Received <b>{Number(formatUnits(BigInt(minimumReceive),side==='buy'?decimals:payment.decimals)).toLocaleString('en-US',{maximumSignificantDigits:8})} {side==='buy'?symbol:payment.symbol}</b></div><div>Service Fee <b>0.6% on Fill</b></div><details><summary>Order Details<ChevronDown size={12}/></summary><div>Execution <b>{evm?'1inch':'Jupiter Trigger'}</b></div>{targetMode==='mcap'&&<p>Market cap is converted to a fixed token rate when you place the order. USD value can change before it fills.</p>}<p>{evm?'Funds stay in your wallet. Keep the order balance available. Approval, wrapping, and cancellation can require network fees.':'Order funds are held by the Trigger program until execution or cancellation. Network fees and account rent apply.'}</p></details></div>}
 
  {renderAction(<button className="trade-primary" disabled={busy||(!!owner&&(!status.data?.[chain]?.configured||!amount||!price))} onClick={()=>owner?void place():void wallet.login()}>{busy?<><LoaderCircle size={14}/> Placing…</>:!owner?'Sign In to Trade':'Place '+(side==='buy'?'Buy':'Sell')+' Order'}</button>)}
 
@@ -150,6 +163,9 @@ export function SpotOpenOrders({chain,address,symbol,decimals,compact=false}:{ch
  const describe=(o:LimitOrder)=>{const buying=equals(o.outputMint,address),paymentMint=buying?o.inputMint:o.outputMint;const payment=paymentAssets(chain).find(a=>equals(a.address,paymentMint)||(a.native&&paymentMint?.toLowerCase()===evm?.wrapped));if(!payment)return {buying,amount:'—',price:'—',pair:symbol};try{const tokenAmount=Number(formatUnits(BigInt(buying?o.takingAmount:o.makingAmount),decimals)),paymentAmount=Number(formatUnits(BigInt(buying?o.makingAmount:o.takingAmount),payment.decimals));return {buying,amount:tokenAmount.toLocaleString('en-US',{maximumSignificantDigits:7}),price:tokenAmount>0?(paymentAmount/tokenAmount).toLocaleString('en-US',{maximumSignificantDigits:7}):'—',pair:symbol+' / '+payment.symbol};}catch{return {buying,amount:'—',price:'—',pair:symbol};}};
  const query=useQuery({queryKey:['spot-limit-orders',chain,owner,address,history,cursor],enabled:!!owner,queryFn:()=>limitRequest<{orders:LimitOrder[];nextCursor?:string}>('orders?'+new URLSearchParams({chain,wallet:owner!,token:address,history:String(history),cursor})),refetchInterval:10000,retry:1});
 
+ const listed=query.data?.orders??[];
+ const levels=useOrderLevels(listed.map(o=>{const buying=equals(o.outputMint,address);return {chain,token:address,buying,makingAmount:o.makingAmount,takingAmount:o.takingAmount,paymentMint:buying?o.inputMint:o.outputMint,decimals:limitPayment(chain,buying?o.inputMint:o.outputMint)?decimals:undefined};}));
+
  async function cancel(id:string){if(!owner)return;setBusy(id);setError('');setMessage('');try{
   setMessage(await cancelLimitOrder(wallet,chain,owner,id,client,cursor));void query.refetch();
  }catch(e){setError(e instanceof Error?e.message:'Could not cancel the order.');}finally{setBusy('');}}
@@ -158,7 +174,7 @@ export function SpotOpenOrders({chain,address,symbol,decimals,compact=false}:{ch
 
  {error&&<p role="alert" className="trade-error">{error}</p>}{message&&<p role="status" className="trade-status">{message}</p>}
 
- {!owner?<p className="terminal-empty">Sign in to view your orders.</p>:query.isLoading?<p className="terminal-empty">Loading orders…</p>:query.isError?<p className="terminal-empty">Orders are temporarily unavailable. <button onClick={()=>void query.refetch()}>Retry</button></p>:<>{compact?<div className="spot-order-cards">{query.data?.orders.map(o=>{const info=describe(o);return <article key={o.id}><header><strong>{info.pair}</strong><span className={info.buying?'terminal-up':'terminal-down'}>{info.buying?'Buy':'Sell'}</span></header><dl><div><dt>Amount</dt><dd>{info.amount}</dd></div><div><dt>Limit Price</dt><dd>{info.price}</dd></div></dl><div className="spot-order-actions"><span>{o.status}</span>{o.canCancel&&<button disabled={!!busy} onClick={()=>void cancel(o.id)}>{busy===o.id?'Cancelling…':'Cancel'}</button>}</div></article>;})}</div>:<div className="spot-orders-scroll"><table><thead><tr><th>Order</th><th>Side</th><th>Amount</th><th>Limit Price</th><th>Created</th><th>Status</th><th/></tr></thead><tbody>{query.data?.orders.map(o=>{const info=describe(o);return <tr key={o.id}><td><a href={evm?'https://app.1inch.io/#/'+chain+'/limit-order':'https://jup.ag/limit'} target="_blank" rel="noopener noreferrer">{info.pair} · {o.id.slice(0,7)}…{o.id.slice(-4)}<ArrowUpRight size={11}/></a></td><td className={info.buying?'terminal-up':'terminal-down'}>{info.buying?'Buy':'Sell'}</td><td>{info.amount}</td><td>{info.price}</td><td>{o.createdAt?new Date(/^\d+$/.test(o.createdAt)?Number(o.createdAt)*(Number(o.createdAt)<1e12?1000:1):o.createdAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}</td><td>{o.status}</td><td>{o.canCancel&&<button disabled={!!busy} onClick={()=>void cancel(o.id)}>{busy===o.id?'Cancelling…':'Cancel'}</button>}</td></tr>;})}</tbody></table></div>}{!query.data?.orders.length&&<p className="terminal-empty">{history?'No Order History':'No Open Orders'}</p>}{query.data?.nextCursor&&<button className="spot-orders-more" onClick={()=>setCursor(query.data!.nextCursor!)}>Next Page</button>}</>}
+ {!owner?<p className="terminal-empty">Sign in to view your orders.</p>:query.isLoading?<p className="terminal-empty">Loading orders…</p>:query.isError?<p className="terminal-empty">Orders are temporarily unavailable. <button onClick={()=>void query.refetch()}>Retry</button></p>:<>{compact?<div className="spot-order-cards">{query.data?.orders.map((o,i)=>{const info=describe(o),level=levels[i];return <article key={o.id}><header><strong>{info.pair}</strong><span className={info.buying?'terminal-up':'terminal-down'}>{info.buying?'Buy':'Sell'}</span></header><dl><div><dt>Amount</dt><dd>{info.amount}</dd></div><div><dt>Limit Price</dt><dd>{info.price}</dd></div>{level?.usd!=null&&<div><dt>Price in USD</dt><dd>≈ {number(level.usd,true)}</dd></div>}{level?.marketCap!=null&&<div><dt>Target MC</dt><dd>≈ {compactNumber(level.marketCap,true)}</dd></div>}</dl><div className="spot-order-actions"><span>{o.status}</span>{o.canCancel&&<button disabled={!!busy} onClick={()=>void cancel(o.id)}>{busy===o.id?'Cancelling…':'Cancel'}</button>}</div></article>;})}</div>:<div className="spot-orders-scroll"><table><thead><tr><th>Order</th><th>Side</th><th>Amount</th><th>Limit Price</th><th>Created</th><th>Status</th><th/></tr></thead><tbody>{query.data?.orders.map(o=>{const info=describe(o);return <tr key={o.id}><td><a href={chain==='99901'?'https://kyberswap.com/limit/elysium':evm?'https://app.1inch.io/#/'+chain+'/limit-order':'https://jup.ag/limit'} target="_blank" rel="noopener noreferrer">{info.pair} · {o.id.slice(0,7)}…{o.id.slice(-4)}<ArrowUpRight size={11}/></a></td><td className={info.buying?'terminal-up':'terminal-down'}>{info.buying?'Buy':'Sell'}</td><td>{info.amount}</td><td>{info.price}</td><td>{o.createdAt?new Date(/^\d+$/.test(o.createdAt)?Number(o.createdAt)*(Number(o.createdAt)<1e12?1000:1):o.createdAt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}</td><td>{o.status}</td><td>{o.canCancel&&<button disabled={!!busy} onClick={()=>void cancel(o.id)}>{busy===o.id?'Cancelling…':'Cancel'}</button>}</td></tr>;})}</tbody></table></div>}{!query.data?.orders.length&&<p className="terminal-empty">{history?'No Order History':'No Open Orders'}</p>}{query.data?.nextCursor&&<button className="spot-orders-more" onClick={()=>setCursor(query.data!.nextCursor!)}>Next Page</button>}</>}
 
  </section>;
 

@@ -88,5 +88,5 @@ test('Base orders sign for chain 8453 and held or unsupported chains are rejecte
  const m=mock(),service=createLimitService({env,riskCheck:async()=>{},fetcher:async(url,options)=>url.includes('base.org')?Response.json({result:'0x'+(2n**255n).toString(16)}):m.fetcher(url,options)});
  const p=await service.prepare({...input(),chain:'8453',from:'0x4200000000000000000000000000000000000006',to:'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'});
  assert.equal(Number(p.typedData.domain.chainId),8453);
- for(const chain of ['4663','99901'])await assert.rejects(service.prepare({...input(),chain}),/Invalid order wallet/);
+ for(const chain of ['137'])await assert.rejects(service.prepare({...input(),chain}),/Invalid order wallet/);
 });
