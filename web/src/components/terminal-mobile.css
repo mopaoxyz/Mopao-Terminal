@@ -896,6 +896,28 @@ html:has(.tv-terminal-chart[data-expanded="true"]) { overflow: hidden; }
     overflow-wrap: anywhere;
   }
   .spot-workspace .spot-last-price > b { font-size: 9px; }
+  /* Compact header: the price leads, so the chart starts higher. */
+  :root[data-theme] .mopao-app .spot-workspace .spot-trade-header { gap: 2px; padding: 5px 8px !important; }
+  .spot-workspace .spot-asset-description { gap: 0; }
+  .spot-workspace .spot-asset-meta .terminal-socials > a,
+  .spot-workspace .spot-asset-meta .spot-contract-short { min-height: 24px; }
+  :root[data-theme] .mopao-app .spot-workspace .spot-asset-meta .spot-info-trigger { min-height: 24px; }
+  :root[data-theme] .mopao-app .spot-workspace .spot-market-stats { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 0; }
+  :root[data-theme] .mopao-app .spot-workspace .spot-market-stats .spot-last-price { gap: 0; padding: 2px 4px; }
+  .spot-workspace .spot-last-price > span { display: none; }
+  :root[data-theme] .mopao-app .spot-workspace .spot-last-price > strong { font-size: 18px; font-weight: 700; line-height: 1.15; }
+  :root[data-theme] .mopao-app .spot-workspace .spot-market-metrics > div { gap: 0; padding: 2px 4px; }
+  .spot-workspace .spot-market-metrics span { font-size: 10px; }
+  /* Other phone styles load later with more specific selectors, so these three need the weight. */
+  :root[data-theme] body .mopao-app[data-route] .spot-workspace .spot-asset-description { gap: 0 !important; }
+  :root[data-theme] body .mopao-app[data-route] .spot-workspace .spot-asset-meta { min-height: 24px !important; }
+  :root[data-theme] body .mopao-app[data-route] .spot-workspace .spot-asset-meta .terminal-socials > a { min-height: 24px !important; height: 24px; }
+  :root[data-theme] body .mopao-app[data-route] .spot-workspace .spot-market-metrics > div { gap: 0 !important; padding: 2px 4px !important; }
+  /* Keep every link on one row, also for tokens with website, X, Telegram and info. */
+  :root[data-theme] .mopao-app .spot-workspace .spot-asset-meta { flex-wrap: nowrap; gap: 4px; }
+  :root[data-theme] .mopao-app .spot-workspace .spot-asset-meta :is(.terminal-socials, .spot-token-tools) { flex-wrap: nowrap; gap: 2px; }
+  :root[data-theme] .mopao-app .spot-workspace .spot-asset-meta .terminal-socials > a,
+  :root[data-theme] .mopao-app .spot-workspace .spot-asset-meta .spot-info-trigger { min-width: 22px; }
   :root[data-theme] .mopao-app .spot-workspace .spot-market-metrics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -983,6 +1005,16 @@ html:has(.tv-terminal-chart[data-expanded="true"]) { overflow: hidden; }
     border-radius: 7px;
   }
   .terminal-workspace .trade-chart-toolbar .chart-indicators > div { left: auto; right: 0; }
+  :root[data-theme] .mopao-app .spot-workspace .trade-chart-toolbar { gap: 3px 6px; padding: 3px 6px; }
+  .spot-workspace .trade-chart-toolbar :is(button, summary) { min-height: 25px; }
+  /* Selected chart options use the same accent as on desktop, not grey. */
+  :root[data-theme] body .mopao-app[data-route] .spot-workspace .trade-chart-toolbar {
+    --phone-filter-selected: color-mix(in srgb, var(--mp-teal) 12%, transparent);
+    --phone-filter-ink: var(--mp-teal);
+  }
+  :root[data-theme] body .mopao-app[data-route] .spot-workspace .trade-chart-toolbar button[aria-pressed="true"] {
+    border-color: var(--mp-teal) !important;
+  }
 
   :root[data-theme] .mopao-app .terminal-order .trade-sides {
     padding: 2px;

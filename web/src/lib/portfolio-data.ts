@@ -56,9 +56,12 @@ export function usePortfolioBalanceSnapshot(chain: string, wallet?: string) {
 }
 // OKX portfolio (PnL/positions) endpoints are quota-limited (HTTP 402 once exhausted, seen 2026-11-12): poll gently.
 export function usePortfolioSnapshot(chain: string, wallet?: string) {
-  return useQuery({queryKey: ['portfolio', chain, wallet, 'snapshot'], enabled: Boolean(wallet),
+  const full = useQuery({queryKey: ['portfolio', chain, wallet, 'snapshot'], enabled: Boolean(wallet),
     queryFn: ({signal}) => read<PortfolioSnapshot>({chain, wallet: wallet!}, signal),
     staleTime: 30000, refetchInterval: 60000, refetchOnWindowFocus: true, refetchOnMount: 'always', retry: 1});
+  // Balances arrive first; PnL and positions fill in when the full snapshot is ready.
+  const lite = usePortfolioBalanceSnapshot(chain, wallet);
+  return {...full, data: full.data ?? lite.data, isError: full.isError && !lite.data};
 }
 export function usePortfolioHistory(chain: string, wallet: string | undefined, month: Date, supported = true) {
   const begin = new Date(month.getFullYear(), month.getMonth(), 1).getTime();
@@ -111,6 +114,9 @@ export function useAllPortfolio(networks: PortfolioNetwork[], wallets: {evm?: st
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const snaps = useQueries({queries: indexed.map(n => ({queryKey: ['portfolio', n.id, walletFor(n), 'snapshot'], enabled: enabled && Boolean(walletFor(n)),
     queryFn: ({signal}: {signal: AbortSignal}) => read<PortfolioSnapshot>({chain: n.id, wallet: walletFor(n)!}, signal), staleTime: 30000, refetchInterval: 60000, retry: 1}))});
+  // Same keys as the sidebar wallet card: balances show while each network's full snapshot is still loading.
+  const lites = useQueries({queries: indexed.map(n => ({queryKey: ['portfolio', n.id, walletFor(n), 'snapshot-lite'], enabled: enabled && Boolean(walletFor(n)),
+    queryFn: ({signal}: {signal: AbortSignal}) => read<PortfolioSnapshot>({chain: n.id, wallet: walletFor(n)!, lite: '1'}, signal), staleTime: 15000, refetchInterval: 30000, retry: 1}))});
   const natives = useQueries({queries: rpcOnly.map(n => ({queryKey: ['payment-balance', n.id, walletFor(n), 'native'], enabled: enabled && Boolean(walletFor(n)),
     queryFn: async () => { const client = portfolioPublicClient(n.id); if (!client) throw new Error('Network RPC unavailable.'); return String(await client.getBalance({address: walletFor(n) as `0x${string}`})); },
     staleTime: 30000, refetchInterval: 60000, retry: 1}))});
@@ -119,7 +125,7 @@ export function useAllPortfolio(networks: PortfolioNetwork[], wallets: {evm?: st
     queryFn: ({signal}: {signal: AbortSignal}) => read<PortfolioHistory>({chain: n.id, wallet: walletFor(n)!, kind: 'history', begin: String(begin), end: String(end), timeZone}, signal),
     staleTime: 120000, refetchInterval: 300000, retry: 1}))});
 
-  const ok = snaps.map((q, i) => ({q, n: indexed[i]})).filter(x => x.q.data);
+  const ok = snaps.map((q, i) => ({q: {data: q.data ?? lites[i].data}, n: indexed[i]})).filter(x => x.q.data);
   const nativeAssets = natives.flatMap((q, i) => nativeOnlySnapshot(rpcOnly[i], walletFor(rpcOnly[i]), q.data)?.assets ?? []);
   const summaries = ok.map(x => x.q.data!.summary).filter(Boolean) as NonNullable<PortfolioSnapshot['summary']>[];
   const weighted = summaries.filter(s => s.winRate != null && s.tokensTraded > 0);

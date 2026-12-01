@@ -38,6 +38,14 @@ async function cached(key, ttl, load) {
 }
 const object = data => Array.isArray(data) ? data[0] || {} : data || {};
 
+/** Gives up waiting, not working: the caller moves on while `promise` keeps running for the next request. */
+export function within(promise, ms, label) {
+  let timer;
+  return Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(label + ' is still loading.')), ms); })]).finally(() => clearTimeout(timer));
+}
+// PnL history pages can take a minute or more; balances must not wait for them.
+const PNL_WAIT_MS = 4000, PNL_KEEP_MS = 180000;
+
 /** A missing page never becomes a zero balance or a fabricated zero-profit history. */
 async function pages(route, params, field) {
   const rows = [], seen = new Set();
@@ -128,7 +136,7 @@ async function okxSnapshot(chain, wallet, lite) {
     const network = (await portfolioNetworks()).find(n => n.id === chain);
     const results = await Promise.allSettled([
       network.balanceSupported === false ? Promise.reject(new Error('Unsupported balances')) : okxPortfolioRequest('/api/v6/dex/balance/all-token-balances-by-address', {address: wallet, chains: chain}),
-      lite ? Promise.resolve(null) : network.pnlSupported === false ? Promise.reject(new Error('Unsupported PnL')) : pages('/api/v6/dex/market/portfolio/recent-pnl', {chainIndex: chain, walletAddress: wallet}, 'pnlList'),
+      lite ? Promise.resolve(null) : network.pnlSupported === false ? Promise.reject(new Error('Unsupported PnL')) : within(cached(`pnl:${chain}:${wallet}`, PNL_KEEP_MS, () => pages('/api/v6/dex/market/portfolio/recent-pnl', {chainIndex: chain, walletAddress: wallet}, 'pnlList')), PNL_WAIT_MS, 'PnL'),
     ]);
     const [assetResult, positionResult] = results;
     const errors = [];
@@ -212,7 +220,12 @@ export async function okxPortfolioRequest(route, params) {
   if (Date.now() < okxPause.until) throw Object.assign(new Error('Portfolio provider paused.'), {providerCode: 'paused'});
   try { const data = await okxPortfolioCall(route, params); okxPause.backoff = 0; return data; }
   catch (error) {
-    if (error.providerCode && error.providerCode !== '0') { okxPause.backoff = Math.min(okxPause.backoff ? okxPause.backoff * 2 : 60000, 900000); okxPause.until = Date.now() + okxPause.backoff; }
+    if (error.providerCode && error.providerCode !== '0') {
+      // A rate limit clears in seconds; only quota or access errors are worth backing off for minutes.
+      okxPause.backoff = ['429', '50011'].includes(error.providerCode) ? 5000 : Math.min(okxPause.backoff ? okxPause.backoff * 2 : 60000, 900000);
+      okxPause.until = Date.now() + okxPause.backoff;
+      console.warn('[okx]', route.split('/').pop(), 'code', error.providerCode, 'paused', okxPause.backoff / 1000 + 's');
+    }
     throw error;
   }
 }

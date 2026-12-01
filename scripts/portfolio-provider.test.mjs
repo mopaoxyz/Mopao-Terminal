@@ -69,3 +69,11 @@ test('snapshot paginates, sums actual PnL, values all assets, and does not cache
     await assert.rejects(portfolioHistory('56', wallet, 0, 100 * 86400000, 'UTC'));
   } finally {globalThis.fetch = original; if (originalSecret === undefined) delete process.env.OKX_SECRET_KEY; else process.env.OKX_SECRET_KEY = originalSecret;}
 });
+
+test('a slow PnL load is abandoned for this response but keeps running',async()=>{
+ const {within}=await import('./portfolio-provider.mjs');
+ let finished=false;const slow=new Promise(resolve=>setTimeout(()=>{finished=true;resolve('rows');},60));
+ await assert.rejects(within(slow,10,'PnL'),/still loading/);
+ assert.equal(await slow,'rows');assert.equal(finished,true);
+ assert.equal(await within(Promise.resolve('fast'),10,'PnL'),'fast');
+});
