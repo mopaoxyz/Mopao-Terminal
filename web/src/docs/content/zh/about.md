@@ -12,6 +12,7 @@ Mopao 既适合在发射平台上抢早期的交易者，也适合想交易成�
 | --- | --- |
 | [新币（Trenches）](/docs/trenches) | 实时追踪 pump.fun、four.meme、Clanker 等发射平台上的新币，从发行到毕业全程覆盖。 |
 | [现货（Spot）](/docs/spot) | 通过市场规模和卖出检查的成熟交易对，支持市价单和限价单。 |
+| [股票](/docs/stocks) | 代币化股票和 ETF，提供图表、新闻并可选择购买网络。 |
 | [资产（Portfolio）](/docs/portfolio) | 跨网络余额、当前和已平仓持仓、已实现和未实现盈亏。 |
 | [Mopao AI](/docs/mopao-ai) | 询问任意现货代币或市场行情，答案基于实时数据生成。 |
 | [跨链桥（Bridge）](/docs/bridge) | 在你自己的钱包内跨网络转移原生币。 |

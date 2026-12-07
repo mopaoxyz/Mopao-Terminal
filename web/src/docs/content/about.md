@@ -12,6 +12,7 @@ Mopao is built for traders who buy early on launchpads and for traders who want 
 | --- | --- |
 | [Trenches](/docs/trenches) | Live feed of new tokens from launchpads such as pump.fun, four.meme and Clanker, from launch to graduation. |
 | [Spot](/docs/spot) | Established pairs that passed market size and sell checks, with market and limit orders. |
+| [Stocks](/docs/stocks) | Tokenized stocks and ETFs with company news, charts and a choice of network to buy on. |
 | [Portfolio](/docs/portfolio) | Balances across networks, open and closed positions, realized and unrealized PnL. |
 | [Mopao AI](/docs/mopao-ai) | Ask about any Spot token or the market and get an answer built from live data. |
 | [Bridge](/docs/bridge) | Move native coins between networks inside your own wallet. |
