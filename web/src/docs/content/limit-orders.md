@@ -14,7 +14,7 @@ A limit order buys or sells when a token reaches your target. Limit orders are a
 
 The order stays open until it fills, you cancel it, or it expires. Solana orders run on Jupiter and BNB Chain, Base, Ethereum and Robinhood Chain orders on 1inch, and Elysium orders on KyberSwap.
 
-> On Elysium the 0.6% service fee is charged when the order is placed, on top of your amount. It is not refunded if you cancel or the order expires.
+> On Elysium the 0.5% service fee is charged when the order is placed, on top of your amount. It is not refunded if you cancel or the order expires.
 
 ## How to Manage Orders
 

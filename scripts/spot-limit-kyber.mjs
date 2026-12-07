@@ -1,6 +1,7 @@
 // Elysium limit orders on the KyberSwap orderbook (1inch has none there).
-// Kyber sets its own taker fee and receiver, so Mopao's 0.6% is a separate transfer the user's wallet
+// Kyber sets its own taker fee and receiver, so Mopao's 0.5% is a separate transfer the user's wallet
 // sends after the order is accepted. It is not refunded on cancel or expiry; the panel says so.
+import {LIMIT_FEE_BPS} from './spot-limit-order.mjs';
 import {encodeFunctionData,verifyTypedData} from 'viem';
 import {EVM_CHAINS} from '../shared/chains.mjs';
 
@@ -10,7 +11,7 @@ export const KYBER_CONTRACT='0x2c1cd24649c30a3048bd0d58802e601f858e835a';
 const UNWRAPPER='0x37334cd06dfecd2e9b3937a6da17853d637a5b94';
 const NATIVE='0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee';
 const ZERO='0x0000000000000000000000000000000000000000';
-const FEE_BPS=60n;
+const FEE_BPS=BigInt(LIMIT_FEE_BPS);
 const API='https://limit-order.kyberswap.com';
 const abi=[
  {type:'function',name:'approve',inputs:[{name:'spender',type:'address'},{name:'amount',type:'uint256'}],outputs:[{type:'bool'}],stateMutability:'nonpayable'},

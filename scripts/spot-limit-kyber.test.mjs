@@ -28,12 +28,12 @@ function mock(tamper={}){
 }
 const service=m=>createLimitService({env,fetcher:m.fetcher,riskCheck:async()=>{}});
 
-test('Elysium order carries a 0.6% fee transfer to the Mopao receiver and submits the signed order once',async()=>{
+test('Elysium order carries a 0.5% fee transfer to the Mopao receiver and submits the signed order once',async()=>{
  const m=mock(),s=service(m),p=await s.prepare(input());
  assert.equal(p.provider,'KyberSwap');
  assert.deepEqual(p.steps.map(step=>step.label),['Approve Token']);
  const fee=decodeFunctionData({abi:erc20Abi,data:p.feeTransaction.data});
- assert.equal(p.feeTransaction.to,USDC);assert.deepEqual(fee.args,[treasury,6000n]);
+ assert.equal(p.feeTransaction.to,USDC);assert.deepEqual(fee.args,[treasury,5000n]);
  const {EIP712Domain,...signTypes}=p.typedData.types;
  const signature=await maker.signTypedData({...p.typedData,types:signTypes});
  const [a,b]=await Promise.all([s.submit({id:p.id,signature}),s.submit({id:p.id,signature})]);
@@ -43,7 +43,7 @@ test('Elysium order carries a 0.6% fee transfer to the Mopao receiver and submit
 test('Elysium native HYPE wraps first and pays the fee in HYPE',async()=>{
  const p=await service(mock()).prepare({...input(),from:NATIVE,to:USDC,makingAmount:'1000000000000000000'});
  assert.deepEqual(p.steps.map(step=>step.label),['Wrap HYPE','Approve Token']);
- assert.deepEqual(p.feeTransaction,{to:treasury,data:'0x',value:'6000000000000000'});
+ assert.deepEqual(p.feeTransaction,{to:treasury,data:'0x',value:'5000000000000000'});
 });
 
 test('Elysium rejects a provider order that differs from the request',async()=>{

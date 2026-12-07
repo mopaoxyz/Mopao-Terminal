@@ -69,18 +69,18 @@ export function SpotLimitPanel({chain,address,symbol,decimals,market,onBusy,init
 
  async function buildOrder(wallet_:string){
   const amounts=amountsNow();
-  const needed=BigInt(amounts.makingAmount)+(kyber?BigInt(amounts.makingAmount)*60n/10000n:0n);
-  if(balance.data!=null&&needed>BigInt(balance.data))throw Error('Insufficient '+asset.symbol+' balance'+(kyber?' for the order plus the 0.6% fee.':'.'));
+  const needed=BigInt(amounts.makingAmount)+(kyber?BigInt(amounts.makingAmount)*50n/10000n:0n);
+  if(balance.data!=null&&needed>BigInt(balance.data))throw Error('Insufficient '+asset.symbol+' balance'+(kyber?' for the order plus the 0.5% fee.':'.'));
   const data=await limitRequest<Prepared>('prepare',{chain,wallet:wallet_,from:side==='buy'?payment.address:address,to:side==='buy'?address:payment.address,...amounts,expiresAt:Math.floor(Date.now()/1000)+Number(expiry)});
-  if(data.feeBps!==60||data.chain!==chain)throw Error('Order fee verification failed.');
+  if(data.feeBps!==50||data.chain!==chain)throw Error('Order fee verification failed.');
   return data;
  }
 
  async function payPlacementFee(order:Prepared){
   const tx=order.feeTransaction;if(!tx)return;
-  // The server names the receiver; the amount may never exceed 0.6% of this order.
+  // The server names the receiver; the amount may never exceed 0.5% of this order.
   const charged=tx.data==='0x'?BigInt(tx.value):tx.data.startsWith('0xa9059cbb')?BigInt('0x'+tx.data.slice(-64)):null;
-  if(charged==null||charged>BigInt(amountsNow().makingAmount)*60n/10000n)throw Error('Order fee verification failed.');
+  if(charged==null||charged>BigInt(amountsNow().makingAmount)*50n/10000n)throw Error('Order fee verification failed.');
   const hash=await wallet.sendEvm({...tx,value:BigInt(tx.value),chainId:Number(chain)},true);const receipt=await client!.waitForTransactionReceipt({hash});if(receipt.status!=='success')throw Error('Fee transfer reverted.');
  }
 
@@ -129,7 +129,7 @@ export function SpotLimitPanel({chain,address,symbol,decimals,market,onBusy,init
 
  <div className="spot-limit-expiry"><span>Expires In</span><LimitExpiry value={expiry} onChange={setExpiry} disabled={busy}/></div>
 
- {minimumReceive&&kyber&&<p className="spot-limit-fee">Fee 0.6% · non-refundable</p>}{minimumReceive&&!kyber&&<div className="spot-limit-review"><div>Minimum Received <b>{Number(formatUnits(BigInt(minimumReceive),side==='buy'?decimals:payment.decimals)).toLocaleString('en-US',{maximumSignificantDigits:8})} {side==='buy'?symbol:payment.symbol}</b></div><div>Service Fee <b>0.6% on Fill</b></div><details><summary>Order Details<ChevronDown size={12}/></summary><div>Execution <b>{evm?'1inch':'Jupiter Trigger'}</b></div>{targetMode==='mcap'&&<p>Market cap is converted to a fixed token rate when you place the order. USD value can change before it fills.</p>}<p>{evm?'Funds stay in your wallet. Keep the order balance available. Approval, wrapping, and cancellation can require network fees.':'Order funds are held by the Trigger program until execution or cancellation. Network fees and account rent apply.'}</p></details></div>}
+ {minimumReceive&&kyber&&<p className="spot-limit-fee">0.5% fee is charged now and is not refunded if you cancel or the order expires.</p>}{minimumReceive&&!kyber&&<div className="spot-limit-review"><div>Minimum Received <b>{Number(formatUnits(BigInt(minimumReceive),side==='buy'?decimals:payment.decimals)).toLocaleString('en-US',{maximumSignificantDigits:8})} {side==='buy'?symbol:payment.symbol}</b></div><div>Service Fee <b>0.5% on Fill</b></div><details><summary>Order Details<ChevronDown size={12}/></summary><div>Execution <b>{evm?'1inch':'Jupiter Trigger'}</b></div>{targetMode==='mcap'&&<p>Market cap is converted to a fixed token rate when you place the order. USD value can change before it fills.</p>}<p>{evm?'Funds stay in your wallet. Keep the order balance available. Approval, wrapping, and cancellation can require network fees.':'Order funds are held by the Trigger program until execution or cancellation. Network fees and account rent apply.'}</p></details></div>}
 
  {renderAction(<button className="trade-primary" disabled={busy||(!!owner&&(!status.data?.[chain]?.configured||!amount||!price))} onClick={()=>owner?void place():void wallet.login()}>{busy?<><LoaderCircle size={14}/> Placing…</>:!owner?'Sign In to Trade':'Place '+(side==='buy'?'Buy':'Sell')+' Order'}</button>)}
 

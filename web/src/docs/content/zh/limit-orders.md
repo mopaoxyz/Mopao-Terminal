@@ -14,7 +14,7 @@
 
 订单会一直挂单，直到成交、被你取消或到期。Solana 订单通过 Jupiter 执行，BNB Chain、Base、Ethereum 和 Robinhood Chain 订单通过 1inch 执行，Elysium 订单通过 KyberSwap 执行。
 
-> 在 Elysium 上，0.6% 服务费在下单时收取（在订单金额之外）。取消订单或订单过期均不退还。
+> 在 Elysium 上，0.5% 服务费在下单时收取（在订单金额之外）。取消订单或订单过期均不退还。
 
 ## 如何管理订单
 

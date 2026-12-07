@@ -10,7 +10,7 @@ import {limitAmounts,targetLimitRate} from '../web/src/lib/limit-orders.ts';
 
 const maker=privateKeyToAccount(generatePrivateKey()),other=privateKeyToAccount(generatePrivateKey());
 
-const env={ONEINCH_API_KEY:'test-key',MOPAO_LIMIT_FEE_BPS:'60',MOPAO_LIMIT_BSC_RECIPIENT:other.address};
+const env={ONEINCH_API_KEY:'test-key',MOPAO_LIMIT_BSC_RECIPIENT:other.address};
 
 const input=()=>({chain:'56',wallet:maker.address,from:'0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c',to:'0x55d398326f99059fF775485246999027B3197955',makingAmount:'1000000000000000000',takingAmount:'1000000000000000000000',expiresAt:Math.floor(Date.now()/1000)+3600});
 
@@ -18,7 +18,7 @@ const fees={protocolFeeReceiver:'0x90cbe4bdd538d6e9b379bff5fe72c3d67a521de5',ext
 
 function mock(){const writes=[];const fetcher=async(url,options={})=>{if(url.includes('fee-info'))return Response.json(fees);if(url.includes('/order/'))return Response.json({data:{maker:maker.address,makerTraits:'0'}});if(url.includes('/address/'))return Response.json({items:[],meta:{hasMore:true,nextCursor:'next'}});if(url.includes('binance.org')){const i=JSON.parse(options.body);return Response.json({result:i.params[0].data.startsWith('0x70a08231')?'0x0':'0x'+(2n**255n).toString(16)});}writes.push(JSON.parse(options.body));return new Response(null,{status:201});};return {writes,fetcher};}
 
-test('BSC unsigned order, exact signature submission and replay coalescing',async()=>{const m=mock(),service=createLimitService({env,fetcher:m.fetcher,riskCheck:async()=>{}});const p=await service.prepare(input());assert.equal(p.feeBps,60);assert.equal(p.steps.length,0);const signature=await maker.signTypedData(p.typedData);const [a,b]=await Promise.all([service.submit({id:p.id,signature}),service.submit({id:p.id,signature})]);assert.equal(a.orderHash,b.orderHash);assert.equal(m.writes.length,1);assert.ok(m.writes[0].data.extension.length>2);});
+test('BSC unsigned order, exact signature submission and replay coalescing',async()=>{const m=mock(),service=createLimitService({env,fetcher:m.fetcher,riskCheck:async()=>{}});const p=await service.prepare(input());assert.equal(p.feeBps,50);assert.equal(p.steps.length,0);const signature=await maker.signTypedData(p.typedData);const [a,b]=await Promise.all([service.submit({id:p.id,signature}),service.submit({id:p.id,signature})]);assert.equal(a.orderHash,b.orderHash);assert.equal(m.writes.length,1);assert.ok(m.writes[0].data.extension.length>2);});
 
 test('foreign signature, stale review and risk failures cannot submit orders',async()=>{const m=mock();let now=Date.now();const service=createLimitService({env,fetcher:m.fetcher,riskCheck:async()=>{},clock:()=>now});const p=await service.prepare(input());await assert.rejects(service.submit({id:p.id,signature:await other.signTypedData(p.typedData)}),/signer/);now+=241000;await assert.rejects(service.submit({id:p.id,signature:await maker.signTypedData(p.typedData)}),/expired/);assert.equal(m.writes.length,0);const denied=createLimitService({env,fetcher:m.fetcher,riskCheck:async()=>{throw Error('Risk blocked');}});await assert.rejects(denied.prepare(input()),/Risk blocked/);});
 
@@ -58,7 +58,7 @@ function solMock(wrongReceiver=false){
 
 test('Solana Trigger fee uses correct referral, signer and exact reviewed message; submit is idempotent',async()=>{
 
- const m=solMock();const service=createLimitService({env:solEnv,...m,riskCheck:async()=>{}});const p=await service.prepare(solInput());assert.equal(m.posted[0].params.feeBps,'60');assert.ok(m.posted[0].feeAccount);assert.equal(p.feeBps,60);
+ const m=solMock();const service=createLimitService({env:solEnv,...m,riskCheck:async()=>{}});const p=await service.prepare(solInput());assert.equal(m.posted[0].params.feeBps,'50');assert.ok(m.posted[0].feeAccount);assert.equal(p.feeBps,50);
 
  const tampered=VersionedTransaction.deserialize(Buffer.from(p.transaction,'base64'));tampered.message.recentBlockhash=(await Keypair.generate()).publicKey.toBase58();await tampered.sign([solMaker]);await assert.rejects(service.submit({id:p.id,signedTransaction:Buffer.from(tampered.serialize()).toString('base64')}),/differs/);
 

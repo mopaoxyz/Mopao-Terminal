@@ -2,7 +2,7 @@ import {randomUUID,createPublicKey,createHash,verify} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {encodeFunctionData,verifyTypedData} from 'viem';
 import {getLimitOrderContract} from '@1inch/limit-order-sdk';
-import {buildEvmLimitOrder} from './spot-limit-order.mjs';
+import {buildEvmLimitOrder,LIMIT_FEE_BPS} from './spot-limit-order.mjs';
 import {assertMarketTradable} from './market-risk.mjs';
 import {EVM_CHAINS} from '../shared/chains.mjs';
 import {createKyberLimit,KYBER_CHAIN} from './spot-limit-kyber.mjs';
@@ -39,7 +39,7 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
  const kyber=createKyberLimit({env,json,ethCall,store});
  function checkWallet(chain,wallet){if(![...EVM_LIMIT,KYBER_CHAIN,'501'].includes(chain)||!valid(chain,wallet))throw Error('Invalid order wallet');}
  function validate(input){checkWallet(input.chain,input.wallet);if(![input.from,input.to].every(a=>valid(input.chain,a))||input.from===input.to)throw Error('Invalid order assets');for(const amount of[input.makingAmount,input.takingAmount])if(typeof amount!=='string'||!/^\d{1,78}$/.test(amount)||BigInt(amount)<=0n||BigInt(amount)>=2n**256n)throw Error('Invalid order amount');const expiry=Number(input.expiresAt);if(!Number.isSafeInteger(expiry)||expiry<=clock()/1000+30||expiry>clock()/1000+30*86400)throw Error('Invalid order expiry');}
- function status(){return {...Object.fromEntries(EVM_LIMIT.map(chain=>[chain,{configured:Boolean(env.ONEINCH_API_KEY&&env.MOPAO_LIMIT_BSC_RECIPIENT),provider:'1inch'}])),[KYBER_CHAIN]:{configured:kyber.configured(),provider:'KyberSwap'},'501':{configured:Boolean(env.JUPITER_API_KEY&&env.JUPITER_TRIGGER_REFERRAL_ACCOUNT&&env.MOPAO_SOLANA_FEE_RECIPIENT),provider:'Jupiter Trigger'},feeBps:60};}
+ function status(){return {...Object.fromEntries(EVM_LIMIT.map(chain=>[chain,{configured:Boolean(env.ONEINCH_API_KEY&&env.MOPAO_LIMIT_BSC_RECIPIENT),provider:'1inch'}])),[KYBER_CHAIN]:{configured:kyber.configured(),provider:'KyberSwap'},'501':{configured:Boolean(env.JUPITER_API_KEY&&env.JUPITER_TRIGGER_REFERRAL_ACCOUNT&&env.MOPAO_SOLANA_FEE_RECIPIENT),provider:'Jupiter Trigger'},feeBps:LIMIT_FEE_BPS};}
  async function prepare(input){
   validate(input);const {chain,wallet}=input;
   await Promise.all([input.from,input.to].filter(a=>a!==NATIVE).map(a=>riskCheck(chain,a)));
@@ -61,7 +61,7 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
    const order=buildEvmLimitOrder({...input,maker:wallet,makerAsset:from,takerAsset:to,unwrapNative:same(input.to,NATIVE)},feeInfo,env);
    const typedData=order.getTypedData(Number(chain)),hash=order.getOrderHash(Number(chain));
    const id=store({chain,wallet,order,typedData,hash,input});
-   return {id,chain,provider:'1inch',typedData,steps,orderHash:hash,feeBps:60,expiresAt:input.expiresAt,minimumReceive:input.takingAmount};
+   return {id,chain,provider:'1inch',typedData,steps,orderHash:hash,feeBps:LIMIT_FEE_BPS,expiresAt:input.expiresAt,minimumReceive:input.takingAmount};
   }
   const connection=connectionFactory(env.SOLANA_RPC_URL||'https://api.mainnet-beta.solana.com');
   const referral=new PublicKey(env.JUPITER_TRIGGER_REFERRAL_ACCOUNT||''),account=await connection.getAccountInfo(referral,'confirmed');
@@ -76,12 +76,12 @@ export function createLimitService({env=process.env,fetcher=fetch,riskCheck=asse
    const block=await connection.getLatestBlockhash('confirmed');
    const transaction=new VersionedTransaction(new TransactionMessage({payerKey:new PublicKey(wallet),recentBlockhash:block.blockhash,instructions:tx.instructions}).compileToV0Message());
    const encoded=Buffer.from(transaction.serialize()).toString('base64'),id=store({chain,wallet,transaction:encoded,action:'setup'});
-   return {id,chain,provider:'Jupiter Trigger',setup:true,transaction:encoded,feeBps:60};
+   return {id,chain,provider:'Jupiter Trigger',setup:true,transaction:encoded,feeBps:LIMIT_FEE_BPS};
   }
-  const result=await jup('createOrder',{method:'POST',body:JSON.stringify({inputMint:input.from,outputMint:input.to,maker:wallet,payer:wallet,params:{makingAmount:input.makingAmount,takingAmount:input.takingAmount,expiredAt:String(input.expiresAt),feeBps:'60'},computeUnitPrice:'auto',feeAccount:feeAccount.toBase58(),wrapAndUnwrapSol:true})});
+  const result=await jup('createOrder',{method:'POST',body:JSON.stringify({inputMint:input.from,outputMint:input.to,maker:wallet,payer:wallet,params:{makingAmount:input.makingAmount,takingAmount:input.takingAmount,expiredAt:String(input.expiresAt),feeBps:String(LIMIT_FEE_BPS)},computeUnitPrice:'auto',feeAccount:feeAccount.toBase58(),wrapAndUnwrapSol:true})});
   if(!result.transaction||!result.requestId||!result.order)throw Error('Invalid Trigger order response');
   const id=store({chain,wallet,transaction:result.transaction,requestId:result.requestId,orderKey:result.order,action:'create'});
-  return {id,chain,provider:'Jupiter Trigger',transaction:result.transaction,orderHash:result.order,feeBps:60,expiresAt:input.expiresAt,minimumReceive:input.takingAmount};
+  return {id,chain,provider:'Jupiter Trigger',transaction:result.transaction,orderHash:result.order,feeBps:LIMIT_FEE_BPS,expiresAt:input.expiresAt,minimumReceive:input.takingAmount};
  }
  async function submit({id,signature,signedTransaction}){
   const record=prepared.get(id);if(!record||record.expiresAt<=clock())throw Error('Order review expired. Review again');
