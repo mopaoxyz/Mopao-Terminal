@@ -120,6 +120,8 @@ body:has(.dc) { overflow-y: auto; }
 .dc-table td { padding: 10px 16px; color: var(--cr-ink-2); border-bottom: 1px solid #f7e8d4; line-height: 1.5; }
 .dc-table tr:last-child td { border-bottom: 0; }
 .dc-table td:first-child { font-weight: 600; color: var(--cr-ink); white-space: nowrap; }
+/* Long contract addresses and links wrap instead of running off narrow screens. */
+.dc-article code, .dc-article td a, .dc-article p a { overflow-wrap: anywhere; word-break: break-word; }
 
 .dc-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--cr-line); }
 .dc-pager a { display: flex; flex-direction: column; gap: 3px; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--cr-line); background: #fff; transition: border-color .15s, transform .15s; }
