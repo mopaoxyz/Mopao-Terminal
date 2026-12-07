@@ -3,8 +3,8 @@
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production
-# Feed heap for the 1 GB Railway service (see scripts/data-gateway.mjs). Change it with the host's memory size.
-ENV FEED_HEAP_MB=525
+# Feed heap on the Railway Hobby service (525 MB ran out of memory there on 2026-12-03).
+ENV FEED_HEAP_MB=1024
 COPY package.json package-lock.json ./
 RUN npm install --omit=dev --ignore-scripts --no-audit --no-fund
 COPY scripts ./scripts

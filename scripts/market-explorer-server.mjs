@@ -3,6 +3,8 @@ import './api-gate.mjs'; // first: rate-limits DexScreener / GeckoTerminal for e
 import {createServer} from 'node:http';
 import {marketExplorerPage,geckoGet} from './market-explorer.mjs';
 import {spotRouter} from './spot-router.mjs';
+import {stockNews} from './stock-news.mjs';
+import {stockQuotes,startStockQuotes} from './stock-quotes.mjs';
 import {primaryMarketPools} from '../shared/market-assets.mjs';
 import {screenMarketRisks,okxDiscoveryStatus} from './market-okx-discovery.mjs';
 import {limitService} from './spot-limit-service.mjs';
@@ -33,6 +35,14 @@ createServer(async (req, res) => {
     try{const payload=await geckoGet(`/networks/${geckoNetwork(chain)}/new_pools?${new URLSearchParams({include:'base_token,quote_token',page:'1'})}`,60000);res.end(JSON.stringify({chain,observedAt:payload._observedAt||Date.now(),data:payload.data||[],included:payload.included||[]}));}
     catch{res.writeHead(502);res.end('{"error":"New pools unavailable"}');}
     return;
+  }
+  // Stock quotes are fetched and cached here, never by each visitor's browser.
+  if(url.pathname==='/api/markets/stock-quotes'&&req.method==='GET'){
+    const body=await stockQuotes();if(!body){res.writeHead(503);res.end('{"error":"Stock prices are unavailable right now."}');return;}
+    res.setHeader('Cache-Control','public, max-age=20');res.end(JSON.stringify(body));return;
+  }
+  if(url.pathname==='/api/markets/stock-news'&&req.method==='GET'){
+    try{const items=await stockNews(url.searchParams.get('ticker'));if(!items){res.writeHead(404);res.end('{}');return;}res.end(JSON.stringify({items}));}catch{res.writeHead(502);res.end('{"error":"News is unavailable right now."}');}return;
   }
   if(url.pathname==='/api/markets/liquidity'&&req.method==='GET'){
     const chain=url.searchParams.get('chain'),address=url.searchParams.get('address');
@@ -85,4 +95,5 @@ createServer(async (req, res) => {
   catch {res.writeHead(502); res.end('{"error":"Market data temporarily unavailable. Try again shortly."}');}
 }).listen(3104, '127.0.0.1', () => console.log('Mopao Market Explorer ready on 3104'));
 
+startStockQuotes();
 startHomeSignals(async()=>{const results=await Promise.all(TRADE_CHAINS.map(chain=>within(marketExplorerPage(chain,'all',1,''),20000,{chain,pools:[]})));return await screenMarketRisks(primaryMarketPools(results.flatMap(r=>r.pools)),{schedule:true});});

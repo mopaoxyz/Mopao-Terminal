@@ -2,6 +2,7 @@ import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import {okxPortfolioRequest} from './portfolio-provider.mjs';
 import {liquidityReport} from './liquidity-report.mjs';
 import {isEvm,EVM_CHAINS,EVM_NATIVE} from '../shared/chains.mjs';
+import stockRegistry from '../shared/stock-registry.json' with {type:'json'};
 const observations=new Map(),inflight=new Map(),queued=new Set(),queue=[];
 const file='.cache/market-token-risk.json';let restored,working=false;
 let riskRequestQueue=Promise.resolve(),lastRiskRequest=0;
@@ -48,6 +49,7 @@ export function assessMarketRisk(chain,data,advanced){
 }
 function normalized(chain,address){if(isEvm(chain))return address.toLowerCase()===EVM_NATIVE?EVM_CHAINS[chain].wrapped:address.toLowerCase();return address==='11111111111111111111111111111111'?'So11111111111111111111111111111111111111112':address;}
 const key=(chain,address)=>chain+':'+normalized(chain,address);
+const STOCK_TOKENS=new Set(stockRegistry.flatMap(stock=>stock.tokens.map(token=>key(token.chain,token.address))));
 async function restore(){if(!restored)restored=(async()=>{try{for(const[k,v]of JSON.parse(await readFile(file,'utf8')))observations.set(k,v);}catch{/* no cache yet */}})();return restored;}
 let saving=Promise.resolve();
 async function persist(){saving=saving.catch(()=>{}).then(async()=>{await mkdir('.cache',{recursive:true});await writeFile(file+'.tmp',JSON.stringify([...observations]),'utf8');await rename(file+'.tmp',file);});return saving.catch(()=>{});}
@@ -81,6 +83,9 @@ export async function screenMarketRisks(pools,{strict=false,schedule=false}={}){
  return strict?rows.filter(p=>p.riskStatus==='clear'):rows;
 }
 export async function assertMarketTradable(chain,address){
+ // Issuer stock tokens carry freeze and transfer controls by design, which the screening below reads as a scam
+ // signal. Only the exact contracts in the registry skip it; they stay out of the crypto Spot lists.
+ if(STOCK_TOKENS.has(key(chain,address)))return;
  await restore();
  const risk=observations.get(key(chain,address));
  if(risk?.status==='blocked'||risk?.blocked)throw Error('Token failed automated sell/transfer risk checks');

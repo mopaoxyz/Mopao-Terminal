@@ -97,6 +97,7 @@ import {evmHolders, evmHolderList, evmHolderState, setEvmHoldersListener} from '
 import {solanaChainTrades} from './solana-trades.mjs';
 import {graduatedMarket, graduatedState, graduatedLogo, graduatedTime, setGraduatedListener, pairPaid} from './graduated-market.mjs';
 import {tokenPrice} from './price-consensus.mjs';
+import {startStockSparkWarmer} from './stock-spark-warmer.mjs';
 import {securityTags, securityStats, holderList} from './security-fill.mjs';
 import {contractAudit, auditEnabled} from './contract-audit.mjs';
 import {portfolioSnapshot, portfolioHistory, portfolioNetworks, validatePortfolioWallet} from './portfolio-provider.mjs';
@@ -921,4 +922,4 @@ createServer(async(req,res)=>{
   if(!FALLBACK_SOURCES[chain]?.[stage]&&!(stage==='NEW'&&NEW_SOURCES[chain])){res.end(JSON.stringify({items:[],updatedAt:new Date().toISOString(),stale:true}));return;}
   res.writeHead(502);res.end('{"error":"Market feed unavailable. Try again shortly."}');
  }
-}).listen(Number(process.env.MOPAO_FEED_PORT||3102),'127.0.0.1',()=>console.log('Mopao market feed ready')); 
+}).listen(Number(process.env.MOPAO_FEED_PORT||3102),'127.0.0.1',()=>{console.log('Mopao market feed ready');startStockSparkWarmer(Number(process.env.MOPAO_FEED_PORT||3102));}); 

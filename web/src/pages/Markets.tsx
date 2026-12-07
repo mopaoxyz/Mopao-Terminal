@@ -12,6 +12,8 @@ import {usd, pct} from '../lib/format';
 import '../markets.css';
 import './markets-pro.css';
 import {QuickBuyButton, QuickBuySize, useQuickBuy} from '../components/QuickBuy';
+import { StocksBoard } from '../components/StocksBoard';
+import { STOCKS_ENABLED } from '../lib/site';
 import { SpotBridgePanel } from '../components/SpotBridgePanel';
 import {TRADE_CHAINS, CHAIN_META, chainMeta, parseChainList, formatChainList, toggleChainSelection, readSavedChains, saveChains} from '../lib/chains';
 const SAVED_NETWORKS = 'mopao.spot.networks';
@@ -44,14 +46,15 @@ export default function Markets() {useLanguage();
   const quick = useQuickBuy();
   const location=useLocation();
   const requested=urlParams.get('chain');
-  const spotMode=location.pathname==='/bridge'?'bridge':'swap';
+  const spotMode=location.pathname==='/bridge'?'bridge':location.pathname==='/stocks'?'stocks':'swap';
+  const basePath=spotMode==='swap'?'/spot':'/'+spotMode;
   const selected=parseChainList(requested);
   const chainKey=formatChainList(selected)||'all';
   const view:MarketView=views.some(([v])=>v===urlParams.get('view'))?urlParams.get('view') as MarketView:'all';
-  const updateUrl=(key:string,value:string)=>{const next=new URLSearchParams(urlParams);if(value==='all')next.delete(key);else next.set(key,value);navigate({pathname:'/spot',search:next.toString()});};
+  const updateUrl=(key:string,value:string)=>{const next=new URLSearchParams(urlParams);if(value==='all')next.delete(key);else next.set(key,value);navigate({pathname:spotMode==='stocks'?'/stocks':'/spot',search:next.toString()});};
   const setChain=(id:string)=>{const ids=toggleChainSelection(selected,id);saveChains(SAVED_NETWORKS,ids);updateUrl('chain',formatChainList(ids)||'all');};
   const setView=(value:MarketView)=>updateUrl('view',value);
-  useEffect(()=>{const next=new URLSearchParams(urlParams);next.delete('mode');{const canonical=formatChainList(requested===null?readSavedChains(SAVED_NETWORKS):parseChainList(requested));if(canonical)next.set('chain',canonical);else next.delete('chain');}const path=location.pathname==='/bridge'?'/bridge':'/spot';if(location.pathname!==path||next.toString()!==urlParams.toString())navigate({pathname:path,search:next.toString()},{replace:true});},[location.pathname,requested,urlParams,navigate]);
+  useEffect(()=>{const next=new URLSearchParams(urlParams);next.delete('mode');{const canonical=formatChainList(requested===null?readSavedChains(SAVED_NETWORKS):parseChainList(requested));if(canonical)next.set('chain',canonical);else next.delete('chain');}const path=basePath;if(location.pathname!==path||next.toString()!==urlParams.toString())navigate({pathname:path,search:next.toString()},{replace:true});},[location.pathname,requested,urlParams,navigate]);
   const [search, setSearch] = useState(''), [debounced, setDebounced] = useState(''), [pages, setPages] = useState(1);
   const [pair, setPair] = useState<PairFilter>('all'), [liquidity, setLiquidity] = useState<string | null>(null), [volume, setVolume] = useState<string | null>(null), [cap, setCap] = useState('');
   const hotPeriod = 'm5' as const;
@@ -125,12 +128,12 @@ export default function Markets() {useLanguage();
   const open = (pool: MarketPool) => `/trade/spot/${pool.chain}/${encodeURIComponent(pool.base.address)}`;
   const networkButtons = networks.map(network => <button key={network.id} aria-pressed={network.id === 'all' ? !selected.length : selected.includes(network.id)} onClick={() => {setChain(network.id); setPages(1);}}>{network.logo ? <img src={network.logo} alt=""/> : <Layers size={14}/>}{network.id === 'all' ? <span>{t('All')}<span className="phone-chain-all"> {t('Networks')}</span></span> : <span>{t(network.name)}</span>}</button>);
   return <section className="markets-terminal">
-    <div className="markets-panel"><header className="markets-heading"><div className="markets-title"><h1>{spotMode==='bridge'?'Bridge':t("Spot")}</h1>{spotMode==='swap'&&<span className="markets-curated" data-tooltip="Sell traps removed. Stablecoins and wrapped tokens hidden."><ShieldCheck size={13}/>Risk Checked</span>}</div>{spotMode==='swap'&&<><div className="markets-network-tabs phone-chain-grid" aria-label="Market network">{networkButtons}</div>
-      <div className="markets-phone-tools"><QuickBuySize ctx={quick}/></div>
-      <label className="markets-search"><Search size={15}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search markets" aria-label="Search markets"/>{search && <button aria-label="Clear search" onClick={() => setSearch('')}><X size={13}/></button>}</label>
+    <div className="markets-panel"><header className="markets-heading"><div className="markets-title" data-mode={spotMode}>{STOCKS_ENABLED&&spotMode!=='bridge'&&<nav className="markets-mode-switch" aria-label="Market type"><Link to="/spot" aria-current={spotMode==='swap'?'page':undefined}>Crypto</Link><Link to="/stocks" aria-current={spotMode==='stocks'?'page':undefined}>{t("Stocks")}</Link></nav>}<h1>{spotMode==='bridge'?'Bridge':spotMode==='stocks'?t("Stocks"):t("Spot")}</h1>{spotMode==='swap'&&<span className="markets-curated" data-tooltip="Sell traps removed. Stablecoins and wrapped tokens hidden."><ShieldCheck size={13}/>Risk Checked</span>}</div>{spotMode!=='bridge'&&<><div className="markets-network-tabs phone-chain-grid" aria-label="Market network">{networkButtons}</div>
+      {spotMode==='swap'&&<div className="markets-phone-tools"><QuickBuySize ctx={quick}/></div>}
+      <label className="markets-search"><Search size={15}/><input value={search} onChange={event => setSearch(event.target.value)} placeholder={spotMode==='stocks'?"Search stocks":"Search markets"} aria-label={spotMode==='stocks'?"Search stocks":"Search markets"}/>{search && <button aria-label="Clear search" onClick={() => setSearch('')}><X size={13}/></button>}</label>
       </>}
     </header>
-    {spotMode==='bridge'?<SpotBridgePanel/>:<>
+    {spotMode==='bridge'?<SpotBridgePanel/>:spotMode==='stocks'?<StocksBoard chains={selected} search={search}/>:<>
     <div className="markets-toolbar"><div className="markets-view-tabs" role="tablist" aria-label="Market views">{views.filter(([id]) => id !== 'listed' || all.some(pool => pool.listed)).map(([id, label]) => <button role="tab" key={id} aria-selected={view === id} aria-label={t(label)} onClick={() => chooseView(id)}><span className="market-view-wide">{t(label)}</span><span className="market-view-phone">{id==="all"?t("All"):id==="new"?"New":id==="saved"?"Saved":id==="listed"?"Listed":t(label)}</span>{id === 'saved' && <Star size={11}/>}</button>)}</div>
       <details className="markets-filters"><summary><SlidersHorizontal size={14}/><span>Filters</span><ChevronDown size={11}/></summary><div className="markets-filter-popover"><header><strong>Market Filters</strong><button onClick={() => {setLiquidity(null); setVolume(null); setCap(''); setPair('all');}}>Reset</button></header><span className="markets-filter-label">Quote Token</span><div className="markets-quote-options">{(['all', 'native', 'stable', 'other'] as PairFilter[]).map(value => <button key={value} aria-pressed={pair === value} onClick={() => setPair(value)}>{ {all: 'All', native: 'SOL / BNB', stable: 'Stables', other: 'Other'}[value]}</button>)}</div><label>Min Liquidity <span>USD</span><input inputMode="decimal" value={liquidity ?? String(minLiquidity)} onChange={event => setLiquidity(event.target.value)} aria-label="Minimum liquidity"/></label><label>Min Volume 24h <span>USD</span><input inputMode="decimal" value={volume ?? String(minVolume)} onChange={event => setVolume(event.target.value)} aria-label="Minimum daily volume"/></label><label>Min Market Cap <span>USD</span><input inputMode="decimal" placeholder="Any" value={cap} onChange={event => setCap(event.target.value)} aria-label="Minimum market cap"/></label><p>Liquidity and volume filters do not guarantee token safety.</p></div></details>
     </div>
