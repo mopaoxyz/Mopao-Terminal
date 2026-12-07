@@ -80,7 +80,9 @@ async function sourceFeeReserve(quote: Quote, owner: string): Promise<bigint> {
   }));
   const total = fees.reduce((sum, cost) => sum + cost.fee, 0n);
   const minimumBalance = fees.reduce((sum, cost) => sum + cost.minimumBalance, 0n);
-  return (total * 120n + 99n) / 100n + minimumBalance;
+  // The wallet sets its own gas limit and fee cap, which can be about 2.4x this estimate. If value + cap exceeds the
+  // balance the send fails (Elysium reports it as "execution reverted"), so Max keeps 2.5x aside.
+  return (total * 250n + 99n) / 100n + minimumBalance;
 }
 
 export function SpotBridgePanel() {
@@ -141,7 +143,9 @@ export function SpotBridgePanel() {
       const spend = currentBalance - reserve;
       if (spend <= 0n) throw new Error('Insufficient ' + sourceAsset + ' to cover the network fee.');
       setUsingMax(true);
-      setAmount(formatUnits(spend, decimals));
+      // Eight decimals, rounded down, so the amount fits the field.
+      const step = decimals > 8 ? 10n ** BigInt(decimals - 8) : 1n;
+      setAmount(formatUnits(spend / step * step, decimals));
       setTick(t => t + 1);
     } catch (error) {
       setError(error instanceof Error ? friendlySolanaError(error) : 'Could not estimate the network fee. Try Max again.');
@@ -206,12 +210,12 @@ export function SpotBridgePanel() {
     try {
       // The shown quote always matches the inputs (cleared on any change); re-quote only if it is getting old.
       const fresh = shown && age < 12_000 ? shown : await fetchQuote();
-      if (usingMax) {
+      if (usingMax || fresh.txs.some(tx => tx.vm === 'evm')) {
         const [latest, reserve] = await Promise.all([balance.refetch(), sourceFeeReserve(fresh, address)]);
         if (!latest.isSuccess || latest.data === undefined) throw new Error('Could not refresh the source balance.');
         const evmValue = fresh.txs.reduce((sum, tx) => tx.vm === 'evm' ? sum + BigInt(tx.value) : sum, 0n);
         const transferValue = evmValue > amountRaw ? evmValue : amountRaw;
-        if (transferValue + reserve > BigInt(latest.data)) throw new Error('Network fees changed. Tap Max again.');
+        if (transferValue + reserve > BigInt(latest.data)) throw new Error('Keep a little ' + sourceAsset + ' for the network fee. Tap Max.');
       }
       let inTx: string | undefined;
       for (const tx of fresh.txs) {
@@ -225,7 +229,9 @@ export function SpotBridgePanel() {
       setManualAmount(''); setQuote(null);
     } catch (e) {
       const message = e instanceof Error ? friendlySolanaError(e) : 'Bridge was not submitted';
-      setError(/reject|denied|cancel/i.test(message) ? 'Transaction cancelled.' : message);
+      setError(/reject|denied|cancel/i.test(message) ? 'Transaction cancelled.'
+        : /revert|insufficient funds|exceeds the balance/i.test(message) ? 'The network rejected this transfer. Keep more ' + sourceAsset + ' for the fee (tap Max) and try again.'
+        : message.split(/ Request Arguments:| Details:/)[0]);
     } finally { setBusy(''); }
   }
 
