@@ -9,7 +9,6 @@ import { SOCIALS, GatedLink } from "./landing-shared";
 import "./docs.css";
 
 const THEME = "/themes/light";
-const TELEGRAM = SOCIALS.find(s => s.label === "Telegram")?.href ?? "https://t.me/MopaoTerminal";
 
 type Hit = { slug: string; title: string; heading?: string; id?: string };
 
@@ -154,7 +153,8 @@ export default function Docs() {
         <Search onPick={() => setMenu(false)} />
         <button type="button" className="dc-lang" translate="no" aria-label={lang === "zh" ? "Switch to English" : "切换到中文"} onClick={() => setLanguage(lang === "zh" ? "en" : "zh")}>{lang === "zh" ? "EN" : "中文"}</button>
         <nav className="dc-top-links" aria-label="Links">
-          <a href={TELEGRAM} target="_blank" rel="noreferrer">Community</a>
+          <a href="https://x.com/mopaoxyz" target="_blank" rel="noreferrer">Community</a>
+          <a href="https://github.com/mopaoxyz/Mopao-Terminal" target="_blank" rel="noreferrer">GitHub</a>
           <GatedLink to="/trenches" className="dc-btn">Enter App</GatedLink>
         </nav>
       </header>
@@ -175,7 +175,6 @@ export default function Docs() {
           ))}
           <GatedLink to="/trenches" className="dc-btn dc-side-app">Enter App</GatedLink>
           <div className="dc-side-foot">
-            <a href={TELEGRAM} target="_blank" rel="noreferrer">Telegram</a>
             <a href={SOCIALS[0].href} target="_blank" rel="noreferrer">X</a>
           </div>
         </aside>

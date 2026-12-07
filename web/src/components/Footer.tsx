@@ -5,7 +5,6 @@ const env = import.meta.env;
 const links = {
   website: env.VITE_MOPAO_WEBSITE_URL?.trim() || "",
   x: env.VITE_MOPAO_X_URL?.trim() || "",
-  telegram: env.VITE_MOPAO_TELEGRAM_URL?.trim() || "",
   docs: env.VITE_MOPAO_DOCS_URL?.trim() || "",
 };
 
@@ -32,7 +31,6 @@ export function Footer() {
         <h2 id="footer-about" className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-3">About</h2>
         <div className="flex flex-col items-start gap-2">
           <FooterLink label="Website" href={links.website} />
-          <FooterLink label="Telegram" href={links.telegram} />
           <FooterLink label="X" href={links.x} />
         </div>
       </section>

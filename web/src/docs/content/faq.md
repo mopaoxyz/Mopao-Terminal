@@ -46,4 +46,4 @@ Every token you hold on Solana uses a token account that locks a small rent depo
 
 ## Where can I get help?
 
-Join the Mopao community on [Telegram](https://t.me/MopaoTerminal) or follow [@mopaoxyz](https://x.com/mopaoxyz) on X.
+Follow [@mopaoxyz](https://x.com/mopaoxyz) on X.

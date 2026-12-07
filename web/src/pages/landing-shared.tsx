@@ -39,7 +39,7 @@ export const CHAINS: string[] = (TRADE_CHAINS as readonly string[]).filter(id =>
 const env = import.meta.env;
 export const SOCIALS = [
   { label: "X", href: env.VITE_MOPAO_X_URL?.trim() || "https://x.com/mopaoxyz", icon: "/socials/x.svg" },
-  { label: "Telegram", href: env.VITE_MOPAO_TELEGRAM_URL?.trim() || "https://t.me/MopaoTerminal", icon: "/socials/telegram.svg" },
+  { label: "GitHub", href: "https://github.com/mopaoxyz/Mopao-Terminal", icon: "/socials/github.svg" },
 ];
 export const DOCS_URL = env.VITE_MOPAO_DOCS_URL?.trim() || "";
 

@@ -106,4 +106,4 @@ Mopao Terminal 仅面向在所在地依法可使用加密货币服务的人士�
 
 ## 15. 联系方式
 
-如有隐私方面的问题或请求，请通过我们在 [X](https://x.com/mopaoxyz) 和 [Telegram](https://t.me/MopaoTerminal) 上的官方渠道联系 Mopao Terminal 团队。另请参阅我们的[使用条款](/docs/terms)。
+如有隐私方面的问题或请求，请通过我们在 [X](https://x.com/mopaoxyz) 上的官方渠道联系 Mopao Terminal 团队。另请参阅我们的[使用条款](/docs/terms)。

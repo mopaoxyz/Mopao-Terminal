@@ -28,6 +28,26 @@ function useNow(ms = 1000) {
   return now;
 }
 
+/** Paste the official contract here at launch. While empty, the landing shows nothing. */
+const MOPAO_CA: string = '0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096';
+
+/** The official $MOPAO contract: one quiet line under the buttons, copied with a click. */
+function TokenAddress() {
+  const [copied, setCopied] = useState(false);
+  if (!MOPAO_CA) return null;
+  const copy = () => navigator.clipboard.writeText(MOPAO_CA).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); }, () => {});
+  return <button type="button" className="cr-ca" onClick={copy} title={MOPAO_CA} aria-label={`Copy the official $MOPAO contract on Robinhood Chain, ${MOPAO_CA}`}>
+    <img src={CHAIN_META['4663'].logo} alt="" />
+    <b>$MOPAO</b>
+    <code className="cr-ca-full">{MOPAO_CA}</code>
+    <code className="cr-ca-short">{MOPAO_CA.slice(0, 8)}…{MOPAO_CA.slice(-6)}</code>
+    <span aria-live="polite">{copied
+      ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      : <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 5.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.500v6A2.5 2.5 0 0 0 5.500 15" /></svg>}
+      <i>{copied ? 'Copied' : 'Copy'}</i></span>
+  </button>;
+}
+
 /** One freshly launched token from the live feed. */
 function LaunchChip({ token, now }: { token: FeedToken; now: number }) {
   const [broken, setBroken] = useState(false);
@@ -195,6 +215,7 @@ export default function LandingCream() {
               <span>Learn More</span><ArrowIcon />
             </DocsLink>
           </div>
+          <TokenAddress />
           <ProofStats />
         </div>
         <div className="cr-visual">

@@ -40,4 +40,4 @@ Mopao 没有该代币的可靠价格。在获得价格之前，它不会计入�
 
 ## 仍未解决？
 
-请到 [Telegram 社区](https://t.me/MopaoTerminal)提问。
+请在 [X](https://x.com/mopaoxyz) 上向我们提问。

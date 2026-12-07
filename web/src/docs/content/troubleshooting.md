@@ -40,4 +40,4 @@ It is temporarily down. Try again later. Your conversations stay saved on your d
 
 ## Still Stuck?
 
-Ask in the [Telegram community](https://t.me/MopaoTerminal).
+Ask us on [X](https://x.com/mopaoxyz).

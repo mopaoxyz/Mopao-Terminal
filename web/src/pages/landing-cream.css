@@ -444,3 +444,24 @@
 .cr .lp-detail { animation: none; }
 @media (min-width: 1001px) and (max-width: 1500px) { .cr .cr-feature small { white-space: normal; line-height: 1.25; font-size: 12px; } .cr .cr-feature { padding-top: 8px; padding-bottom: 8px; } }
 
+
+.cr-ca { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin-top: 18px; padding: 6px 6px 6px 8px; border: 1px solid var(--cr-line); border-radius: 999px; background: var(--cr-card); color: var(--cr-ink); font: inherit; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.cr-ca:hover { border-color: var(--cr-accent); box-shadow: 0 10px 24px -16px rgba(150, 72, 20, .45); }
+.cr-ca img { width: 22px; height: 22px; border-radius: 50%; }
+.cr-ca b { padding-right: 10px; border-right: 1px solid var(--cr-line); font-size: 13px; font-weight: 800; }
+.cr-ca code { overflow: hidden; color: var(--cr-ink-2); font: 500 12.5px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; white-space: nowrap; text-overflow: ellipsis; }
+.cr-ca-short { display: none; }
+.cr-ca span { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--cr-accent-2); }
+.cr-ca svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cr-ca i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1000px) { .cr-ca { margin-inline: auto; } }
+@media (max-width: 1280px) { .cr-ca-full { display: none; } .cr-ca-short { display: inline; } }
+@media (min-width: 1001px) and (min-height: 680px) { .cr-ca { margin-top: 1.8vh; } }
+/* One block with the buttons: same width as the row above, same soft card look. */
+.cr-ca { width: 346px; height: 50px; margin-top: 12px; padding: 0 8px 0 14px; border-color: transparent; background: rgba(255, 251, 245, .82); box-shadow: 0 14px 30px -20px rgba(150, 72, 20, .5), inset 0 0 0 1px var(--cr-line); }
+.cr-ca b { font-size: 14px; }
+.cr-ca .cr-ca-full { display: none; }
+.cr-ca .cr-ca-short { display: inline; flex: 1; text-align: left; font-size: 13.5px; }
+.cr-ca span { width: 34px; height: 34px; background: linear-gradient(180deg, #ff9a4a, #e0621c); color: #fff; }
+@media (min-width: 1001px) and (min-height: 680px) { .cr-ca { height: clamp(44px, 5.4vh, 52px); margin-top: 1.4vh; } }
+@media (max-width: 760px) { .cr-ca { width: 100%; } }

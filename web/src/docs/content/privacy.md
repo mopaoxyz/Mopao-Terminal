@@ -106,4 +106,4 @@ We may update this Privacy Policy when the platform, our providers or legal requ
 
 ## 15. Contact
 
-For privacy questions or requests, contact the Mopao Terminal team through our official channels on [X](https://x.com/mopaoxyz) and [Telegram](https://t.me/MopaoTerminal). See also our [Terms of Use](/docs/terms).
+For privacy questions or requests, contact the Mopao Terminal team through our official channels on [X](https://x.com/mopaoxyz). See also our [Terms of Use](/docs/terms).

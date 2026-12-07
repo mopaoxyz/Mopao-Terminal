@@ -42,4 +42,4 @@ Mopao 没有该代币的可靠价格。没有价格的代币不会计入你的�
 
 ## 在哪里获得帮助？
 
-加入 Mopao 的 [Telegram](https://t.me/MopaoTerminal) 社区，或在 X 上关注 [@mopaoxyz](https://x.com/mopaoxyz)。
+在 X 上关注 [@mopaoxyz](https://x.com/mopaoxyz)。
