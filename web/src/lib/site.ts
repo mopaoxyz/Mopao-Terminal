@@ -25,3 +25,6 @@ export const docsPath = (slug = "") => (isDocsHost() ? `/${slug}` : slug ? `/doc
 
 /** Landing page link from the current host. */
 export const landingHref = () => (isDocsHost() ? `${LANDING_ORIGIN}/` : isLandingHost() ? "/" : "/welcome");
+
+/** Switch for the Stocks menu, tab and /stocks page. */
+export const STOCKS_ENABLED: boolean = true;

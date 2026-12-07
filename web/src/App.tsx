@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useMopaoWallet } from "./lib/mopao-wallet";
-import { appUrl, isDocsHost, isLandingHost } from "./lib/site";
+import { appUrl, isDocsHost, isLandingHost, STOCKS_ENABLED } from "./lib/site";
 import { Shell } from "./components/Shell";
 import Home from "./pages/Home";
 import Landing from "./pages/LandingCream";
@@ -84,6 +84,7 @@ export default function App() {
         <Route path="trade/spot/:chain/:address" element={<TokenTrade key="spot" mode="spot" />} />
         <Route path="stock" element={<Navigate to="/" replace />} />
         <Route path="spot" element={<Markets />} />
+        <Route path="stocks" element={STOCKS_ENABLED ? <Markets /> : <Navigate to="/spot" replace />} />
         <Route path="bridge" element={<Markets />} />
         <Route path="markets" element={<Markets />} />
         <Route path="robinhood" element={<Navigate to="/spot" replace />} />

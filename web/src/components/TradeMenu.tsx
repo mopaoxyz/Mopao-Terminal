@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
+import { STOCKS_ENABLED } from '../lib/site';
 import { NavLink, useLocation } from "react-router-dom";
-import { ArrowLeftRight, CandlestickChart, ChartNoAxesCombined, ChevronDown } from "lucide-react";
+import { ArrowLeftRight, CandlestickChart, ChartNoAxesCombined, ChevronDown , Landmark} from "lucide-react";
 import './trade-menu.css';
 
 type Variant = "side" | "top" | "bottom" | "mobile";
@@ -9,7 +10,7 @@ export function TradeMenu({ variant, collapsed = false }: { variant: Variant; co
   const details = useRef<HTMLDetailsElement>(null);
   const location = useLocation();
   useEffect(()=>{const close=(e:PointerEvent)=>{if(variant==='side'&&!collapsed)return;if(details.current&&!details.current.contains(e.target as Node))details.current.open=false;};const esc=(e:KeyboardEvent)=>{if(e.key==='Escape'&&details.current)details.current.open=false;};document.addEventListener('pointerdown',close);document.addEventListener('keydown',esc);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',esc);};},[variant,collapsed]);
-  const active = location.pathname === "/spot" || location.pathname === "/bridge" || location.pathname.startsWith("/trade/spot/");
+  const active = location.pathname === "/spot" || location.pathname === "/bridge" || location.pathname === "/stocks" || location.pathname.startsWith("/trade/spot/");
   const inline = variant === 'side' && !collapsed;
   useEffect(()=>{if(details.current)details.current.open=inline&&active;},[inline,active,location.pathname]);
   const closeMenu=()=>{if(details.current&&!inline)details.current.open=false;};
@@ -20,6 +21,7 @@ export function TradeMenu({ variant, collapsed = false }: { variant: Variant; co
     </summary>
     <div className="trade-nav-flyout" role="menu" aria-label="Trade pages">
       <NavLink role="menuitem" to="/spot" onClick={closeMenu}><ChartNoAxesCombined size={14}/>Spot</NavLink>
+      {STOCKS_ENABLED && <NavLink role="menuitem" to="/stocks" onClick={closeMenu}><Landmark size={14}/>Stocks</NavLink>}
       <NavLink role="menuitem" to="/bridge" onClick={closeMenu}><ArrowLeftRight size={14}/>Bridge</NavLink>
     </div>
   </details>;

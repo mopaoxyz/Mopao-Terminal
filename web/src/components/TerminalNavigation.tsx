@@ -14,7 +14,7 @@ const phoneLinks = [
 export function TerminalNavigation() {
   const {t} = useLanguage();
   const {pathname} = useLocation();
-  const phoneSection = pathname.startsWith("/trade/spot/") ? "/spot"
+  const phoneSection = pathname === "/stocks" || pathname.startsWith("/trade/spot/") ? "/spot"
     : pathname.startsWith("/trade/") ? "/trenches" : pathname;
   const renderLink = (item: typeof phoneLinks[number], size: number) => (
     <NavLink key={item.to} to={item.to} end={"end" in item ? item.end : undefined} aria-label={t(item.label)}>

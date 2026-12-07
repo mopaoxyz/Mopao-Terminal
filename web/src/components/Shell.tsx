@@ -3,7 +3,7 @@ import { TradeMenu } from "./TradeMenu";
 import "./terminal-workspace.css";
 import {languages, setLanguage, useLanguage, translate as translateLabel} from "../lib/language";
 import "./terminal-navigation.css";
-import { LayoutGrid, Flame, ChartCandlestick, MessageSquareText, ArrowLeftRight } from "lucide-react";
+import { LayoutGrid, Flame, ChartCandlestick, MessageSquareText, ArrowLeftRight, Landmark } from "lucide-react";
 import "./sidebar-nav.css";
 import "./terminal-mobile.css";
 import { DexPaidAlerts } from "./DexPaidAlerts";
@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { Search, Compass, Wallet, BookOpen, ChartNoAxesCombined, Bell, TriangleAlert, ShieldCheck, Ellipsis, ArrowUpRight, ArrowLeft, Globe, ChevronRight, Check } from "lucide-react";
-import { docsPath } from "../lib/site";
+import { docsPath, STOCKS_ENABLED } from "../lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 import { TradePhoneDialog, usePhoneTradeLayout } from "./TradePhoneDialog";
 import { SidebarWallet } from "./SidebarWallet";
@@ -46,6 +46,7 @@ const SIDE_GROUPS = [
   ] },
   { label: "Trade", items: [
     { to: "/spot", label: "Spot", icon: ChartCandlestick, match: (p: string) => p === "/spot" || p.startsWith("/trade/spot/") },
+    ...(STOCKS_ENABLED ? [{ to: "/stocks", label: "Stocks", icon: Landmark }] : []),
     { to: "/bridge", label: "Bridge", icon: ArrowLeftRight },
   ] },
   { label: "Personal", items: [
@@ -94,7 +95,6 @@ function Logo() {
 
 const mopaoLinks = [
   { label: "Docs", href: docsPath, icon: <BookOpen size={17} aria-hidden="true" /> },
-  { label: "Telegram", href: () => "https://t.me/MopaoTerminal", icon: <img src="/socials/telegram-official.svg" alt="" /> },
   { label: "X", href: () => "https://x.com/mopaoxyz", icon: <img className="community-brand-x" src="/socials/x.svg" alt="" /> },
 ];
 
@@ -353,7 +353,7 @@ export function Shell() {
   // On phones the Analyst takes over the whole screen: no global header, the tab bar becomes the composer.
   const analyst = loc.pathname.startsWith("/analyst");
   return (
-    <div data-portfolio-sidebar={portfolioSidebarOpen?"open":"closed"} data-sidebar={sidebarCollapsed?"collapsed":"expanded"} data-route={loc.pathname} className={clsx("mopao-app mx-auto flex min-h-full w-full max-w-[1440px] flex-col overflow-x-clip px-4 pt-4 sm:px-6 lg:px-8", analyst ? "pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-6" : "pb-[calc(112px+env(safe-area-inset-bottom))] md:pb-8")}>
+    <div data-portfolio-sidebar={portfolioSidebarOpen?"open":"closed"} data-sidebar={sidebarCollapsed?"collapsed":"expanded"} data-route={loc.pathname === "/stocks" ? "/spot" : loc.pathname} className={clsx("mopao-app mx-auto flex min-h-full w-full max-w-[1440px] flex-col overflow-x-clip px-4 pt-4 sm:px-6 lg:px-8", analyst ? "pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-6" : "pb-[calc(112px+env(safe-area-inset-bottom))] md:pb-8")}>
       <Palette open={palette.open} onClose={() => palette.setOpen(false)} />
       <AlertsPanel open={alertsOpen} onClose={() => setAlertsOpen(false)} listings={adminListings} unseenListingAddresses={new Set(unseenListings.map((listing) => listing.tokenAddress.toLowerCase()))} />
       <AlertsWatcher />
@@ -394,7 +394,6 @@ export function Shell() {
             <summary aria-label="Mopao links">Links</summary>
             <div className="mopao-profile-menu">
               <a href={docsPath()} target="_blank" rel="noopener noreferrer"><BookOpen size={15}/> Docs</a>
-              <a href="https://t.me/MopaoTerminal" target="_blank" rel="noopener noreferrer"><img src="/socials/telegram-official.svg" width="15" height="15" alt=""/> Telegram</a>
               <a href="https://x.com/mopaoxyz" target="_blank" rel="noopener noreferrer"><img src="/socials/x.svg" width="15" height="15" alt=""/> X</a>
             </div>
           </details>
