@@ -3,10 +3,11 @@
 // the feed's own candle route, so the answers are already cached when someone opens the page.
 import registry from '../shared/stock-registry.json' with { type: 'json' };
 
-const EVERY = 10 * 60_000;
+const EVERY = 30 * 60_000;
 // A first start waits so the feed has loaded its own data before the warm-up begins.
 const FIRST_DELAY = 90_000;
-const GAP = 2500;
+// Slow on purpose: chart providers allow about 15 calls a minute and an open token page needs them first.
+const GAP = 10_000;
 const MIN_LIQUIDITY = 500;
 // The explorer service already holds every stock quote. Asking the market API again from here got nothing on the
 // hosted server, so no chart was ever warmed there.
@@ -36,7 +37,7 @@ export function startStockSparkWarmer(port) {
     const markets = deepestMarkets((await answer.json()).quotes ?? {});
     for (const { chain, address } of markets.values()) {
       try {
-        const response = await fetch(`${origin}/api/trenches/candles?chain=${chain}&address=${encodeURIComponent(address)}&bar=1H`, { signal: AbortSignal.timeout(20000) });
+        const response = await fetch(`${origin}/api/trenches/candles?chain=${chain}&address=${encodeURIComponent(address)}&bar=1H&warm=1`, { signal: AbortSignal.timeout(20000) });
         await response.arrayBuffer();
         if (response.ok) warmed++;
       } catch { /* the next round tries again */ }

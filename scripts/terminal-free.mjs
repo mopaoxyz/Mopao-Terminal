@@ -95,11 +95,11 @@ export function cachedMinuteCandles(chain,address,seconds) {
 }
 
 /** Candles in the OKX row shape [ms, o, h, l, c, vol, volUsd, '1'], oldest first, or null. */
-export async function freeCandles(chain,address,bar) {
+export async function freeCandles(chain,address,bar,priority = true) {
  const pair = await bestPair(chain,address);
  if (!pair?.pairAddress) return null;
  const [frame,aggregate,seconds] = BARS[bar] || BARS['1m'];
- const body = await cachedGecko(poolCandlePath(chain,address,pair,frame,aggregate),frame === 'minute' ? 15000 : 60000,true);
+ const body = await cachedGecko(poolCandlePath(chain,address,pair,frame,aggregate),frame === 'minute' ? 15000 : 60000,priority);
  return normalizePoolCandles(body,seconds);
 }
 
