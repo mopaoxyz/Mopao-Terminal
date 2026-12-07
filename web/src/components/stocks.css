@@ -1,0 +1,115 @@
+.stocks-board{color:var(--mp-ink);font-variant-numeric:tabular-nums;overflow:auto;max-height:calc(100dvh - 135px);border-top:1px solid var(--mp-line)}
+.stk-wrap{padding:6px 14px 20px}
+.stk-wrap h2{margin:12px 0 8px;font-size:13px;font-weight:650}
+
+.stk-tape{display:flex;align-items:center;gap:14px;margin:10px 0 2px;padding-left:14px;border:1px solid var(--mp-line);border-radius:13px;background:var(--mp-card);overflow:hidden}
+.stk-wrap .stk-tape h2{flex:none;margin:0;font-size:12px;font-weight:700;color:var(--mp-ink);white-space:nowrap}
+.stk-tape-window{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 40px),transparent)}
+.stk-tape-track{display:flex;width:max-content;animation:stk-roll 55s linear infinite}
+.stk-tape-track>div{display:flex}
+.stk-tape:hover .stk-tape-track,.stk-tape:focus-within .stk-tape-track{animation-play-state:paused}
+.stocks-board .stk-tape button{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:0;background:transparent;color:var(--mp-ink);font-size:12.5px;white-space:nowrap;cursor:pointer}
+.stocks-board .stk-tape button:hover strong{color:var(--mp-accent)}
+.stocks-board .stk-tape button:focus-visible{outline:2px solid var(--mp-accent);outline-offset:-2px}
+.stk-tape .stk-logo{width:22px;height:22px;border-radius:7px;font-size:9px}
+.stk-tape strong{font-weight:700}
+.stk-tape .stk-change{font-size:12.5px;font-weight:700}
+@keyframes stk-roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.stk-tape-track{animation:none}.stk-tape-window{overflow-x:auto}.stk-tape-track>div[aria-hidden]{display:none}}
+
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.stocks-board button.stk-tile{display:grid;grid-template-columns:minmax(0,1fr) 64px 78px;align-items:center;gap:10px;width:100%;padding:8px 11px;text-align:left;color:var(--mp-ink);background:var(--mp-card);border:1px solid var(--mp-line);border-radius:13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.stocks-board button.stk-tile:hover{border-color:var(--mp-accent);box-shadow:var(--mp-shadow-hover)}
+.stocks-board button.stk-tile:focus-visible{outline:2px solid var(--mp-accent);outline-offset:2px}
+.stk-tile .stk-spark{height:28px}
+.stk-tile .stk-spark polygon{fill:transparent}
+
+.stk-id{display:flex;align-items:center;gap:11px;min-width:0}
+.stk-id>span:last-child{min-width:0}
+.stk-id strong{display:block;font-size:13.5px;font-weight:700;line-height:1.3;white-space:nowrap}
+.stk-id small{display:block;font-size:11.5px;color:var(--mp-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-logo{flex:none;width:34px;height:34px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#fff;color:#222;font-size:12px;font-weight:700;box-shadow:0 0 0 1px var(--mp-line)}
+.stk-logo img{width:100%;height:100%;object-fit:contain}
+
+.stk-spark{display:block;width:100%;height:40px}
+.stk-spark polyline{fill:none;stroke:var(--mp-ink-3);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.stk-spark polygon{fill:transparent}
+.stk-spark.is-up polyline{stroke:var(--mp-up)}
+.stk-spark.is-up polygon{fill:var(--mp-up-dim)}
+.stk-spark.is-down polyline{stroke:var(--mp-down)}
+.stk-spark.is-down polygon{fill:var(--mp-down-dim)}
+
+.stk-figures{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.stk-figures strong{font-size:14px;font-weight:700;letter-spacing:-.2px;line-height:1}
+.stk-change{font-size:12px;font-weight:650;color:var(--mp-ink-3)}
+.stk-change.is-up{color:var(--mp-up)}
+.stk-change.is-down{color:var(--mp-down)}
+
+.stk-listhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stk-sort{display:flex;gap:2px;margin-top:6px;padding:3px;border-radius:11px;background:var(--mp-surface-2)}
+.stocks-board .stk-sort button{padding:6px 12px;border:0;border-radius:8px;background:transparent;font-size:11.5px;font-weight:600;color:var(--mp-ink-3);cursor:pointer}
+.stocks-board .stk-sort button[aria-pressed=true]{background:var(--mp-card);color:var(--mp-ink)}
+.stk-skeleton{height:54px;border-radius:13px;background:var(--mp-surface-2)}
+.stk-empty{padding:40px 0;text-align:center;font-size:13px;color:var(--mp-ink-3)}
+.stk-note{margin:16px 0 0;max-width:760px;font-size:11px;line-height:1.6;color:var(--mp-ink-3)}
+
+/* Market picker: a drawer on desktop, a bottom sheet on phones. */
+.stk-overlay{position:fixed;inset:0;z-index:1200;display:flex;justify-content:flex-end;background:rgba(25,12,6,.42);animation:stk-fade .15s ease}
+.stk-sheet{display:flex;flex-direction:column;width:min(420px,100%);height:100%;padding:18px 18px 16px;overflow-y:auto;color:var(--mp-ink);background:var(--mp-card);border-left:1px solid var(--mp-line);font-variant-numeric:tabular-nums;animation:stk-in .2s ease}
+.stk-sheet>*{flex:none}
+.stk-sheet>header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stk-sheet .stk-id strong{font-size:16px}
+.stk-sheet button.stk-close{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:var(--mp-surface-2);color:var(--mp-ink-2);cursor:pointer}
+.stk-quote{display:flex;align-items:baseline;gap:10px;margin:16px 0 8px}
+.stk-quote strong{font-size:32px;font-weight:750;letter-spacing:-1px;line-height:1}
+.stk-sheet>.stk-spark{height:74px}
+.stk-range{margin-top:6px;font-size:10.5px;color:var(--mp-ink-3)}
+.stk-markets{margin-top:16px;border:1px solid var(--mp-line);border-radius:14px;overflow:hidden}
+.stk-markets-head,.stk-sheet .stk-markets button{display:grid;grid-template-columns:26px minmax(0,1fr) 62px 74px;align-items:center;column-gap:10px;padding:0 13px}
+.stk-markets-head{padding-block:8px;font-size:10.5px;color:var(--mp-ink-3);background:var(--mp-surface-2)}
+.stk-markets-head span:first-child{grid-column:1/3}
+.stk-markets-head span:nth-child(n+2){text-align:right}
+.stk-sheet .stk-markets button{width:100%;min-height:54px;padding-block:8px;text-align:left;color:var(--mp-ink);background:transparent;border:0;border-top:1px solid var(--mp-line);border-radius:0;cursor:pointer}
+.stk-sheet .stk-markets button:hover{background:var(--mp-surface-2)}
+.stk-sheet .stk-markets button[aria-pressed=true]{background:var(--mp-accent-dim);box-shadow:inset 3px 0 0 var(--mp-accent)}
+.stk-sheet .stk-markets button:focus-visible{outline:2px solid var(--mp-accent);outline-offset:-2px}
+.stk-markets img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.stk-venue-name strong{display:block;font-size:13px;font-weight:650}
+.stk-venue-name small{display:block;font-size:11px;color:var(--mp-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-venue-liquidity{text-align:right;font-size:12px;color:var(--mp-ink-2)}
+.stk-venue-price{text-align:right;font-size:13px;font-weight:700}
+.stk-markets em{grid-column:2/-1;margin-top:3px;font-style:normal;font-size:11px;font-weight:600;color:var(--mp-amber)}
+.stk-sheet>.stk-action{position:sticky;bottom:-16px;margin:auto -18px -16px;padding:14px 18px 16px;background:var(--mp-card)}
+.stk-sheet a.stk-trade{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px;border-radius:13px;background:var(--mp-accent);color:var(--mp-accent-ink);font-size:14px;font-weight:700;text-decoration:none}
+.stk-sheet>.stk-action p{margin:9px 0 0;font-size:10.5px;line-height:1.5;color:var(--mp-ink-3);text-align:center}
+@keyframes stk-fade{from{opacity:0}}
+@keyframes stk-in{from{transform:translateX(28px);opacity:0}}
+@keyframes stk-up{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.stk-overlay,.stk-sheet{animation:none!important}.stocks-board button.stk-tile{transition:none}}
+
+@media (max-width:767px){
+  .stocks-board{max-height:none;overflow:visible}
+  .stk-wrap{padding:2px 10px 18px}
+  .stk-wrap h2{margin:12px 4px 8px}
+  .stk-tape{gap:6px;padding-left:11px;margin-top:8px}
+  .stk-wrap .stk-tape h2{font-size:11px}
+  .stocks-board .stk-tape button{height:38px;padding:0 10px;font-size:12px}
+  .stk-grid{grid-template-columns:1fr;gap:0;border:1px solid var(--mp-line);border-radius:16px;overflow:hidden;background:var(--mp-card)}
+  .stocks-board .stk-grid button.stk-tile{border:0;border-bottom:1px solid var(--mp-line);border-radius:0;background:transparent;box-shadow:none}
+  .stocks-board .stk-grid button.stk-tile:last-of-type{border-bottom:0}
+  .stk-sort{margin-top:4px}
+  .stocks-board .stk-sort button{padding:5px 9px;font-size:11px}
+  .stk-skeleton{height:58px;border-radius:0;border-bottom:1px solid var(--mp-line)}
+  .stk-note{padding:0 4px}
+  .stk-overlay{align-items:flex-end;justify-content:center}
+  .stk-sheet{width:100%;height:auto;max-height:88dvh;border-left:0;border-radius:22px 22px 0 0;animation-name:stk-up;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+
+/* Phones have no sidebar, so Spot and Stocks share one switch where the title was. Desktop uses the sidebar. */
+.markets-mode-switch{display:none}
+@media (max-width:767px){
+  .markets-title:not([data-mode=bridge]) h1{display:none!important}
+  .markets-mode-switch{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--mp-ink) 8%,transparent)}
+  .markets-mode-switch a{padding:7px 18px;border-radius:9px;font-size:14px;font-weight:650;line-height:1.2;color:var(--mp-ink-3);text-decoration:none}
+  .markets-mode-switch a[aria-current=page]{background:#ff6a1a;color:#fff}
+}

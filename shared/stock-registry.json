@@ -1,0 +1,5228 @@
+[
+ {
+  "ticker": "NVDA",
+  "name": "NVIDIA",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+    "issuer": "Robinhood",
+    "symbol": "NVDA"
+   },
+   {
+    "chain": "501",
+    "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "issuer": "xStocks",
+    "symbol": "NVDAx"
+   },
+   {
+    "chain": "1",
+    "address": "0x2D1F7226Bd1F780AF6B9A49DCC0aE00E8Df4bDEE",
+    "issuer": "Ondo",
+    "symbol": "NVDAon"
+   },
+   {
+    "chain": "56",
+    "address": "0xA9eE28C80f960B889dFbd1902055218cBa016F75",
+    "issuer": "Ondo",
+    "symbol": "NVDAon"
+   },
+   {
+    "chain": "501",
+    "address": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+    "issuer": "Ondo",
+    "symbol": "NVDAon"
+   },
+   {
+    "chain": "56",
+    "address": "0x02fca66c1d1afb4e2a7884261eb00f63598a7436",
+    "issuer": "bStocks",
+    "symbol": "NVDAB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb20000000000000000000078ee7ce2fE4908108C",
+    "issuer": "Coinbase",
+    "symbol": "NVDAc"
+   },
+   {
+    "chain": "99901",
+    "address": "0x5CeFf5C7316067b81B537a9aE011d6882f0A558A",
+    "issuer": "EQX",
+    "symbol": "EQNVDA"
+   },
+   {
+    "chain": "501",
+    "address": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+    "issuer": "Backpack",
+    "symbol": "NVDA"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/NVDAx.png"
+ },
+ {
+  "ticker": "MU",
+  "name": "Micron Technology",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xfF080c8ce2E5feadaCa0Da81314Ae59D232d4afD",
+    "issuer": "Robinhood",
+    "symbol": "MU"
+   },
+   {
+    "chain": "501",
+    "address": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav",
+    "issuer": "xStocks",
+    "symbol": "MUx"
+   },
+   {
+    "chain": "1",
+    "address": "0x050362Ab1072Cb2Ce74d74770E22A3203Ad04ee5",
+    "issuer": "Ondo",
+    "symbol": "MUon"
+   },
+   {
+    "chain": "56",
+    "address": "0x8b6ACf6041A81567f012Ff6A4C6D96d5818d74bF",
+    "issuer": "Ondo",
+    "symbol": "MUon"
+   },
+   {
+    "chain": "501",
+    "address": "Fz9edBpaURPPzpKVRR1A8PENYDEgHqwx5D5th28ondo",
+    "issuer": "Ondo",
+    "symbol": "MUon"
+   },
+   {
+    "chain": "56",
+    "address": "0xcdf2f3e0fa43c47a6662a91c9e4a7c5f69762699",
+    "issuer": "bStocks",
+    "symbol": "MUB"
+   },
+   {
+    "chain": "99901",
+    "address": "0x85854E22a602FFF395240d0739D42E51f542018a",
+    "issuer": "EQX",
+    "symbol": "EQMU"
+   },
+   {
+    "chain": "501",
+    "address": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+    "issuer": "Backpack",
+    "symbol": "MU"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MUx.png"
+ },
+ {
+  "ticker": "SPCX",
+  "name": "SpaceX",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa",
+    "issuer": "Robinhood",
+    "symbol": "SPCX"
+   },
+   {
+    "chain": "501",
+    "address": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+    "issuer": "xStocks",
+    "symbol": "SPCXx"
+   },
+   {
+    "chain": "1",
+    "address": "0xc9eef266834730340A55B6CC24621B31BAF55581",
+    "issuer": "Ondo",
+    "symbol": "SPCXon"
+   },
+   {
+    "chain": "56",
+    "address": "0xd0a58BC9D88D3FF48C0294Cb7e45937d0E41A928",
+    "issuer": "Ondo",
+    "symbol": "SPCXon"
+   },
+   {
+    "chain": "501",
+    "address": "wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo",
+    "issuer": "Ondo",
+    "symbol": "SPCXon"
+   },
+   {
+    "chain": "56",
+    "address": "0xbe9d156892e55e7154bcd3cb0fea677f9d3103e1",
+    "issuer": "bStocks",
+    "symbol": "SPCXB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb2000000000000000000007b9fcbd005511aCBd5",
+    "issuer": "Coinbase",
+    "symbol": "SPCXc"
+   },
+   {
+    "chain": "99901",
+    "address": "0x8264c91CedFE6CC078116083d5a3e198c16B1898",
+    "issuer": "EQX",
+    "symbol": "EQSPCX"
+   },
+   {
+    "chain": "501",
+    "address": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+    "issuer": "Backpack",
+    "symbol": "SPCX"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SPCXx.png"
+ },
+ {
+  "ticker": "CRCL",
+  "name": "Circle",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xdF0992E440dD0be65BD8439b609d6D4366bf1CB5",
+    "issuer": "Robinhood",
+    "symbol": "CRCL"
+   },
+   {
+    "chain": "501",
+    "address": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+    "issuer": "xStocks",
+    "symbol": "CRCLx"
+   },
+   {
+    "chain": "1",
+    "address": "0x3632DEa96A953C11dac2f00b4A05a32CD1063fAE",
+    "issuer": "Ondo",
+    "symbol": "CRCLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x992879Cd8ce0c312d98648875B5A8D6D042cbF34",
+    "issuer": "Ondo",
+    "symbol": "CRCLon"
+   },
+   {
+    "chain": "501",
+    "address": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo",
+    "issuer": "Ondo",
+    "symbol": "CRCLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x80f3d493ebce97e343c53d29a137942416b4ffc0",
+    "issuer": "bStocks",
+    "symbol": "CRCLB"
+   },
+   {
+    "chain": "501",
+    "address": "CRCL4kkDNmBCRjfrKJGqSnx7UsboEnjFpTTEvs5KmNmi",
+    "issuer": "Backpack",
+    "symbol": "CRCL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/CRCLx.png"
+ },
+ {
+  "ticker": "BABA",
+  "name": "Alibaba",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xad25Ac6C84D497db898fa1E8387bf6Af3532a1c4",
+    "issuer": "Robinhood",
+    "symbol": "BABA"
+   },
+   {
+    "chain": "501",
+    "address": "XsJBX1kSf58ymLVKFSm2MkbLtsPiVRMWTvkvF7TSiVT",
+    "issuer": "xStocks",
+    "symbol": "BABAx"
+   },
+   {
+    "chain": "1",
+    "address": "0x41765F0FCddC276309195166C7A62AE522FA09ef",
+    "issuer": "Ondo",
+    "symbol": "BABAon"
+   },
+   {
+    "chain": "56",
+    "address": "0xd5964f3fcee8D649995AB88F04b8982539c282D2",
+    "issuer": "Ondo",
+    "symbol": "BABAon"
+   },
+   {
+    "chain": "501",
+    "address": "1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo",
+    "issuer": "Ondo",
+    "symbol": "BABAon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4ef9d3062c7f6eba4aae4990c5036598c6eff4ec",
+    "issuer": "bStocks",
+    "symbol": "BABAB"
+   },
+   {
+    "chain": "501",
+    "address": "BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp",
+    "issuer": "Backpack",
+    "symbol": "BABA"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BABAx.png"
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+    "issuer": "Robinhood",
+    "symbol": "TSLA"
+   },
+   {
+    "chain": "501",
+    "address": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+    "issuer": "xStocks",
+    "symbol": "TSLAx"
+   },
+   {
+    "chain": "1",
+    "address": "0xf6b1117ec07684D3958caD8BEb1b302bfD21103f",
+    "issuer": "Ondo",
+    "symbol": "TSLAon"
+   },
+   {
+    "chain": "56",
+    "address": "0x2494b603319d4D9F9715c9f4496d9E0364B59d93",
+    "issuer": "Ondo",
+    "symbol": "TSLAon"
+   },
+   {
+    "chain": "501",
+    "address": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+    "issuer": "Ondo",
+    "symbol": "TSLAon"
+   },
+   {
+    "chain": "56",
+    "address": "0x5b1910eaad6450e50f816082aa078c41f10c292f",
+    "issuer": "bStocks",
+    "symbol": "TSLAB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb2000000000000000000001e800a7f5189430cD0",
+    "issuer": "Coinbase",
+    "symbol": "TSLAc"
+   },
+   {
+    "chain": "99901",
+    "address": "0x7559191F12413d122493Fe43dE6d0B4544C6579F",
+    "issuer": "EQX",
+    "symbol": "EQTSLA"
+   },
+   {
+    "chain": "501",
+    "address": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+    "issuer": "Backpack",
+    "symbol": "TSLA"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/TSLAx.png"
+ },
+ {
+  "ticker": "QQQ",
+  "name": "Nasdaq 100 ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xD5f3879160bc7c32ebb4dC785F8a4F505888de68",
+    "issuer": "Robinhood",
+    "symbol": "QQQ"
+   },
+   {
+    "chain": "501",
+    "address": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+    "issuer": "xStocks",
+    "symbol": "QQQx"
+   },
+   {
+    "chain": "1",
+    "address": "0x0e397938C1Aa0680954093495B70A9F5e2249aBa",
+    "issuer": "Ondo",
+    "symbol": "QQQon"
+   },
+   {
+    "chain": "56",
+    "address": "0x0cdE6936d305d5B34667fC46425E852efd73559a",
+    "issuer": "Ondo",
+    "symbol": "QQQon"
+   },
+   {
+    "chain": "501",
+    "address": "HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo",
+    "issuer": "Ondo",
+    "symbol": "QQQon"
+   },
+   {
+    "chain": "56",
+    "address": "0x205812cdbed920aff76c6580abd681a46d11efc7",
+    "issuer": "bStocks",
+    "symbol": "QQQB"
+   },
+   {
+    "chain": "99901",
+    "address": "0x6c4a8a4712c8dEB7d14b97A35c6e96d2e83aE1b7",
+    "issuer": "EQX",
+    "symbol": "EQQQQ"
+   },
+   {
+    "chain": "501",
+    "address": "QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9",
+    "issuer": "Backpack",
+    "symbol": "QQQ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/QQQx.png",
+  "etf": true
+ },
+ {
+  "ticker": "SKHY",
+  "name": "SK hynix",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x84CAb63bc87912E71ad199ff14A0bA45de68FeF8",
+    "issuer": "Robinhood",
+    "symbol": "SKHY"
+   },
+   {
+    "chain": "501",
+    "address": "XsnhgGRQwhExfS2bmWzR6EYddKGPRGDEjeJsatkmKqU",
+    "issuer": "xStocks",
+    "symbol": "SKHYx"
+   },
+   {
+    "chain": "1",
+    "address": "0xc0fE36F4FFBDf1B38E192215073590a68f9A2Af7",
+    "issuer": "Ondo",
+    "symbol": "SKHYon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4268F2Bfb23A7496504AA5eD1Ee325248586299F",
+    "issuer": "Ondo",
+    "symbol": "SKHYon"
+   },
+   {
+    "chain": "501",
+    "address": "Huyb2fyDDjSuDKCRWsN9ci2rmcgPo6NFiLbx9ZDondo",
+    "issuer": "Ondo",
+    "symbol": "SKHYon"
+   },
+   {
+    "chain": "56",
+    "address": "0xca750ef65f295bbecd685abf54e82caf297bdb61",
+    "issuer": "bStocks",
+    "symbol": "SKHYB"
+   },
+   {
+    "chain": "501",
+    "address": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+    "issuer": "Backpack",
+    "symbol": "SKHY"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SKHYx.png"
+ },
+ {
+  "ticker": "GOOGL",
+  "name": "Alphabet",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3",
+    "issuer": "Robinhood",
+    "symbol": "GOOGL"
+   },
+   {
+    "chain": "501",
+    "address": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+    "issuer": "xStocks",
+    "symbol": "GOOGLx"
+   },
+   {
+    "chain": "1",
+    "address": "0xbA47214eDd2bb43099611b208f75E4b42FDcfEDc",
+    "issuer": "Ondo",
+    "symbol": "GOOGLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x091FC7778e6932d4009B087B191D1EE3bac5729A",
+    "issuer": "Ondo",
+    "symbol": "GOOGLon"
+   },
+   {
+    "chain": "501",
+    "address": "bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo",
+    "issuer": "Ondo",
+    "symbol": "GOOGLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x3f53de71c126bdabae20f9cd64848d317f6c3238",
+    "issuer": "bStocks",
+    "symbol": "GOOGLB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb2000000000000000000002D0BA3164cc74f58B7",
+    "issuer": "Coinbase",
+    "symbol": "GOOGLc"
+   },
+   {
+    "chain": "501",
+    "address": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5",
+    "issuer": "Backpack",
+    "symbol": "GOOGL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/GOOGLx.png"
+ },
+ {
+  "ticker": "USO",
+  "name": "United States Oil Fund",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xa30FA36Db767ad9eD3f7a60fC79526fB4d56D344",
+    "issuer": "Robinhood",
+    "symbol": "USO"
+   },
+   {
+    "chain": "501",
+    "address": "XsXJBom7kFSxA6hc2ArzUwe6o6zyRU1AdHTfvev1HkG",
+    "issuer": "xStocks",
+    "symbol": "USOx"
+   },
+   {
+    "chain": "1",
+    "address": "0x1F5FC5C3c8B0f15c7e21AF623936ff2B210B6415",
+    "issuer": "Ondo",
+    "symbol": "USOon"
+   },
+   {
+    "chain": "56",
+    "address": "0x94174E3d1335DB402Dd03A092f7Aa7AC2cB32BE4",
+    "issuer": "Ondo",
+    "symbol": "USOon"
+   },
+   {
+    "chain": "501",
+    "address": "rpydAzWdCy85HEmoQkH5PVxYtDYQWjmLxgHHadxondo",
+    "issuer": "Ondo",
+    "symbol": "USOon"
+   },
+   {
+    "chain": "501",
+    "address": "USNv3NkKA27Dh4nsHJDPhW4VoEcTQmjoZyJt2dqdwFu",
+    "issuer": "Backpack",
+    "symbol": "USO"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/USOx.png",
+  "etf": true
+ },
+ {
+  "ticker": "SNDK",
+  "name": "Sandisk",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xB90A19fF0Af67f7779afF50A882A9CfF42446400",
+    "issuer": "Robinhood",
+    "symbol": "SNDK"
+   },
+   {
+    "chain": "501",
+    "address": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
+    "issuer": "xStocks",
+    "symbol": "SNDKx"
+   },
+   {
+    "chain": "1",
+    "address": "0x71E2400CF1Cb83204f33794eD326636A71a9AAfC",
+    "issuer": "Ondo",
+    "symbol": "SNDKon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4Fd67CB8CFEdc718BAc984b5936abE3330d0a2A4",
+    "issuer": "Ondo",
+    "symbol": "SNDKon"
+   },
+   {
+    "chain": "501",
+    "address": "EJmUVvDqAdfH5zEohkdS4234bi3c6iunqEMobjmondo",
+    "issuer": "Ondo",
+    "symbol": "SNDKon"
+   },
+   {
+    "chain": "56",
+    "address": "0x3ee4df61bd4f867e349beae8bfe07bc31b4850fb",
+    "issuer": "bStocks",
+    "symbol": "SNDKB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb200000000000000000000397293Cb8cda9a10c5",
+    "issuer": "Coinbase",
+    "symbol": "SNDKc"
+   },
+   {
+    "chain": "501",
+    "address": "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH",
+    "issuer": "Backpack",
+    "symbol": "SNDK"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SNDKx.png"
+ },
+ {
+  "ticker": "META",
+  "name": "Meta",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35",
+    "issuer": "Robinhood",
+    "symbol": "META"
+   },
+   {
+    "chain": "501",
+    "address": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+    "issuer": "xStocks",
+    "symbol": "METAx"
+   },
+   {
+    "chain": "1",
+    "address": "0x59644165402b611b350645555B50Afb581C71EB2",
+    "issuer": "Ondo",
+    "symbol": "METAon"
+   },
+   {
+    "chain": "56",
+    "address": "0xD7dF5863A3e742F0c767768cDfcb63f09E0422f6",
+    "issuer": "Ondo",
+    "symbol": "METAon"
+   },
+   {
+    "chain": "501",
+    "address": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+    "issuer": "Ondo",
+    "symbol": "METAon"
+   },
+   {
+    "chain": "56",
+    "address": "0x7425889fe94f9d693e8daefe88bcced6acfef4c0",
+    "issuer": "bStocks",
+    "symbol": "METAB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb2000000000000000000008bC8786B856E61707C",
+    "issuer": "Coinbase",
+    "symbol": "METAc"
+   },
+   {
+    "chain": "99901",
+    "address": "0x6a62E27ea23a933990e3B444cC23809314E9991B",
+    "issuer": "EQX",
+    "symbol": "EQMETA"
+   },
+   {
+    "chain": "501",
+    "address": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+    "issuer": "Backpack",
+    "symbol": "META"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/METAx.png"
+ },
+ {
+  "ticker": "HOOD",
+  "name": "Robinhood",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+    "issuer": "xStocks",
+    "symbol": "HOODx"
+   },
+   {
+    "chain": "1",
+    "address": "0x998f02A9E343EF6E3E6f28700d5A20F839fD74E6",
+    "issuer": "Ondo",
+    "symbol": "HOODon"
+   },
+   {
+    "chain": "56",
+    "address": "0x19601179A60f55Ff6636F5D1A8b6671053Bd60a8",
+    "issuer": "Ondo",
+    "symbol": "HOODon"
+   },
+   {
+    "chain": "501",
+    "address": "BVdXGvmgi6A9oAiwWvBvP76fyTqcCNRJMM7zMN6ondo",
+    "issuer": "Ondo",
+    "symbol": "HOODon"
+   },
+   {
+    "chain": "56",
+    "address": "0xa394dcea3fd3847fd793afbfd163e2e3858b7c65",
+    "issuer": "bStocks",
+    "symbol": "HOODB"
+   },
+   {
+    "chain": "501",
+    "address": "HooDYv5RewLRiMLnEVq3VJqdqxhuE6c5eYvqejMC3e9A",
+    "issuer": "Backpack",
+    "symbol": "HOOD"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/HOODx.png"
+ },
+ {
+  "ticker": "COIN",
+  "name": "Coinbase",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x6330D8C3178a418788dF01a47479c0ce7CCF450b",
+    "issuer": "Robinhood",
+    "symbol": "COIN"
+   },
+   {
+    "chain": "501",
+    "address": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+    "issuer": "xStocks",
+    "symbol": "COINx"
+   },
+   {
+    "chain": "1",
+    "address": "0xF042cfa86cf1D598a75Bdb55c3507a1F39f9493b",
+    "issuer": "Ondo",
+    "symbol": "COINon"
+   },
+   {
+    "chain": "56",
+    "address": "0xf8589b526FdD65F7F301c605a6e04F0F1b4B3620",
+    "issuer": "Ondo",
+    "symbol": "COINon"
+   },
+   {
+    "chain": "501",
+    "address": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo",
+    "issuer": "Ondo",
+    "symbol": "COINon"
+   },
+   {
+    "chain": "56",
+    "address": "0x585bde7c54abb5ccd7791f923d6c2187635f3952",
+    "issuer": "bStocks",
+    "symbol": "COINB"
+   },
+   {
+    "chain": "501",
+    "address": "CoiNzDC8qN2NiBy4ExBPHyVRFNq8J3Pvubq4HurSiVNq",
+    "issuer": "Backpack",
+    "symbol": "COIN"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/COINx.png"
+ },
+ {
+  "ticker": "MSTR",
+  "name": "Strategy",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xec262a75e413fAfD0dF80480274532C79D42da09",
+    "issuer": "Robinhood",
+    "symbol": "MSTR"
+   },
+   {
+    "chain": "501",
+    "address": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+    "issuer": "xStocks",
+    "symbol": "MSTRx"
+   },
+   {
+    "chain": "1",
+    "address": "0xCabD955322dfbf94C084929ac5E9Eca3fEB5556F",
+    "issuer": "Ondo",
+    "symbol": "MSTRon"
+   },
+   {
+    "chain": "56",
+    "address": "0x7313EA16493b2f55054Df0131A3A14B043ec8992",
+    "issuer": "Ondo",
+    "symbol": "MSTRon"
+   },
+   {
+    "chain": "501",
+    "address": "FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo",
+    "issuer": "Ondo",
+    "symbol": "MSTRon"
+   },
+   {
+    "chain": "56",
+    "address": "0xe87afb3076aeb0f9b14e368de8145ae6a2826a14",
+    "issuer": "bStocks",
+    "symbol": "MSTRB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb2000000000000000000004884b426556b92883d",
+    "issuer": "Coinbase",
+    "symbol": "MSTRc"
+   },
+   {
+    "chain": "501",
+    "address": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+    "issuer": "Backpack",
+    "symbol": "MSTR"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MSTRx.png"
+ },
+ {
+  "ticker": "ANT",
+  "name": "Anthropic",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xbbB6c29bCc3a1028A2B54310DF73F4F7A3bcB373",
+    "issuer": "Robinhood",
+    "symbol": "ANT"
+   },
+   {
+    "chain": "501",
+    "address": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+    "issuer": "xStocks",
+    "symbol": "ANTx"
+   },
+   {
+    "chain": "1",
+    "address": "0x43a0943893474F246aA58e9921d975aD60Adee59",
+    "issuer": "Ondo",
+    "symbol": "ANTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x343ccbc9f8409f862008b7abebFFf20ECf935C75",
+    "issuer": "Ondo",
+    "symbol": "ANTon"
+   },
+   {
+    "chain": "501",
+    "address": "5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo",
+    "issuer": "Ondo",
+    "symbol": "ANTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
+    "issuer": "bStocks",
+    "symbol": "ANTB"
+   },
+   {
+    "chain": "99901",
+    "address": "0x529F5B123D6782f0A09f59587Bc87D86aDC65652",
+    "issuer": "EQX",
+    "symbol": "EQANT"
+   },
+   {
+    "chain": "501",
+    "address": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+    "issuer": "Backpack",
+    "symbol": "ANT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/ANTx.png"
+ },
+ {
+  "ticker": "SOFI",
+  "name": "SoFi Technologies",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x98E75885157C80992A8D41b696D8c9C6Fb30A926",
+    "issuer": "Robinhood",
+    "symbol": "SOFI"
+   },
+   {
+    "chain": "501",
+    "address": "Xsipo31rLh5EqPMR2cArn6kVPAD83C6rxbmCrT9Wu5u",
+    "issuer": "xStocks",
+    "symbol": "SOFIx"
+   },
+   {
+    "chain": "1",
+    "address": "0x9F2e3EB0160117C56B07652Fe66A08a48B5bD7B5",
+    "issuer": "Ondo",
+    "symbol": "SOFIon"
+   },
+   {
+    "chain": "56",
+    "address": "0x71507068E98049CbA81e9bBc8D901E4a2F4222eB",
+    "issuer": "Ondo",
+    "symbol": "SOFIon"
+   },
+   {
+    "chain": "501",
+    "address": "mqL8yXQpeSvc7NgrAtLLPtRvUiWyLoG5RWLv16iondo",
+    "issuer": "Ondo",
+    "symbol": "SOFIon"
+   },
+   {
+    "chain": "501",
+    "address": "StRuUEQNAzj58atZ6sFu1KdPfJfmFBYvtDHh4QyQQKC",
+    "issuer": "Backpack",
+    "symbol": "SOFI"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SOFIx.png"
+ },
+ {
+  "ticker": "PLTR",
+  "name": "Palantir Technologies",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x894E1EC2D74FFE5AEF8Dc8A9e84686acCB964F2A",
+    "issuer": "Robinhood",
+    "symbol": "PLTR"
+   },
+   {
+    "chain": "501",
+    "address": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+    "issuer": "xStocks",
+    "symbol": "PLTRx"
+   },
+   {
+    "chain": "1",
+    "address": "0x0c666485b02F7A87d21AdD7AEb9F5e64975AA490",
+    "issuer": "Ondo",
+    "symbol": "PLTRon"
+   },
+   {
+    "chain": "56",
+    "address": "0x9351AbD19f42101dD36025E495B98E910b255d78",
+    "issuer": "Ondo",
+    "symbol": "PLTRon"
+   },
+   {
+    "chain": "501",
+    "address": "HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo",
+    "issuer": "Ondo",
+    "symbol": "PLTRon"
+   },
+   {
+    "chain": "56",
+    "address": "0x0ca5d51d0277bd006fd9607d3e560785ebad8222",
+    "issuer": "bStocks",
+    "symbol": "PLTRB"
+   },
+   {
+    "chain": "501",
+    "address": "PLTRu9F7TDWqMePPuRSopGFm2tQbrYtiJsFpHQJjafF",
+    "issuer": "Backpack",
+    "symbol": "PLTR"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/PLTRx.png"
+ },
+ {
+  "ticker": "SPY",
+  "name": "S&P 500 ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+    "issuer": "Robinhood",
+    "symbol": "SPY"
+   },
+   {
+    "chain": "501",
+    "address": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+    "issuer": "xStocks",
+    "symbol": "SPYx"
+   },
+   {
+    "chain": "1",
+    "address": "0xFeDC5f4a6c38211c1338aa411018DFAf26612c08",
+    "issuer": "Ondo",
+    "symbol": "SPYon"
+   },
+   {
+    "chain": "56",
+    "address": "0x6a708EAD771238919D85930b5a0f10454E1C331a",
+    "issuer": "Ondo",
+    "symbol": "SPYon"
+   },
+   {
+    "chain": "501",
+    "address": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
+    "issuer": "Ondo",
+    "symbol": "SPYon"
+   },
+   {
+    "chain": "56",
+    "address": "0x7138b48df7d98d7e3cc221bfe7192d0a178182d8",
+    "issuer": "bStocks",
+    "symbol": "SPYB"
+   },
+   {
+    "chain": "99901",
+    "address": "0xacC8303c19a7D686339304405E0519fC14f90b87",
+    "issuer": "EQX",
+    "symbol": "EQSPY"
+   },
+   {
+    "chain": "501",
+    "address": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+    "issuer": "Backpack",
+    "symbol": "SPY"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SPYx.png",
+  "etf": true
+ },
+ {
+  "ticker": "MCD",
+  "name": "McDonald's",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x2fdaa4604F10F4AE7f66fa48A174bCd25b1ece20",
+    "issuer": "Robinhood",
+    "symbol": "MCD"
+   },
+   {
+    "chain": "501",
+    "address": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
+    "issuer": "xStocks",
+    "symbol": "MCDx"
+   },
+   {
+    "chain": "1",
+    "address": "0x4C82c8cD9a218612DCe60b156B73A36705645e3b",
+    "issuer": "Ondo",
+    "symbol": "MCDon"
+   },
+   {
+    "chain": "56",
+    "address": "0x995ADd4bA29a628A57930a8a185c62cA044eC090",
+    "issuer": "Ondo",
+    "symbol": "MCDon"
+   },
+   {
+    "chain": "501",
+    "address": "EUbJjmDt8JA222M91bVLZs211siZ2jzbFArH9N3ondo",
+    "issuer": "Ondo",
+    "symbol": "MCDon"
+   },
+   {
+    "chain": "501",
+    "address": "MCDs354gYmhEm6RzQHpNAvEEFiN6Z5XAEqRshu4QbeU",
+    "issuer": "Backpack",
+    "symbol": "MCD"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MCDx.png"
+ },
+ {
+  "ticker": "MSFT",
+  "name": "Microsoft",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+    "issuer": "Robinhood",
+    "symbol": "MSFT"
+   },
+   {
+    "chain": "501",
+    "address": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+    "issuer": "xStocks",
+    "symbol": "MSFTx"
+   },
+   {
+    "chain": "1",
+    "address": "0xB812837b81a3a6b81d7CD74CfB19A7f2784555E5",
+    "issuer": "Ondo",
+    "symbol": "MSFTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x6Bfe75D1ad432050eA973C3A3DcD88F02e2444C3",
+    "issuer": "Ondo",
+    "symbol": "MSFTon"
+   },
+   {
+    "chain": "501",
+    "address": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+    "issuer": "Ondo",
+    "symbol": "MSFTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x80106cb3ead06659a5ad19df39d9b4733863b9b0",
+    "issuer": "bStocks",
+    "symbol": "MSFTB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xB200000000000000000000Ab99cFa739E253872B",
+    "issuer": "Coinbase",
+    "symbol": "MSFTc"
+   },
+   {
+    "chain": "99901",
+    "address": "0x05a297057bC92CeA0259D87901a65284E2E32026",
+    "issuer": "EQX",
+    "symbol": "EQMSFT"
+   },
+   {
+    "chain": "501",
+    "address": "MSFThX899B1DddH5jkyMpdArWXzP85VXLYDrbGGcRJM",
+    "issuer": "Backpack",
+    "symbol": "MSFT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MSFTx.png"
+ },
+ {
+  "ticker": "AMZN",
+  "name": "Amazon",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x12f190a9F9d7D37a250758b26824B97CE941bF54",
+    "issuer": "Robinhood",
+    "symbol": "AMZN"
+   },
+   {
+    "chain": "501",
+    "address": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+    "issuer": "xStocks",
+    "symbol": "AMZNx"
+   },
+   {
+    "chain": "1",
+    "address": "0xbb8774FB97436d23d74C1b882E8E9A69322cFD31",
+    "issuer": "Ondo",
+    "symbol": "AMZNon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4553cFe1C09f37f38b12dC509F676964e392F8Fc",
+    "issuer": "Ondo",
+    "symbol": "AMZNon"
+   },
+   {
+    "chain": "501",
+    "address": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+    "issuer": "Ondo",
+    "symbol": "AMZNon"
+   },
+   {
+    "chain": "56",
+    "address": "0x1a4b499833a79a09ad7cf1d42d7dacf71e92eb00",
+    "issuer": "bStocks",
+    "symbol": "AMZNB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb200000000000000000000d9192b6B456483C2E8",
+    "issuer": "Coinbase",
+    "symbol": "AMZNc"
+   },
+   {
+    "chain": "99901",
+    "address": "0xA98485140Bc6d87C74B5fd59D11F086221Cef0bC",
+    "issuer": "EQX",
+    "symbol": "EQAMZN"
+   },
+   {
+    "chain": "501",
+    "address": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+    "issuer": "Backpack",
+    "symbol": "AMZN"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/AMZNx.png"
+ },
+ {
+  "ticker": "AAPL",
+  "name": "Apple",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+    "issuer": "Robinhood",
+    "symbol": "AAPL"
+   },
+   {
+    "chain": "501",
+    "address": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+    "issuer": "xStocks",
+    "symbol": "AAPLx"
+   },
+   {
+    "chain": "1",
+    "address": "0x14c3abF95Cb9C93a8b82C1CdCB76D72Cb87b2d4c",
+    "issuer": "Ondo",
+    "symbol": "AAPLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x390a684EF9cADE28A7AD0DFa61AB1Eb3842618c4",
+    "issuer": "Ondo",
+    "symbol": "AAPLon"
+   },
+   {
+    "chain": "501",
+    "address": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+    "issuer": "Ondo",
+    "symbol": "AAPLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x431a3bee82e2ca41e49895cbece5bb0f76a89b7a",
+    "issuer": "bStocks",
+    "symbol": "AAPLB"
+   },
+   {
+    "chain": "8453",
+    "address": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+    "issuer": "Coinbase",
+    "symbol": "AAPLc"
+   },
+   {
+    "chain": "99901",
+    "address": "0x60F8bf68d4B85CB9079FE68742edAd328d35f004",
+    "issuer": "EQX",
+    "symbol": "EQAAPL"
+   },
+   {
+    "chain": "501",
+    "address": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+    "issuer": "Backpack",
+    "symbol": "AAPL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/AAPLx.png"
+ },
+ {
+  "ticker": "SLV",
+  "name": "Silver ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x411eFb0E7f985935DAec3D4C3ebaEa0d0AD7D89f",
+    "issuer": "Robinhood",
+    "symbol": "SLV"
+   },
+   {
+    "chain": "501",
+    "address": "XsxAd6okt8y1RRK6gNg7iJaqiWNiq5Md5EDf3ZrF2dm",
+    "issuer": "xStocks",
+    "symbol": "SLVx"
+   },
+   {
+    "chain": "1",
+    "address": "0xF3e4872e6a4cF365888D93b6146a2bAA7348F1A4",
+    "issuer": "Ondo",
+    "symbol": "SLVon"
+   },
+   {
+    "chain": "56",
+    "address": "0x8b872732b07be325a8803CDB480D9d20B6f8d11B",
+    "issuer": "Ondo",
+    "symbol": "SLVon"
+   },
+   {
+    "chain": "501",
+    "address": "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo",
+    "issuer": "Ondo",
+    "symbol": "SLVon"
+   },
+   {
+    "chain": "501",
+    "address": "SLV6P4x3wPdstF1eDtBzGAXXHrEGjkcJVqvVxssqSKb",
+    "issuer": "Backpack",
+    "symbol": "SLV"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SLVx.png",
+  "etf": true
+ },
+ {
+  "ticker": "AVGO",
+  "name": "Broadcom",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x156E175DD063a8cE274C50654eF40e0032b3fbcF",
+    "issuer": "Robinhood",
+    "symbol": "AVGO"
+   },
+   {
+    "chain": "501",
+    "address": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+    "issuer": "xStocks",
+    "symbol": "AVGOx"
+   },
+   {
+    "chain": "1",
+    "address": "0x0d54D4279B9E8c54cD8547c2C75A8Ee81A0BcaE8",
+    "issuer": "Ondo",
+    "symbol": "AVGOon"
+   },
+   {
+    "chain": "56",
+    "address": "0x0ED2E3180EDf393e6bf8Db124bD15DDD54dE150A",
+    "issuer": "Ondo",
+    "symbol": "AVGOon"
+   },
+   {
+    "chain": "501",
+    "address": "1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo",
+    "issuer": "Ondo",
+    "symbol": "AVGOon"
+   },
+   {
+    "chain": "56",
+    "address": "0x76682c454467b3a1150ad8b6a92fc5ee2c21d7ed",
+    "issuer": "bStocks",
+    "symbol": "AVGOB"
+   },
+   {
+    "chain": "501",
+    "address": "AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD",
+    "issuer": "Backpack",
+    "symbol": "AVGO"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/AVGOx.png"
+ },
+ {
+  "ticker": "GME",
+  "name": "GameStop",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x1b0E319c6A659F002271B69dB8A7df2F911c153E",
+    "issuer": "Robinhood",
+    "symbol": "GME"
+   },
+   {
+    "chain": "501",
+    "address": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc",
+    "issuer": "xStocks",
+    "symbol": "GMEx"
+   },
+   {
+    "chain": "1",
+    "address": "0x71d24Baeb0A033ec5F90FF65C4210545AF378D97",
+    "issuer": "Ondo",
+    "symbol": "GMEon"
+   },
+   {
+    "chain": "56",
+    "address": "0xdABb9afF4cf02f26D2014e4cA9f94aC6fe6572a3",
+    "issuer": "Ondo",
+    "symbol": "GMEon"
+   },
+   {
+    "chain": "501",
+    "address": "aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo",
+    "issuer": "Ondo",
+    "symbol": "GMEon"
+   },
+   {
+    "chain": "56",
+    "address": "0x46ceefda28dd7207059ed19b0acdc026955bb15c",
+    "issuer": "bStocks",
+    "symbol": "GMEB"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/GMEx.png"
+ },
+ {
+  "ticker": "TTEQ",
+  "name": "T. Rowe Price Technology ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x80E10255A83B257F5A8674D363F547842aa53b8e",
+    "issuer": "Robinhood",
+    "symbol": "TTEQ"
+   }
+  ],
+  "etf": true
+ },
+ {
+  "ticker": "TTWO",
+  "name": "Take-Two Interactive Software",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x5e81213613b6B86EaB4c6c50d718d34359459786",
+    "issuer": "Robinhood",
+    "symbol": "TTWO"
+   },
+   {
+    "chain": "501",
+    "address": "XssvmC28hqLgtT5kf8R8eAv3mejy4XftJ6MXB8QywTa",
+    "issuer": "xStocks",
+    "symbol": "TTWOx"
+   },
+   {
+    "chain": "1",
+    "address": "0x6C190f0b8f7525244C6dcf0363A1241a99509101",
+    "issuer": "Ondo",
+    "symbol": "TTWOon"
+   },
+   {
+    "chain": "56",
+    "address": "0xf095607F8aB6F8f813a1F93F70047ec2f0A8bd85",
+    "issuer": "Ondo",
+    "symbol": "TTWOon"
+   },
+   {
+    "chain": "501",
+    "address": "MM2WKTU2eNP2pwafKAhcPhWXjcPqrNtTodcND4Yondo",
+    "issuer": "Ondo",
+    "symbol": "TTWOon"
+   },
+   {
+    "chain": "56",
+    "address": "0x253905a715d855c99661edc73261134eded405be",
+    "issuer": "bStocks",
+    "symbol": "TTWOB"
+   },
+   {
+    "chain": "501",
+    "address": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+    "issuer": "Backpack",
+    "symbol": "TTWO"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/TTWOx.png"
+ },
+ {
+  "ticker": "TSM",
+  "name": "TSMC",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x58FfE4a942d3885bAa22D7520691F611EF09e7AA",
+    "issuer": "Robinhood",
+    "symbol": "TSM"
+   },
+   {
+    "chain": "501",
+    "address": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV",
+    "issuer": "xStocks",
+    "symbol": "TSMx"
+   },
+   {
+    "chain": "1",
+    "address": "0x3Cafdbfe682aec17d5acE2f97A2f3ab3dCf6a4A9",
+    "issuer": "Ondo",
+    "symbol": "TSMon"
+   },
+   {
+    "chain": "56",
+    "address": "0xC37042A7a4fa510D8884a433762aB87257B91965",
+    "issuer": "Ondo",
+    "symbol": "TSMon"
+   },
+   {
+    "chain": "501",
+    "address": "keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo",
+    "issuer": "Ondo",
+    "symbol": "TSMon"
+   },
+   {
+    "chain": "56",
+    "address": "0xab78b89b5bb00236be0b4b20704cbfa04efc711c",
+    "issuer": "bStocks",
+    "symbol": "TSMB"
+   },
+   {
+    "chain": "501",
+    "address": "TSM2Hiuf7Z9REcwZFQvsBEekBYCYziWBABfFnj6V6gQ",
+    "issuer": "Backpack",
+    "symbol": "TSM"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/TSMx.png"
+ },
+ {
+  "ticker": "SOXL",
+  "name": "Direxion Semiconductor Bull 3X",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsdZDkoMdUb6iKDAKKappuM7C1Q2HmTqC8jNujbfmCu",
+    "issuer": "xStocks",
+    "symbol": "SOXLx"
+   },
+   {
+    "chain": "1",
+    "address": "0xd318bBBE6B6E83F74e7aCAEb5e94C08ddbDb44c0",
+    "issuer": "Ondo",
+    "symbol": "SOXLon"
+   },
+   {
+    "chain": "56",
+    "address": "0xb943c8a0d77b656Daf5244Da060D647Fd9152289",
+    "issuer": "Ondo",
+    "symbol": "SOXLon"
+   },
+   {
+    "chain": "501",
+    "address": "isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo",
+    "issuer": "Ondo",
+    "symbol": "SOXLon"
+   },
+   {
+    "chain": "56",
+    "address": "0xd97d097a89113fa59b76c572e5b2eb647e8eefaf",
+    "issuer": "bStocks",
+    "symbol": "SOXLB"
+   },
+   {
+    "chain": "501",
+    "address": "SoXLRsBe4uEwGPqqXsyaWJe8ecTpf5YMYtFgxwRU88n",
+    "issuer": "Backpack",
+    "symbol": "SOXL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SOXLx.png",
+  "etf": true
+ },
+ {
+  "ticker": "RDDT",
+  "name": "Reddit",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x05b37Fb53A299a1b874A619e1c4C404D52C36F4C",
+    "issuer": "Robinhood",
+    "symbol": "RDDT"
+   },
+   {
+    "chain": "501",
+    "address": "XsXEEJX7WoXfre8ZqYx1M1yXnEwd1Ww3YhvfESA2DzE",
+    "issuer": "xStocks",
+    "symbol": "RDDTx"
+   },
+   {
+    "chain": "1",
+    "address": "0xA9431d354cFAD3c6B76E50f0e73b43D48Be80CD0",
+    "issuer": "Ondo",
+    "symbol": "RDDTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4DA12f47578ef89c76179b760C778E70b668f80b",
+    "issuer": "Ondo",
+    "symbol": "RDDTon"
+   },
+   {
+    "chain": "501",
+    "address": "HXFrTf9v9NdjGUTnx4sojR3Cf92hoBsQFUxKTN7ondo",
+    "issuer": "Ondo",
+    "symbol": "RDDTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x41622a9125a22767df8c1dc79fc17299bac4bd0b",
+    "issuer": "bStocks",
+    "symbol": "RDDTB"
+   },
+   {
+    "chain": "501",
+    "address": "RDDTGbhHwVXfyCvQMXzzowKjf5qrYBZAnehoXW83ooh",
+    "issuer": "Backpack",
+    "symbol": "RDDT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/RDDTx.png"
+ },
+ {
+  "ticker": "INTC",
+  "name": "Intel",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xc72b96e0E48ecd4DC75E1e45396e26300BC39681",
+    "issuer": "Robinhood",
+    "symbol": "INTC"
+   },
+   {
+    "chain": "501",
+    "address": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+    "issuer": "xStocks",
+    "symbol": "INTCx"
+   },
+   {
+    "chain": "1",
+    "address": "0xFdA09936DbD717368De0835bA441d9E62069d36f",
+    "issuer": "Ondo",
+    "symbol": "INTCon"
+   },
+   {
+    "chain": "56",
+    "address": "0xA528CaaA2f96090e379d43F90834C75dF54D6E74",
+    "issuer": "Ondo",
+    "symbol": "INTCon"
+   },
+   {
+    "chain": "501",
+    "address": "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo",
+    "issuer": "Ondo",
+    "symbol": "INTCon"
+   },
+   {
+    "chain": "56",
+    "address": "0xe614e2fc6c787035ff51f452e8e826bfd32d5283",
+    "issuer": "bStocks",
+    "symbol": "INTCB"
+   },
+   {
+    "chain": "501",
+    "address": "iNTCy1qTsUEZQe3DSocLz1ZXXai34Gdw8THQh5rxFaF",
+    "issuer": "Backpack",
+    "symbol": "INTC"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/INTCx.png"
+ },
+ {
+  "ticker": "EWJ",
+  "name": "iShares MSCI Japan ETF",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsaXKP7GaPDA3bLwtuFoZ2oGsaukfeS1v2U1xUeqwrp",
+    "issuer": "xStocks",
+    "symbol": "EWJx"
+   },
+   {
+    "chain": "1",
+    "address": "0x625Fb557cAD6D4638dae420626F3F08A485b43a8",
+    "issuer": "Ondo",
+    "symbol": "EWJon"
+   },
+   {
+    "chain": "56",
+    "address": "0x82715299f3f132FB85f3De1F7e8fAfd3d79f3eB5",
+    "issuer": "Ondo",
+    "symbol": "EWJon"
+   },
+   {
+    "chain": "501",
+    "address": "C6c7VcxuUYcV5YTsky5HM4PUmfwHTwsDD5DNwwPondo",
+    "issuer": "Ondo",
+    "symbol": "EWJon"
+   },
+   {
+    "chain": "56",
+    "address": "0x26e32dab9f844d7256db4195b3a43750272a51e9",
+    "issuer": "bStocks",
+    "symbol": "EWJB"
+   },
+   {
+    "chain": "501",
+    "address": "EWJQvQmWqKUpanexdCGEnNvy8PWnnEMQmSj9rbeGzGPs",
+    "issuer": "Backpack",
+    "symbol": "EWJ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/EWJx.png",
+  "etf": true
+ },
+ {
+  "ticker": "BMNR",
+  "name": "BitMine Immersion Technologies",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x9a7842EDed60b0FE1e03eEc342C82A397c821eD0",
+    "issuer": "Robinhood",
+    "symbol": "BMNR"
+   },
+   {
+    "chain": "501",
+    "address": "XsrBCwaH8c46xiqXBChzobgufRKxQxAWUWbndgBNzFn",
+    "issuer": "xStocks",
+    "symbol": "BMNRx"
+   },
+   {
+    "chain": "1",
+    "address": "0x33483A58079B4225b10E57958cA28Ad7b9cdbaF7",
+    "issuer": "Ondo",
+    "symbol": "BMNRon"
+   },
+   {
+    "chain": "56",
+    "address": "0x52AD57a7eA642E99a892AfC79E937B383f1B59E9",
+    "issuer": "Ondo",
+    "symbol": "BMNRon"
+   },
+   {
+    "chain": "501",
+    "address": "MYXqkDYbzr7vjXAz2BapR4AiYRXzoikGirrLoRzondo",
+    "issuer": "Ondo",
+    "symbol": "BMNRon"
+   },
+   {
+    "chain": "56",
+    "address": "0x3548da95a9effe481e8604664d75e95821e557f5",
+    "issuer": "bStocks",
+    "symbol": "BMNRB"
+   },
+   {
+    "chain": "501",
+    "address": "BMNRzxhtA7NyWGRiRnLkuvmrDkZt7FFEkYP3t2Zi41Zh",
+    "issuer": "Backpack",
+    "symbol": "BMNR"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BMNRx.png"
+ },
+ {
+  "ticker": "STRC",
+  "name": "Strategy Preferred",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
+    "issuer": "xStocks",
+    "symbol": "STRCx"
+   },
+   {
+    "chain": "1",
+    "address": "0xECABE1Ff8a9e1dC55899cf58dac8497ecE5Ae84c",
+    "issuer": "Ondo",
+    "symbol": "STRCon"
+   },
+   {
+    "chain": "56",
+    "address": "0x71E9dc9DEbc18650BD2342B93623B88C2aD00c89",
+    "issuer": "Ondo",
+    "symbol": "STRCon"
+   },
+   {
+    "chain": "501",
+    "address": "y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo",
+    "issuer": "Ondo",
+    "symbol": "STRCon"
+   },
+   {
+    "chain": "501",
+    "address": "STRCfnmWSabEJzhJdT1zNYv1Aub82Zf1JqeyzCHCsPT",
+    "issuer": "Backpack",
+    "symbol": "STRC"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/STRCx.png"
+ },
+ {
+  "ticker": "FXI",
+  "name": "iShares China Large-Cap ETF",
+  "tokens": [
+   {
+    "chain": "1",
+    "address": "0x2dD57b497c777D9825A5902114BE81dF98eDE958",
+    "issuer": "Ondo",
+    "symbol": "FXIon"
+   },
+   {
+    "chain": "56",
+    "address": "0x9b8E987e6fEc8Cf1380C4dcA7071e2C7853AEEA1",
+    "issuer": "Ondo",
+    "symbol": "FXIon"
+   },
+   {
+    "chain": "501",
+    "address": "CeFbGYXDmkyfo1TXXzzZ512mtnCCewNohu6V15vondo",
+    "issuer": "Ondo",
+    "symbol": "FXIon"
+   },
+   {
+    "chain": "501",
+    "address": "FXPQNY3tBtS6Fqi7xu8j3STWh3fA8EJ3c43VTpJdG7dZ",
+    "issuer": "Backpack",
+    "symbol": "FXI"
+   }
+  ],
+  "etf": true
+ },
+ {
+  "ticker": "DELL",
+  "name": "Dell",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x941AE714EC6D8130c7B75d67160Ca08f1e7d11Dd",
+    "issuer": "Robinhood",
+    "symbol": "DELL"
+   },
+   {
+    "chain": "501",
+    "address": "Xsu7Tc5J2fVUE4H5vYAiSr34cvLJeCsYPMjAYnayQn6",
+    "issuer": "xStocks",
+    "symbol": "DELLx"
+   },
+   {
+    "chain": "1",
+    "address": "0xeE9f43476C5b7292b114bA1b280A42A8746792d4",
+    "issuer": "Ondo",
+    "symbol": "DELLon"
+   },
+   {
+    "chain": "56",
+    "address": "0xf26518958935654878De15BE7bC79A26971583Ba",
+    "issuer": "Ondo",
+    "symbol": "DELLon"
+   },
+   {
+    "chain": "501",
+    "address": "cFDP5SsUBeKrV1RkKHdaofHBSfRW8cBd7DiaPTSLAon",
+    "issuer": "Ondo",
+    "symbol": "DELLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x0e7a51966c66648999d506e1372efdea1b78cb0b",
+    "issuer": "bStocks",
+    "symbol": "DELLB"
+   },
+   {
+    "chain": "501",
+    "address": "DELL2aRKQz7DMq5DrKLtkn47ZCnbxXPZXrSGbkmd13wy",
+    "issuer": "Backpack",
+    "symbol": "DELL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/DELLx.png"
+ },
+ {
+  "ticker": "AMD",
+  "name": "AMD",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x86923f96303D656E4aa86D9d42D1e57ad2023fdC",
+    "issuer": "Robinhood",
+    "symbol": "AMD"
+   },
+   {
+    "chain": "501",
+    "address": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+    "issuer": "xStocks",
+    "symbol": "AMDx"
+   },
+   {
+    "chain": "1",
+    "address": "0x0C1f3412A44Ff99E40bF14e06e5Ea321aE7B3938",
+    "issuer": "Ondo",
+    "symbol": "AMDon"
+   },
+   {
+    "chain": "56",
+    "address": "0x9f16E46c73b43BDB70861247d537bEE4eA18F639",
+    "issuer": "Ondo",
+    "symbol": "AMDon"
+   },
+   {
+    "chain": "501",
+    "address": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+    "issuer": "Ondo",
+    "symbol": "AMDon"
+   },
+   {
+    "chain": "56",
+    "address": "0x75fd4cf6f8392e41e70391d60c90c0d5211603a1",
+    "issuer": "bStocks",
+    "symbol": "AMDB"
+   },
+   {
+    "chain": "501",
+    "address": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES",
+    "issuer": "Backpack",
+    "symbol": "AMD"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/AMDx.png"
+ },
+ {
+  "ticker": "EWT",
+  "name": "iShares MSCI Taiwan Capped ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x1c690498150252222C275A5CEd69d3A6b1f52D5E",
+    "issuer": "Robinhood",
+    "symbol": "EWT"
+   },
+   {
+    "chain": "501",
+    "address": "XsM8hCeX916xAiVLCeFwxmVpTNYq14rjM8h8Ha2UiTe",
+    "issuer": "xStocks",
+    "symbol": "EWTx"
+   },
+   {
+    "chain": "56",
+    "address": "0x24824404bb9577697d11a07a5d88341191de6578",
+    "issuer": "bStocks",
+    "symbol": "EWTB"
+   },
+   {
+    "chain": "501",
+    "address": "EWT3HJsdofKQ67v3YyL9Z7M37LRtXnhuB1b5N5CTRahj",
+    "issuer": "Backpack",
+    "symbol": "EWT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/EWTx.png",
+  "etf": true
+ },
+ {
+  "ticker": "BNC",
+  "name": "BNC",
+  "tokens": [
+   {
+    "chain": "56",
+    "address": "0x4902c5ebc598265ed2212b559b042de8a5eeec3f",
+    "issuer": "bStocks",
+    "symbol": "BNCB"
+   }
+  ]
+ },
+ {
+  "ticker": "SGOV",
+  "name": "iShares 0-3 Month Treasury Bond",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x92FD66527192E3e61d4DDd13322Aa222DE86F9B5",
+    "issuer": "Robinhood",
+    "symbol": "SGOV"
+   },
+   {
+    "chain": "501",
+    "address": "XsYD72ntjj7ZwoFDZCDmN2gamTcLpnywqvG7PQN5vCN",
+    "issuer": "xStocks",
+    "symbol": "SGOVx"
+   },
+   {
+    "chain": "1",
+    "address": "0x8DE5D49725550f7b318b2fa0F1B1f118E98E8d0f",
+    "issuer": "Ondo",
+    "symbol": "SGOVon"
+   },
+   {
+    "chain": "56",
+    "address": "0xC008C5F579EC1450F20099c39F587547e27C7523",
+    "issuer": "Ondo",
+    "symbol": "SGOVon"
+   },
+   {
+    "chain": "501",
+    "address": "HjrN6ChZK2QRL6hMXayjGPLFvxhgjwKEy135VRjondo",
+    "issuer": "Ondo",
+    "symbol": "SGOVon"
+   },
+   {
+    "chain": "501",
+    "address": "SGdhbWCK8UsE8DV3caknkQ7Lskkk5XmEsxVssHautPZ",
+    "issuer": "Backpack",
+    "symbol": "SGOV"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SGOVx.png",
+  "etf": true
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x822CC93fFD030293E9842c30BBD678F530701867",
+    "issuer": "Robinhood",
+    "symbol": "BE"
+   },
+   {
+    "chain": "501",
+    "address": "XsmGSEqT6VXpVis3aVBDxaNwPgHNXbkjkVUCncsLkNB",
+    "issuer": "xStocks",
+    "symbol": "BEx"
+   },
+   {
+    "chain": "1",
+    "address": "0x92e04b1fCC2b16347820241D226853Cf01C9eBAB",
+    "issuer": "Ondo",
+    "symbol": "BEon"
+   },
+   {
+    "chain": "56",
+    "address": "0x17D03aE104a9D12E9E5794Efb109B817Dd7f3404",
+    "issuer": "Ondo",
+    "symbol": "BEon"
+   },
+   {
+    "chain": "501",
+    "address": "bBMTGF7atoCizHMT3KCeqJzqR2gXFSUXr53AEDgondo",
+    "issuer": "Ondo",
+    "symbol": "BEon"
+   },
+   {
+    "chain": "56",
+    "address": "0x5519de00f5388c17d886b97cb5d2d43a812a82bc",
+    "issuer": "bStocks",
+    "symbol": "BEB"
+   },
+   {
+    "chain": "501",
+    "address": "BEBVfXZ8uCxRBuunEbW9wcq9r7W9ySNo14oJBJkDgpZx",
+    "issuer": "Backpack",
+    "symbol": "BE"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BEx.png"
+ },
+ {
+  "ticker": "AMC",
+  "name": "AMC Entertainment",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x05a3d1Cd21d0C88145E82600E62e7E496e0F222B",
+    "issuer": "Robinhood",
+    "symbol": "AMC"
+   },
+   {
+    "chain": "501",
+    "address": "XsEkwEYVKnvqVF3sxsimXVEEB17jdT9pVA6SP3NBEYe",
+    "issuer": "xStocks",
+    "symbol": "AMCx"
+   },
+   {
+    "chain": "1",
+    "address": "0x592643a667633bCa51cb2387c98b6dE6CE549a45",
+    "issuer": "Ondo",
+    "symbol": "AMCon"
+   },
+   {
+    "chain": "56",
+    "address": "0x1D7B5e06fDBe4fd33f5C64C081E32b5D539751d0",
+    "issuer": "Ondo",
+    "symbol": "AMCon"
+   },
+   {
+    "chain": "501",
+    "address": "C9xNaNujcF1a5fidWAAFReFYqhLRVbyk4yPyGqzondo",
+    "issuer": "Ondo",
+    "symbol": "AMCon"
+   },
+   {
+    "chain": "56",
+    "address": "0x96e7d606e229448ef817a7f35fd7394c3e15d00c",
+    "issuer": "bStocks",
+    "symbol": "AMCB"
+   },
+   {
+    "chain": "501",
+    "address": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc",
+    "issuer": "Backpack",
+    "symbol": "AMC"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/AMCx.png"
+ },
+ {
+  "ticker": "COST",
+  "name": "Costco",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x4EA005168D7F09a7A0Ba9D1DEf21a479950E44C2",
+    "issuer": "Robinhood",
+    "symbol": "COST"
+   },
+   {
+    "chain": "501",
+    "address": "XsiRaD8qZm1P3KViowDYFS8rZ8BYT2g7ZEeyztthRye",
+    "issuer": "xStocks",
+    "symbol": "COSTx"
+   },
+   {
+    "chain": "1",
+    "address": "0x0c8276E4FeC072cf7854Be69c70F7773D1610857",
+    "issuer": "Ondo",
+    "symbol": "COSTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x34375f826fD3dD4E15F883d4F4786bB45eb705ac",
+    "issuer": "Ondo",
+    "symbol": "COSTon"
+   },
+   {
+    "chain": "501",
+    "address": "6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo",
+    "issuer": "Ondo",
+    "symbol": "COSTon"
+   },
+   {
+    "chain": "501",
+    "address": "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
+    "issuer": "Backpack",
+    "symbol": "COST"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/COSTx.png"
+ },
+ {
+  "ticker": "NFLX",
+  "name": "Netflix",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xE0444EF8BF4eD74f74FD73686e2ddF4C1c5591E8",
+    "issuer": "Robinhood",
+    "symbol": "NFLX"
+   },
+   {
+    "chain": "501",
+    "address": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+    "issuer": "xStocks",
+    "symbol": "NFLXx"
+   },
+   {
+    "chain": "1",
+    "address": "0x032deC3372F25C41EA8054B4987a7c4832CDB338",
+    "issuer": "Ondo",
+    "symbol": "NFLXon"
+   },
+   {
+    "chain": "56",
+    "address": "0x7048F5227b032326cC8DBC53cF3FdDD947a2c757",
+    "issuer": "Ondo",
+    "symbol": "NFLXon"
+   },
+   {
+    "chain": "501",
+    "address": "g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo",
+    "issuer": "Ondo",
+    "symbol": "NFLXon"
+   },
+   {
+    "chain": "56",
+    "address": "0xd6829ea836b6fa224d099d40e54b31262f874631",
+    "issuer": "bStocks",
+    "symbol": "NFLXB"
+   },
+   {
+    "chain": "501",
+    "address": "NFLX7qV57zuVxCoHy3s1jiGZyALraLNwttbxdvmYJLJ",
+    "issuer": "Backpack",
+    "symbol": "NFLX"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/NFLXx.png"
+ },
+ {
+  "ticker": "DRAM",
+  "name": "Storage ETF",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsESMQjWyDczCfiJ3QDjZEiaKwp1uXYp3TMZ6viuLcm",
+    "issuer": "xStocks",
+    "symbol": "DRAMx"
+   },
+   {
+    "chain": "1",
+    "address": "0xdB5a8f5B4C17f2Ee2e7192A150687E48eB3C415d",
+    "issuer": "Ondo",
+    "symbol": "DRAMon"
+   },
+   {
+    "chain": "56",
+    "address": "0x087b5761b161429013d41eA54cd2fb6022A21564",
+    "issuer": "Ondo",
+    "symbol": "DRAMon"
+   },
+   {
+    "chain": "501",
+    "address": "oXeD5ZesXfJQ3mxtuZdMaccUsWrE8r1SnpYRP2Bondo",
+    "issuer": "Ondo",
+    "symbol": "DRAMon"
+   },
+   {
+    "chain": "56",
+    "address": "0x93862d63fd9fd488b1328e9b47717d75e994a84b",
+    "issuer": "bStocks",
+    "symbol": "DRAMB"
+   },
+   {
+    "chain": "501",
+    "address": "DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw",
+    "issuer": "Backpack",
+    "symbol": "DRAM"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/DRAMx.png",
+  "etf": true
+ },
+ {
+  "ticker": "HIMS",
+  "name": "Hims & Hers Health",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xCceE82fE024c36fA15E1005edE3E9e4787e23D09",
+    "issuer": "Robinhood",
+    "symbol": "HIMS"
+   },
+   {
+    "chain": "501",
+    "address": "XsprHSJzwz3qmHcEf7j7WcUk6hMUL4sPLuAdWaSY1oh",
+    "issuer": "xStocks",
+    "symbol": "HIMSx"
+   },
+   {
+    "chain": "1",
+    "address": "0xCa468554e5C0423Ee858fe3942c9568C51FcAa79",
+    "issuer": "Ondo",
+    "symbol": "HIMSon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4693f6F5EF257381a28afd0673e64d8b32d5C6aD",
+    "issuer": "Ondo",
+    "symbol": "HIMSon"
+   },
+   {
+    "chain": "501",
+    "address": "bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo",
+    "issuer": "Ondo",
+    "symbol": "HIMSon"
+   },
+   {
+    "chain": "56",
+    "address": "0xee6f4bcc88c2c8583d5a65c7d0c877b464100711",
+    "issuer": "bStocks",
+    "symbol": "HIMSB"
+   },
+   {
+    "chain": "501",
+    "address": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx",
+    "issuer": "Backpack",
+    "symbol": "HIMS"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/HIMSx.png"
+ },
+ {
+  "ticker": "EWY",
+  "name": "iShares MSCI South Korea fund",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x7f0aBeF0C07280F82c6a08ead09dEd6BAE2C13Fc",
+    "issuer": "Robinhood",
+    "symbol": "EWY"
+   },
+   {
+    "chain": "501",
+    "address": "XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo",
+    "issuer": "xStocks",
+    "symbol": "EWYx"
+   },
+   {
+    "chain": "1",
+    "address": "0xbd660e96D45e7C175512d1ed0cCc119Cb980b81a",
+    "issuer": "Ondo",
+    "symbol": "EWYon"
+   },
+   {
+    "chain": "56",
+    "address": "0x12B7aDC48416A103F63E7e6210f62C81dfB91fD0",
+    "issuer": "Ondo",
+    "symbol": "EWYon"
+   },
+   {
+    "chain": "501",
+    "address": "C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo",
+    "issuer": "Ondo",
+    "symbol": "EWYon"
+   },
+   {
+    "chain": "56",
+    "address": "0xbe82f76637dba2c114c41df856c2c51e522e2cb8",
+    "issuer": "bStocks",
+    "symbol": "EWYB"
+   },
+   {
+    "chain": "501",
+    "address": "EWY4owSJYMpwN33qGDu5gGxpkQkpMJu8ZUsQJaNZG5dv",
+    "issuer": "Backpack",
+    "symbol": "EWY"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/EWYx.png",
+  "etf": true
+ },
+ {
+  "ticker": "GLD",
+  "name": "Gold ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xC9a981FEE1F9DEc688bb123ccDeCc63D0deBFC4e",
+    "issuer": "Robinhood",
+    "symbol": "GLD"
+   },
+   {
+    "chain": "501",
+    "address": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+    "issuer": "xStocks",
+    "symbol": "GLDx"
+   },
+   {
+    "chain": "1",
+    "address": "0x423d42E505e64f99b6e277EB7ED324Cc5606f139",
+    "issuer": "Ondo",
+    "symbol": "GLDon"
+   },
+   {
+    "chain": "56",
+    "address": "0xfA9A1e901085e269F6d428F79cD5252d8b919344",
+    "issuer": "Ondo",
+    "symbol": "GLDon"
+   },
+   {
+    "chain": "501",
+    "address": "hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo",
+    "issuer": "Ondo",
+    "symbol": "GLDon"
+   },
+   {
+    "chain": "501",
+    "address": "GLDYTiasihdm4kjLCC8PFpjboMSj1UhJ8acmbtjC9DK5",
+    "issuer": "Backpack",
+    "symbol": "GLD"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/GLDx.png",
+  "etf": true
+ },
+ {
+  "ticker": "TQQQ",
+  "name": "TQQQ",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsjQP3iMAaQ3kQScQKthQpx9ALRbjKAjQtHg6TFomoc",
+    "issuer": "xStocks",
+    "symbol": "TQQQx"
+   },
+   {
+    "chain": "1",
+    "address": "0xA45CD7AC9865b9539166eBaf2Abc362DF4736580",
+    "issuer": "Ondo",
+    "symbol": "TQQQon"
+   },
+   {
+    "chain": "56",
+    "address": "0xE42CFb20e00912409b77a602b5BDCFf3C7ACc5f4",
+    "issuer": "Ondo",
+    "symbol": "TQQQon"
+   },
+   {
+    "chain": "501",
+    "address": "14W1itEkV7k1W819mLSknFTaMmkCtPokbF2tRkPUondo",
+    "issuer": "Ondo",
+    "symbol": "TQQQon"
+   },
+   {
+    "chain": "56",
+    "address": "0x462b5f13b7c7748279358962925c5de83bb9e598",
+    "issuer": "bStocks",
+    "symbol": "TQQQB"
+   },
+   {
+    "chain": "501",
+    "address": "TQQQ1wNmXcwz21YK1mVBU3h8dPZ8LFi6DkEVskYxhgr",
+    "issuer": "Backpack",
+    "symbol": "TQQQ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/TQQQx.png",
+  "etf": true
+ },
+ {
+  "ticker": "CHAD",
+  "name": "DeFi Development Preferred",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xsg8azkTEAmBz4Qbs8iYYhgRkLKSqNo85vcJL68aLMH",
+    "issuer": "xStocks",
+    "symbol": "CHADx"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/CHADx.png"
+ },
+ {
+  "ticker": "CRWV",
+  "name": "CoreWeave",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x5f10A1C971B69e47e059e1dC91901B59b3fB49C3",
+    "issuer": "Robinhood",
+    "symbol": "CRWV"
+   },
+   {
+    "chain": "501",
+    "address": "Xs3trfdPXSZuxBJsgau6HRfu8SdrCirkwHpPNgSpJz9",
+    "issuer": "xStocks",
+    "symbol": "CRWVx"
+   },
+   {
+    "chain": "1",
+    "address": "0x66908813cd7676269494B2c6F6DBAB8B4f9E95df",
+    "issuer": "Ondo",
+    "symbol": "CRWVon"
+   },
+   {
+    "chain": "56",
+    "address": "0x76E39171Cb665a35981e744e2CEB7012F76caEAc",
+    "issuer": "Ondo",
+    "symbol": "CRWVon"
+   },
+   {
+    "chain": "501",
+    "address": "BfPGpgNyxe6rjAru1EJarjSBAcCABuMF5L32v7nondo",
+    "issuer": "Ondo",
+    "symbol": "CRWVon"
+   },
+   {
+    "chain": "56",
+    "address": "0x33e7317e17838fee56b10fe8d0b9ca6ca3090c95",
+    "issuer": "bStocks",
+    "symbol": "CRWVB"
+   },
+   {
+    "chain": "501",
+    "address": "CRWVJeR2yEZuDUKYfGuKCHvLz8ywn4LGvovHfy5WiFmi",
+    "issuer": "Backpack",
+    "symbol": "CRWV"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/CRWVx.png"
+ },
+ {
+  "ticker": "MRNA",
+  "name": "Moderna",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x43B07D15cE533bEc5476d70C22a78a1B2B662155",
+    "issuer": "Robinhood",
+    "symbol": "MRNA"
+   },
+   {
+    "chain": "501",
+    "address": "XsViHjyRbiSBskjizb1gszGTmZqtAH8TuqwJ7sB5AcP",
+    "issuer": "xStocks",
+    "symbol": "MRNAx"
+   },
+   {
+    "chain": "1",
+    "address": "0xA2C1c0b4683A871187d4565Eb63abF9aef5947ee",
+    "issuer": "Ondo",
+    "symbol": "MRNAon"
+   },
+   {
+    "chain": "56",
+    "address": "0x01486675Da0764eE780EA7cB65C33062E9b2d28c",
+    "issuer": "Ondo",
+    "symbol": "MRNAon"
+   },
+   {
+    "chain": "501",
+    "address": "14VP7DvCAdBCc5XGNZkPt6zhtPzJrWWS64Koxtxyondo",
+    "issuer": "Ondo",
+    "symbol": "MRNAon"
+   },
+   {
+    "chain": "56",
+    "address": "0x5fd86da9b05abe396fe9d02a4a213a7c00556503",
+    "issuer": "bStocks",
+    "symbol": "MRNAB"
+   },
+   {
+    "chain": "501",
+    "address": "MRNAzXzhNcaEXJPibHEn8cd4vyekCDiivTyEwswLUCT",
+    "issuer": "Backpack",
+    "symbol": "MRNA"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MRNAx.png"
+ },
+ {
+  "ticker": "NBIS",
+  "name": "Nebius Group",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x9D9c6684F596F66a64C030B93A886D51Fd4D7931",
+    "issuer": "Robinhood",
+    "symbol": "NBIS"
+   },
+   {
+    "chain": "501",
+    "address": "Xsii5eERa2sKFyTHQqdYxpxL5xoUSLVurzHeqBEMBho",
+    "issuer": "xStocks",
+    "symbol": "NBISx"
+   },
+   {
+    "chain": "1",
+    "address": "0xE4babaa960bA7D37860f3fe00D7b95D3868e8EDc",
+    "issuer": "Ondo",
+    "symbol": "NBISon"
+   },
+   {
+    "chain": "56",
+    "address": "0xee268780473E7a0e47baC41547C6E01512555A16",
+    "issuer": "Ondo",
+    "symbol": "NBISon"
+   },
+   {
+    "chain": "501",
+    "address": "DiRshqNDE68bWbGdLHm1GwQ76MvWQG3af6w1NdQondo",
+    "issuer": "Ondo",
+    "symbol": "NBISon"
+   },
+   {
+    "chain": "56",
+    "address": "0xe256bc2a4f5297f8ba6f043f180a46300ecbcbb1",
+    "issuer": "bStocks",
+    "symbol": "NBISB"
+   },
+   {
+    "chain": "501",
+    "address": "NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG",
+    "issuer": "Backpack",
+    "symbol": "NBIS"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/NBISx.png"
+ },
+ {
+  "ticker": "SQQQ",
+  "name": "ProShares UltraPro Short QQQ",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsSPkcE4GbHiBacr8awTTHpwFBuznazcwEKgdvBCkoz",
+    "issuer": "xStocks",
+    "symbol": "SQQQx"
+   },
+   {
+    "chain": "1",
+    "address": "0x0a00C19246FC41B2524D56c87EC44Ce8b30ba0F8",
+    "issuer": "Ondo",
+    "symbol": "SQQQon"
+   },
+   {
+    "chain": "56",
+    "address": "0x17515B68378D86C38f394C666e79907dA05dCBa9",
+    "issuer": "Ondo",
+    "symbol": "SQQQon"
+   },
+   {
+    "chain": "501",
+    "address": "D1tu7Fnm3cCpKyyPXrqm5GXShPqMj7a2SEjjq9fondo",
+    "issuer": "Ondo",
+    "symbol": "SQQQon"
+   },
+   {
+    "chain": "56",
+    "address": "0x25e572b466d152604d9e6c3e53b432b978825342",
+    "issuer": "bStocks",
+    "symbol": "SQQQB"
+   },
+   {
+    "chain": "501",
+    "address": "SQQQAa3gUxgnqcEsdjPA4RQNQBgB97TnG2hJhk2WaGE",
+    "issuer": "Backpack",
+    "symbol": "SQQQ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SQQQx.png",
+  "etf": true
+ },
+ {
+  "ticker": "ORCL",
+  "name": "Oracle",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xb0992820E760d836549ba69BC7598b4af75dEE03",
+    "issuer": "Robinhood",
+    "symbol": "ORCL"
+   },
+   {
+    "chain": "501",
+    "address": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+    "issuer": "xStocks",
+    "symbol": "ORCLx"
+   },
+   {
+    "chain": "1",
+    "address": "0x8a23C6BaadB88512b30475C83Df6A63881e33e1E",
+    "issuer": "Ondo",
+    "symbol": "ORCLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x03E4bd1Ea53f1da84513da0319D1f03dD1BBCf93",
+    "issuer": "Ondo",
+    "symbol": "ORCLon"
+   },
+   {
+    "chain": "501",
+    "address": "GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo",
+    "issuer": "Ondo",
+    "symbol": "ORCLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4684d9887fc1c71cba7bab8e88835cec217eb598",
+    "issuer": "bStocks",
+    "symbol": "ORCLB"
+   },
+   {
+    "chain": "501",
+    "address": "RCLiduhSAkYT5xZAbsx4Bsc9dN46cCG2w1HAEjjA4XT",
+    "issuer": "Backpack",
+    "symbol": "ORCL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/ORCLx.png"
+ },
+ {
+  "ticker": "PUSA",
+  "name": "Powerus",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "PUSAG1stksTcAoK9MjinEHUwAYRJsbovywYCk37m6hy",
+    "issuer": "Backpack",
+    "symbol": "PUSA"
+   }
+  ]
+ },
+ {
+  "ticker": "QUBT",
+  "name": "Quantum Computing",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x59818904ab4cE163b3cE4FfB64f2D6Ca02c434B4",
+    "issuer": "Robinhood",
+    "symbol": "QUBT"
+   },
+   {
+    "chain": "501",
+    "address": "XsRJiWgqGJrDaidERfWfdZkaxdA4VPjVEqN6XFctpp3",
+    "issuer": "xStocks",
+    "symbol": "QUBTx"
+   },
+   {
+    "chain": "1",
+    "address": "0xc95c9e3fA311664b5e744B3C2716547BEc2Ba7dA",
+    "issuer": "Ondo",
+    "symbol": "QUBTon"
+   },
+   {
+    "chain": "56",
+    "address": "0x82E07C1017032cFd889b1Ca81EBe722c4D4de825",
+    "issuer": "Ondo",
+    "symbol": "QUBTon"
+   },
+   {
+    "chain": "501",
+    "address": "E4YowrHx5wm4RtSjfuvTqtNH3Wf7NEj5tYZGD9Bondo",
+    "issuer": "Ondo",
+    "symbol": "QUBTon"
+   },
+   {
+    "chain": "501",
+    "address": "QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw",
+    "issuer": "Backpack",
+    "symbol": "QUBT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/QUBTx.png"
+ },
+ {
+  "ticker": "RACE",
+  "name": "Ferrari",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsefS5bmqC24xdsZMhuHVQKPExckM3kpwJWy4pJQitA",
+    "issuer": "xStocks",
+    "symbol": "RACEx"
+   },
+   {
+    "chain": "501",
+    "address": "RACEyWiM2ztEZcJx2AHXU2eWjhxU57x3vXn92b39dLD",
+    "issuer": "Backpack",
+    "symbol": "RACE"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/RACEx.png"
+ },
+ {
+  "ticker": "LLY",
+  "name": "Eli Lilly",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x8005d266423c7ea827372c9c864491e5786600ea",
+    "issuer": "Robinhood",
+    "symbol": "LLY"
+   },
+   {
+    "chain": "501",
+    "address": "Xsnuv4omNoHozR6EEW5mXkw8Nrny5rB3jVfLqi6gKMH",
+    "issuer": "xStocks",
+    "symbol": "LLYx"
+   },
+   {
+    "chain": "1",
+    "address": "0xf192957AE52dB3eb088654403CC2eDeD014ae556",
+    "issuer": "Ondo",
+    "symbol": "LLYon"
+   },
+   {
+    "chain": "56",
+    "address": "0x341D31b2be1Fee9C00e395A62bA41837F4322EEd",
+    "issuer": "Ondo",
+    "symbol": "LLYon"
+   },
+   {
+    "chain": "501",
+    "address": "eGGxZwNSfuNKRqQLKaz2hc4QkA2mau7skyxPdj7ondo",
+    "issuer": "Ondo",
+    "symbol": "LLYon"
+   },
+   {
+    "chain": "56",
+    "address": "0x5407912f1aa4b9e05cbe6abeb9721547a643ec6b",
+    "issuer": "bStocks",
+    "symbol": "LLYB"
+   },
+   {
+    "chain": "501",
+    "address": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+    "issuer": "Backpack",
+    "symbol": "LLY"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/LLYx.png"
+ },
+ {
+  "ticker": "RBLX",
+  "name": "Roblox",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xF0C4BF4C582cb3836e98394b1d4e7B7281101bE8",
+    "issuer": "Robinhood",
+    "symbol": "RBLX"
+   },
+   {
+    "chain": "501",
+    "address": "Xss5RAku5EH6UViFdvW7ss9xQjwQLsrs2opPMhb3k43",
+    "issuer": "xStocks",
+    "symbol": "RBLXx"
+   },
+   {
+    "chain": "501",
+    "address": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+    "issuer": "Backpack",
+    "symbol": "RBLX"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/RBLXx.png"
+ },
+ {
+  "ticker": "DJT",
+  "name": "Trump Media & Technology Group",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x1D11f0496982706C5e14A514D4E79F2e6BdE4516",
+    "issuer": "Robinhood",
+    "symbol": "DJT"
+   },
+   {
+    "chain": "501",
+    "address": "XscR1RVZydyrL6Wn7WqbW2k6EmkLuS8SqDzuyptwxoj",
+    "issuer": "xStocks",
+    "symbol": "DJTx"
+   },
+   {
+    "chain": "56",
+    "address": "0xf2ec508422174ee564de98187db9359d318afb6b",
+    "issuer": "bStocks",
+    "symbol": "DJTB"
+   },
+   {
+    "chain": "501",
+    "address": "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
+    "issuer": "Backpack",
+    "symbol": "DJT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/DJTx.png"
+ },
+ {
+  "ticker": "PDD",
+  "name": "PDD",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsSdwPGhuiTBir2bpJTiJkEhfMEn5bG75XevuePua1q",
+    "issuer": "xStocks",
+    "symbol": "PDDx"
+   },
+   {
+    "chain": "1",
+    "address": "0xCc40965D3621362C3eE1dd946bA98d6A708EA86B",
+    "issuer": "Ondo",
+    "symbol": "PDDon"
+   },
+   {
+    "chain": "56",
+    "address": "0xf3E82Ea164Cb344B2B11BAD4c24b0ea4f7BA4714",
+    "issuer": "Ondo",
+    "symbol": "PDDon"
+   },
+   {
+    "chain": "501",
+    "address": "PnjETBCLC318DRejo9cMQKAmET9PvW8AEFGWMNtondo",
+    "issuer": "Ondo",
+    "symbol": "PDDon"
+   },
+   {
+    "chain": "56",
+    "address": "0x95b0409679b55c31772daa2fb4bee7b125b77521",
+    "issuer": "bStocks",
+    "symbol": "PDDB"
+   },
+   {
+    "chain": "501",
+    "address": "PDDRMSDjTn8qyW2yeB2ZSstEMNUGJ6emdQxp7F1Fh92",
+    "issuer": "Backpack",
+    "symbol": "PDD"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/PDDx.png"
+ },
+ {
+  "ticker": "CYPH",
+  "name": "Cypherpunk Technologies",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsiiNuNGVxvdpGqsSRLQYNdLkARwLBBRFLDLqCFck8y",
+    "issuer": "xStocks",
+    "symbol": "CYPHx"
+   },
+   {
+    "chain": "56",
+    "address": "0x0393c28065c54e48b45bdb05eff5c401cf891da1",
+    "issuer": "bStocks",
+    "symbol": "CYPHB"
+   },
+   {
+    "chain": "501",
+    "address": "CYPHuMmCL1GxJWa2tsPhLKykC7GrHJTCHwbXD4g5uawK",
+    "issuer": "Backpack",
+    "symbol": "CYPH"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/CYPHx.png"
+ },
+ {
+  "ticker": "LMT",
+  "name": "Lockheed",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x329fcACEb9AD6F9580DD5F643fed0646900D043c",
+    "issuer": "Robinhood",
+    "symbol": "LMT"
+   },
+   {
+    "chain": "501",
+    "address": "XssULacY8D3z3a8HoQuLid8wdJHcZLGpSST9MkNFzox",
+    "issuer": "xStocks",
+    "symbol": "LMTx"
+   },
+   {
+    "chain": "1",
+    "address": "0x691b126cF619707Ed5d16CaB1B27C000aa8De300",
+    "issuer": "Ondo",
+    "symbol": "LMTon"
+   },
+   {
+    "chain": "56",
+    "address": "0xd09F7B75b9659b864C6F82bb00Ff096f9D277998",
+    "issuer": "Ondo",
+    "symbol": "LMTon"
+   },
+   {
+    "chain": "501",
+    "address": "EoReHwUnGGekbXFHLj5rbCVKiwWqu32GrETMfw4ondo",
+    "issuer": "Ondo",
+    "symbol": "LMTon"
+   },
+   {
+    "chain": "501",
+    "address": "LMT3i1BHgixFqPUgcyteJhnEz2dpy9i3cYy4pi9BoeV",
+    "issuer": "Backpack",
+    "symbol": "LMT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/LMTx.png"
+ },
+ {
+  "ticker": "KSTR",
+  "name": "KraneShares China Technology & Semiconductor STAR 50 Index",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xsenfrquzo3JUxBhXzo4qybdGpu8Qf1xsr6ezZBxh9o",
+    "issuer": "xStocks",
+    "symbol": "KSTRx"
+   },
+   {
+    "chain": "56",
+    "address": "0x5f1668b592cdf695b0c8e643a5a0078bb94cd80c",
+    "issuer": "bStocks",
+    "symbol": "KSTRB"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/KSTRx.png",
+  "etf": true
+ },
+ {
+  "ticker": "KO",
+  "name": "Coca-Cola",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ",
+    "issuer": "xStocks",
+    "symbol": "KOx"
+   },
+   {
+    "chain": "1",
+    "address": "0x74a03d741226f738098C35da8188E57acA50d146",
+    "issuer": "Ondo",
+    "symbol": "KOon"
+   },
+   {
+    "chain": "56",
+    "address": "0x405F38B90beBF1259062CF29Da299f3398662bcb",
+    "issuer": "Ondo",
+    "symbol": "KOon"
+   },
+   {
+    "chain": "501",
+    "address": "e6G4pfFcrdKxJuZ4YXixRFfMbpMvgXG2Mjcus71ondo",
+    "issuer": "Ondo",
+    "symbol": "KOon"
+   },
+   {
+    "chain": "501",
+    "address": "KkAjEZDUyr8DY7tyWt4bcZDgGa53m9R2zdEh18P7Jb3",
+    "issuer": "Backpack",
+    "symbol": "KO"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/KOx.png"
+ },
+ {
+  "ticker": "RIOT",
+  "name": "Riot Platforms",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xs31mE5EiqjSHEaiX9QDKCN6NvSGCqpJ6f1FNq2wri5",
+    "issuer": "xStocks",
+    "symbol": "RIOTx"
+   },
+   {
+    "chain": "1",
+    "address": "0x21deafD91116FCe9fE87C8f15Bde03f99a309b72",
+    "issuer": "Ondo",
+    "symbol": "RIOTon"
+   },
+   {
+    "chain": "56",
+    "address": "0xC4a88a72B848255Fd24Da3C1aD6755D980535FB1",
+    "issuer": "Ondo",
+    "symbol": "RIOTon"
+   },
+   {
+    "chain": "501",
+    "address": "i6f3DvZBuLpnGSqS8x6WPeStJ7jNe5KewD6afD5ondo",
+    "issuer": "Ondo",
+    "symbol": "RIOTon"
+   },
+   {
+    "chain": "501",
+    "address": "RUKx7nBgm94pwRPbVm99xYVdcTDTUyGs8Cw3VSYQXHf",
+    "issuer": "Backpack",
+    "symbol": "RIOT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/RIOTx.png"
+ },
+ {
+  "ticker": "IBM",
+  "name": "IBM",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x980dcf6766FA79f5Cf0c4AAdb3ab477ff15a9619",
+    "issuer": "Robinhood",
+    "symbol": "IBM"
+   },
+   {
+    "chain": "501",
+    "address": "XspwhyYPdWVM8XBHZnpS9hgyag9MKjLRyE3tVfmCbSr",
+    "issuer": "xStocks",
+    "symbol": "IBMx"
+   },
+   {
+    "chain": "1",
+    "address": "0x25d3f236B2d61656eebdeA86Ac6D42168e340011",
+    "issuer": "Ondo",
+    "symbol": "IBMon"
+   },
+   {
+    "chain": "56",
+    "address": "0xE8ff70859Ce4cbd72E4352b4fb45F5BF39d07464",
+    "issuer": "Ondo",
+    "symbol": "IBMon"
+   },
+   {
+    "chain": "501",
+    "address": "C8bZkgSxXkyT1RgxByp2teJ24hgimPLoyEYoNa9ondo",
+    "issuer": "Ondo",
+    "symbol": "IBMon"
+   },
+   {
+    "chain": "56",
+    "address": "0xfa273b076feb8c0fb34e554ae341082323d016a3",
+    "issuer": "bStocks",
+    "symbol": "IBMB"
+   },
+   {
+    "chain": "501",
+    "address": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk",
+    "issuer": "Backpack",
+    "symbol": "IBM"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/IBMx.png"
+ },
+ {
+  "ticker": "GLXY",
+  "name": "Galaxy Digital",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x2D427692E928fa156ec22acfaBaFA0447C5805B7",
+    "issuer": "Robinhood",
+    "symbol": "GLXY"
+   },
+   {
+    "chain": "501",
+    "address": "Xs3c2aZenyRQwXjki5MDxJEJ2km27ef2rWQMFWx7QKJ",
+    "issuer": "xStocks",
+    "symbol": "GLXYx"
+   },
+   {
+    "chain": "1",
+    "address": "0xE668e08a6f5792CEF0e63E9D98524968fDB5882f",
+    "issuer": "Ondo",
+    "symbol": "GLXYon"
+   },
+   {
+    "chain": "56",
+    "address": "0xF98B89825233808CD37706A53D2b4Ae3e359d442",
+    "issuer": "Ondo",
+    "symbol": "GLXYon"
+   },
+   {
+    "chain": "501",
+    "address": "CkWmEM2J79k6AjAwyQVHXteFucAL1zQrKLxLqJHondo",
+    "issuer": "Ondo",
+    "symbol": "GLXYon"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/GLXYx.png"
+ },
+ {
+  "ticker": "SHOP",
+  "name": "Shopify",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xF53F66751B1Eff985311b693531E3290F600c410",
+    "issuer": "Robinhood",
+    "symbol": "SHOP"
+   },
+   {
+    "chain": "501",
+    "address": "XsRN7n3AZDs577pgQSGbrbgznY5T9xERcjr4dK6vHnX",
+    "issuer": "xStocks",
+    "symbol": "SHOPx"
+   },
+   {
+    "chain": "1",
+    "address": "0x908266C1192628371Cff7AD2F5Eba4dE061a0ac5",
+    "issuer": "Ondo",
+    "symbol": "SHOPon"
+   },
+   {
+    "chain": "56",
+    "address": "0x43d0B380c33cD004a6A69aBD61843881a2de4113",
+    "issuer": "Ondo",
+    "symbol": "SHOPon"
+   },
+   {
+    "chain": "501",
+    "address": "ivdDracs2s7jCP698dJXKSEQdVrNj9hasJL1Uq1ondo",
+    "issuer": "Ondo",
+    "symbol": "SHOPon"
+   },
+   {
+    "chain": "501",
+    "address": "SH55hfaipFAbwT42nQYhRoM5o5t61QpkmJ6p62vXB3m",
+    "issuer": "Backpack",
+    "symbol": "SHOP"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SHOPx.png"
+ },
+ {
+  "ticker": "NKE",
+  "name": "Nike",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsGYpMvKbVt6ViHqRd7cF3s746dAMFBQWcC49hB9VVP",
+    "issuer": "xStocks",
+    "symbol": "NKEx"
+   },
+   {
+    "chain": "1",
+    "address": "0xD8e26FcC879b30cB0a0B543925a2B3500f074D81",
+    "issuer": "Ondo",
+    "symbol": "NKEon"
+   },
+   {
+    "chain": "56",
+    "address": "0x04b5E199F2eC84f78B111035F57b16BeE448dB6F",
+    "issuer": "Ondo",
+    "symbol": "NKEon"
+   },
+   {
+    "chain": "501",
+    "address": "g646pcdG2Rt5DH9WZzL7VVnVDWCCMTTrnktwE74ondo",
+    "issuer": "Ondo",
+    "symbol": "NKEon"
+   },
+   {
+    "chain": "501",
+    "address": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+    "issuer": "Backpack",
+    "symbol": "NKE"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/NKEx.png"
+ },
+ {
+  "ticker": "LULU",
+  "name": "Lululemon",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x4e62068525Ab11FE768e29dfD00ef909B9803016",
+    "issuer": "Robinhood",
+    "symbol": "LULU"
+   },
+   {
+    "chain": "501",
+    "address": "XsDmtC5EpfzJoCzDN2SJP98xpCsSR2CqdZauJSvHNXT",
+    "issuer": "xStocks",
+    "symbol": "LULUx"
+   },
+   {
+    "chain": "501",
+    "address": "LULUmT9VMttkfAJE236LXJcYJ2tTP7nunrSWR5G1BdS",
+    "issuer": "Backpack",
+    "symbol": "LULU"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/LULUx.png"
+ },
+ {
+  "ticker": "UPS",
+  "name": "UPS",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xf23250dac154D05Bb671CB0d0eBEf3c635c79CE2",
+    "issuer": "Robinhood",
+    "symbol": "UPS"
+   },
+   {
+    "chain": "501",
+    "address": "XsnqNkeDhvaK8C5B3Z4D1ciCupVAgkw1AdS3U2uEn26",
+    "issuer": "xStocks",
+    "symbol": "UPSx"
+   },
+   {
+    "chain": "501",
+    "address": "UPSqUeMHcWbkdg784XuBUEF9DtySSnW9ur5LAVdcuB9",
+    "issuer": "Backpack",
+    "symbol": "UPS"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/UPSx.png"
+ },
+ {
+  "ticker": "BLK",
+  "name": "BlackRock",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xs5ywCCaayf3TFdxFxuJCr25XMoqY6vdfJKkSHE4D6r",
+    "issuer": "xStocks",
+    "symbol": "BLKx"
+   },
+   {
+    "chain": "1",
+    "address": "0x7a0F89c1606f71499950AA2590d547c3975B728E",
+    "issuer": "Ondo",
+    "symbol": "BLKon"
+   },
+   {
+    "chain": "56",
+    "address": "0x24F5471183eA549987f245D6ce236B6108869C92",
+    "issuer": "Ondo",
+    "symbol": "BLKon"
+   },
+   {
+    "chain": "501",
+    "address": "5H1VpMzRuoNtRbPTRCz35ETtEUtnkt8hJuQb9v7ondo",
+    "issuer": "Ondo",
+    "symbol": "BLKon"
+   },
+   {
+    "chain": "501",
+    "address": "BLKKYfF41c6xRPrtX1rdYbxLE1xxEdZUnxQsB5hcZ8Nf",
+    "issuer": "Backpack",
+    "symbol": "BLK"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BLKx.png"
+ },
+ {
+  "ticker": "MRVL",
+  "name": "Marvell Technology",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x62fd0668e10D8B72339BE2DCF7643001688ff13B",
+    "issuer": "Robinhood",
+    "symbol": "MRVL"
+   },
+   {
+    "chain": "501",
+    "address": "XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA",
+    "issuer": "xStocks",
+    "symbol": "MRVLx"
+   },
+   {
+    "chain": "1",
+    "address": "0xF404E5f887dBd5508e16a1198fCDD5DE1A4296B8",
+    "issuer": "Ondo",
+    "symbol": "MRVLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x1501EC83FFEf405B4331CC4f73277a40fb0C627d",
+    "issuer": "Ondo",
+    "symbol": "MRVLon"
+   },
+   {
+    "chain": "501",
+    "address": "FovBwhoV5KQjZCdhoM6jgXYwXLX3F8vgAfvmLH7ondo",
+    "issuer": "Ondo",
+    "symbol": "MRVLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x16cd4fe7e8880ecc3ba222795229e20489fc2c76",
+    "issuer": "bStocks",
+    "symbol": "MRVLB"
+   },
+   {
+    "chain": "501",
+    "address": "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo",
+    "issuer": "Backpack",
+    "symbol": "MRVL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MRVLx.png"
+ },
+ {
+  "ticker": "RKLB",
+  "name": "Rocket Lab",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x3b14C39E89D60D627b42a1A4CA45b5bb45Fc12e2",
+    "issuer": "Robinhood",
+    "symbol": "RKLB"
+   },
+   {
+    "chain": "501",
+    "address": "XsKSh3QDynp6oms9yHjZXbZo3pKzUBoqUFKPHS2g9Bh",
+    "issuer": "xStocks",
+    "symbol": "RKLBx"
+   },
+   {
+    "chain": "1",
+    "address": "0x36E3b8d9aAd0e51aC08E56a75A8f6005bF68535B",
+    "issuer": "Ondo",
+    "symbol": "RKLBon"
+   },
+   {
+    "chain": "56",
+    "address": "0xb4D695569236273745B4CD54B539b1b9Cc1513af",
+    "issuer": "Ondo",
+    "symbol": "RKLBon"
+   },
+   {
+    "chain": "501",
+    "address": "E9VQY3VnrpVSekFByzRmfeK1kxgM3UiKCoVVbdUondo",
+    "issuer": "Ondo",
+    "symbol": "RKLBon"
+   },
+   {
+    "chain": "56",
+    "address": "0xc8da12cbcce7c45180692a6420b0076e03a5179a",
+    "issuer": "bStocks",
+    "symbol": "RKLBB"
+   },
+   {
+    "chain": "501",
+    "address": "RKLBnAXGqv31iZomqsuAWkQm1aqC7JwwvbCfzGdqAhz",
+    "issuer": "Backpack",
+    "symbol": "RKLB"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/RKLBx.png"
+ },
+ {
+  "ticker": "BB",
+  "name": "Blackberry",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x48E39E56aCdbA37b09020C0b734A613C9a2f100A",
+    "issuer": "Robinhood",
+    "symbol": "BB"
+   },
+   {
+    "chain": "501",
+    "address": "XsBPCyiRanUFCw5zd3m9EUGWMZZRhtpavZ5SWPdTWM6",
+    "issuer": "xStocks",
+    "symbol": "BBx"
+   },
+   {
+    "chain": "56",
+    "address": "0xcbb733b3dccbb983e49baac52abe7bc3a8e85a4f",
+    "issuer": "bStocks",
+    "symbol": "BBB"
+   },
+   {
+    "chain": "501",
+    "address": "BBosJLw8ZzoATiEyywiifx7AgmrD2Cm3XjFWbhbRhChy",
+    "issuer": "Backpack",
+    "symbol": "BB"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BBx.png"
+ },
+ {
+  "ticker": "IREN",
+  "name": "IREN",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xF0AB0c93bE6F41369d302e55db1A96b3c430212D",
+    "issuer": "Robinhood",
+    "symbol": "IREN"
+   },
+   {
+    "chain": "501",
+    "address": "Xshh1dRsnxatP45yBfrzU9MrvrFCvxHQGTrWjgdA81E",
+    "issuer": "xStocks",
+    "symbol": "IRENx"
+   },
+   {
+    "chain": "1",
+    "address": "0x0b59fDb1A233A7477EA14061004B9dd776e73cB3",
+    "issuer": "Ondo",
+    "symbol": "IRENon"
+   },
+   {
+    "chain": "56",
+    "address": "0x8fD70eE385F470c8d6FDa2d93A4e49c849bAC6a6",
+    "issuer": "Ondo",
+    "symbol": "IRENon"
+   },
+   {
+    "chain": "501",
+    "address": "13QHuepdhtJ3urNsV9i1hdL8nQoca2G7ZaLzb5FYondo",
+    "issuer": "Ondo",
+    "symbol": "IRENon"
+   },
+   {
+    "chain": "56",
+    "address": "0xfdc2f2cab77b28f7ef6c819a404706cfa9bca33b",
+    "issuer": "bStocks",
+    "symbol": "IRENB"
+   },
+   {
+    "chain": "501",
+    "address": "RENzhrJQgmAnfcLhU1U5XwAMc6TC15UA6jCbPBaasnj",
+    "issuer": "Backpack",
+    "symbol": "IREN"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/IRENx.png"
+ },
+ {
+  "ticker": "PFE",
+  "name": "Pfizer",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x7066A64c24e4206CD62E83bf198c1E7EB361F51e",
+    "issuer": "Robinhood",
+    "symbol": "PFE"
+   },
+   {
+    "chain": "501",
+    "address": "XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw",
+    "issuer": "xStocks",
+    "symbol": "PFEx"
+   },
+   {
+    "chain": "1",
+    "address": "0x06954faa913fA14c28Eb1b2e459594F22f33f3dE",
+    "issuer": "Ondo",
+    "symbol": "PFEon"
+   },
+   {
+    "chain": "56",
+    "address": "0x8A83C31D6751833B4940b6e871c48d9A15a07b46",
+    "issuer": "Ondo",
+    "symbol": "PFEon"
+   },
+   {
+    "chain": "501",
+    "address": "Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo",
+    "issuer": "Ondo",
+    "symbol": "PFEon"
+   },
+   {
+    "chain": "501",
+    "address": "PFER6ENqP8r8NF3CqVt4mFowxsin3V5MLidBNQFCC3x",
+    "issuer": "Backpack",
+    "symbol": "PFE"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/PFEx.png"
+ },
+ {
+  "ticker": "ICE",
+  "name": "Intercontinental Exchange",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsG6o69zE7mQCeFf6utyMx9Q89cJjGV4vTwi3wFHrkN",
+    "issuer": "xStocks",
+    "symbol": "ICEx"
+   },
+   {
+    "chain": "501",
+    "address": "CEQnejxG1FPzMS6UiLbcxNiMKrZM3x6GTZucpJoSeByy",
+    "issuer": "Backpack",
+    "symbol": "ICE"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/ICEx.png"
+ },
+ {
+  "ticker": "BA",
+  "name": "Boeing",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x4D21483a44Bf67a86b77E3dA301411880797D452",
+    "issuer": "Robinhood",
+    "symbol": "BA"
+   },
+   {
+    "chain": "501",
+    "address": "XsBcnKnZMsPaerLiUQ4eMFy4Fjysot4RugYXYDjiqCP",
+    "issuer": "xStocks",
+    "symbol": "BAx"
+   },
+   {
+    "chain": "1",
+    "address": "0x57270D35A840BC5C094da6FBeCA033FB71eA6Ab0",
+    "issuer": "Ondo",
+    "symbol": "BAon"
+   },
+   {
+    "chain": "56",
+    "address": "0xf21132A811Ad1A878E21Af60F64d4e690C9DaA42",
+    "issuer": "Ondo",
+    "symbol": "BAon"
+   },
+   {
+    "chain": "501",
+    "address": "1YVZ4LGpq8CAhpdpm3mgy7GgPb83gJczCpxLUQ3ondo",
+    "issuer": "Ondo",
+    "symbol": "BAon"
+   },
+   {
+    "chain": "501",
+    "address": "BArimz1PcKZr8PcPh3tcZ2dg4S7FJLk3cw6R5F8GsHKg",
+    "issuer": "Backpack",
+    "symbol": "BA"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BAx.png"
+ },
+ {
+  "ticker": "WULF",
+  "name": "TeraWulf",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x348Be1A8663f15edDe5CDf8A96BB69078f7aB6Fd",
+    "issuer": "Robinhood",
+    "symbol": "WULF"
+   },
+   {
+    "chain": "501",
+    "address": "XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ",
+    "issuer": "xStocks",
+    "symbol": "WULFx"
+   },
+   {
+    "chain": "1",
+    "address": "0x110CaE53912C2ed9BF279CD70b3b699e26C79E58",
+    "issuer": "Ondo",
+    "symbol": "WULFon"
+   },
+   {
+    "chain": "56",
+    "address": "0xad56701D9e57957e28e546db7Db508a16d4f86CC",
+    "issuer": "Ondo",
+    "symbol": "WULFon"
+   },
+   {
+    "chain": "501",
+    "address": "exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo",
+    "issuer": "Ondo",
+    "symbol": "WULFon"
+   },
+   {
+    "chain": "501",
+    "address": "WULFeyfrj1VJKD9HhRTcW8R4g5HefUA11HDEdBv2WxD",
+    "issuer": "Backpack",
+    "symbol": "WULF"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/WULFx.png"
+ },
+ {
+  "ticker": "EWZ",
+  "name": "iShares MSCI Brazil ETF",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsvsSHRUz5dAmUGH9jvVnkEZRcLkgo7uJf1VWhSuVLk",
+    "issuer": "xStocks",
+    "symbol": "EWZx"
+   },
+   {
+    "chain": "1",
+    "address": "0x54021fDe36B7c4C4F9C35b02fb9A153eD8F5938A",
+    "issuer": "Ondo",
+    "symbol": "EWZon"
+   },
+   {
+    "chain": "56",
+    "address": "0x9876F4b879cDe9Aa49Ffd260034A0698B7B33A49",
+    "issuer": "Ondo",
+    "symbol": "EWZon"
+   },
+   {
+    "chain": "501",
+    "address": "CBKcmEvVg5EgE3W5hVSPcBYWh6TFVjQwbmYod9Pondo",
+    "issuer": "Ondo",
+    "symbol": "EWZon"
+   },
+   {
+    "chain": "56",
+    "address": "0xb17d6ec90fd85315cd1bbcd330c3ebb07dcc822d",
+    "issuer": "bStocks",
+    "symbol": "EWZB"
+   },
+   {
+    "chain": "501",
+    "address": "EWZzCki1igp2y73UyUM4RCG4QUVMQAtnrQUVNaDHzDxJ",
+    "issuer": "Backpack",
+    "symbol": "EWZ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/EWZx.png",
+  "etf": true
+ },
+ {
+  "ticker": "TLT",
+  "name": "iShares 20+ Year Treasury Bond",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsqD2nwDfGHYNUisQiPWmhQo2xAPLJY51tC2wyxDV4v",
+    "issuer": "xStocks",
+    "symbol": "TLTx"
+   },
+   {
+    "chain": "1",
+    "address": "0x992651BFeB9A0DCC4457610E284ba66D86489d4d",
+    "issuer": "Ondo",
+    "symbol": "TLTon"
+   },
+   {
+    "chain": "56",
+    "address": "0xf69e40069aC227C11459E3f4e8a446b3401616b6",
+    "issuer": "Ondo",
+    "symbol": "TLTon"
+   },
+   {
+    "chain": "501",
+    "address": "KaSLSWByKy6b9FrCYXPEJoHmLpuFZtTCJk1F1Z9ondo",
+    "issuer": "Ondo",
+    "symbol": "TLTon"
+   },
+   {
+    "chain": "501",
+    "address": "TLTf5WJrXuTJwtr2hFVC53b4nxy9oKiCxSdnLpCcS3G",
+    "issuer": "Backpack",
+    "symbol": "TLT"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/TLTx.png",
+  "etf": true
+ },
+ {
+  "ticker": "OPNW",
+  "name": "OpenWorld",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "oPNWKYTYJyEs2RbpjUXfCTxrNtiTjTcz3ipvUvBBAH2",
+    "issuer": "Backpack",
+    "symbol": "OPNW"
+   }
+  ]
+ },
+ {
+  "ticker": "RIVN",
+  "name": "Rivian Automotive",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xB1BF26c1D20ff267A4f93550d1E0d06ac40a114B",
+    "issuer": "Robinhood",
+    "symbol": "RIVN"
+   },
+   {
+    "chain": "501",
+    "address": "XsoxDMY8s3ZV7zD4Yd87wAvURyxA8VXkd7w6HNuQkzj",
+    "issuer": "xStocks",
+    "symbol": "RIVNx"
+   },
+   {
+    "chain": "1",
+    "address": "0x04d94914cd1D7fF749EfedEE764335777225B962",
+    "issuer": "Ondo",
+    "symbol": "RIVNon"
+   },
+   {
+    "chain": "56",
+    "address": "0x277E1FA8704c5511Fed7e30BC691f922AA30101b",
+    "issuer": "Ondo",
+    "symbol": "RIVNon"
+   },
+   {
+    "chain": "501",
+    "address": "AXRsYFt7TXNQ3DcY6BkvRgPV6VsYMURyDtaeudjondo",
+    "issuer": "Ondo",
+    "symbol": "RIVNon"
+   },
+   {
+    "chain": "501",
+    "address": "RcZmt84VMJv9bDhKqmw1uWDahYrUT468VwAChTnfD8p",
+    "issuer": "Backpack",
+    "symbol": "RIVN"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/RIVNx.png"
+ },
+ {
+  "ticker": "MGM",
+  "name": "MGM Resorts International",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xs2hW1n8cBJAKUtDxZjJtFZBaxqTwczJY6n6XY8eV4o",
+    "issuer": "xStocks",
+    "symbol": "MGMx"
+   },
+   {
+    "chain": "501",
+    "address": "MGMuubtUEirmkhfEQdmGUh4pr7HuUdMWcZXFtpPbVJD",
+    "issuer": "Backpack",
+    "symbol": "MGM"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MGMx.png"
+ },
+ {
+  "ticker": "URA",
+  "name": "Global X Uranium ETF",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xsq9sEQjYiUTSZ55RrbHAzVfz8HotwFGrqgxkgiv4LB",
+    "issuer": "xStocks",
+    "symbol": "URAx"
+   },
+   {
+    "chain": "1",
+    "address": "0xf98Ec282300892b3518B5cB996012b18d9B7D435",
+    "issuer": "Ondo",
+    "symbol": "URAon"
+   },
+   {
+    "chain": "56",
+    "address": "0xc7806943663158D68740a14ab0B270bD60BDe87D",
+    "issuer": "Ondo",
+    "symbol": "URAon"
+   },
+   {
+    "chain": "501",
+    "address": "EvzskrQ3vUUkiMGG1DzfSDyG6H2WCMy3v9G8fzzondo",
+    "issuer": "Ondo",
+    "symbol": "URAon"
+   },
+   {
+    "chain": "501",
+    "address": "URARfsinxCRw4JpvQhuT4CxavdZXZEMjv9ZwWmWpwag",
+    "issuer": "Backpack",
+    "symbol": "URA"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/URAx.png",
+  "etf": true
+ },
+ {
+  "ticker": "CHWY",
+  "name": "Chewy",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsQPrqFMbPDp3fa36oU9PT61DiQPJaGwEmox3CsXTqB",
+    "issuer": "xStocks",
+    "symbol": "CHWYx"
+   },
+   {
+    "chain": "501",
+    "address": "CHWYHz2zfKajomqPV9it26n7vu7AgZZfqGHXCWtGWuJg",
+    "issuer": "Backpack",
+    "symbol": "CHWY"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/CHWYx.png"
+ },
+ {
+  "ticker": "JNJ",
+  "name": "Johnson & Johnson",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x03DfbBE0AC4E7bCDaFd08eD41A400326B77D8c80",
+    "issuer": "Robinhood",
+    "symbol": "JNJ"
+   },
+   {
+    "chain": "501",
+    "address": "XsGVi5eo1Dh2zUpic4qACcjuWGjNv8GCt3dm5XcX6Dn",
+    "issuer": "xStocks",
+    "symbol": "JNJx"
+   },
+   {
+    "chain": "1",
+    "address": "0xdD0E1e6162666A210905fFe8D368661B313C00e9",
+    "issuer": "Ondo",
+    "symbol": "JNJon"
+   },
+   {
+    "chain": "56",
+    "address": "0xD1f799Cb9F5D0A02951b0755bEcED6c43882712f",
+    "issuer": "Ondo",
+    "symbol": "JNJon"
+   },
+   {
+    "chain": "501",
+    "address": "KUXt7LzHWSQXp5eyqMZRxWjAP6yM8BUh4LRHwiwondo",
+    "issuer": "Ondo",
+    "symbol": "JNJon"
+   },
+   {
+    "chain": "501",
+    "address": "JNJg1znKdF712Phe7L7z52AATAvEjEytBdN2w8Lnh1Y",
+    "issuer": "Backpack",
+    "symbol": "JNJ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/JNJx.png"
+ },
+ {
+  "ticker": "ABNB",
+  "name": "Airbnb",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN",
+    "issuer": "xStocks",
+    "symbol": "ABNBx"
+   },
+   {
+    "chain": "1",
+    "address": "0xb035c3d5083bdc80074F380aeBc9Fcb68aBa0A28",
+    "issuer": "Ondo",
+    "symbol": "ABNBon"
+   },
+   {
+    "chain": "56",
+    "address": "0xEf80743f78d98FC2B47a2253B293152ce8B879ba",
+    "issuer": "Ondo",
+    "symbol": "ABNBon"
+   },
+   {
+    "chain": "501",
+    "address": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+    "issuer": "Ondo",
+    "symbol": "ABNBon"
+   },
+   {
+    "chain": "501",
+    "address": "ABNB56TteaTZG1S3DY2W8VMncQmHMvNCGaZgAba49CLP",
+    "issuer": "Backpack",
+    "symbol": "ABNB"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/ABNBx.png"
+ },
+ {
+  "ticker": "TKO",
+  "name": "TKO",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsTSUDFMukRGiSzCg79RNWXQbmCbBNZisW4GcDXhboo",
+    "issuer": "xStocks",
+    "symbol": "TKOx"
+   },
+   {
+    "chain": "501",
+    "address": "TKVC45Wshi9sjunhyTAyg7xHRVCSHoSe4AebGiFDkDC",
+    "issuer": "Backpack",
+    "symbol": "TKO"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/TKOx.png"
+ },
+ {
+  "ticker": "IONQ",
+  "name": "IonQ",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x558378E000D634A36593E338eBacdd6207640EfE",
+    "issuer": "Robinhood",
+    "symbol": "IONQ"
+   },
+   {
+    "chain": "501",
+    "address": "XsqFgFeprZEpayi92MTQGheZiNFmTi2TRJRmrHjCzMx",
+    "issuer": "xStocks",
+    "symbol": "IONQx"
+   },
+   {
+    "chain": "1",
+    "address": "0x2F2e4b09B99fbf018F600e031aAfD9Da6347Cc75",
+    "issuer": "Ondo",
+    "symbol": "IONQon"
+   },
+   {
+    "chain": "56",
+    "address": "0x40d8E1fbaf69173c47fa493FeB50a84eeC6b57eE",
+    "issuer": "Ondo",
+    "symbol": "IONQon"
+   },
+   {
+    "chain": "501",
+    "address": "DDZQijTbaSd3Kas1r1bgCnHPayk8vTP8SfZWp5Tondo",
+    "issuer": "Ondo",
+    "symbol": "IONQon"
+   },
+   {
+    "chain": "501",
+    "address": "NQ5hSuXQZrbnrwcDVk2qN73njjd3E3v3badYHnj5thF",
+    "issuer": "Backpack",
+    "symbol": "IONQ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/IONQx.png"
+ },
+ {
+  "ticker": "BROS",
+  "name": "Dutch Bros",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsBugUzyEvG9tNCV82U3nA6R13LbfV9LzEsXe7ckhCz",
+    "issuer": "xStocks",
+    "symbol": "BROSx"
+   },
+   {
+    "chain": "501",
+    "address": "BRVaZKg6J9iF2BEsdpsxJ9NyvN9PPxPZuoQUX2v8qqkk",
+    "issuer": "Backpack",
+    "symbol": "BROS"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BROSx.png"
+ },
+ {
+  "ticker": "NOK",
+  "name": "Nokia",
+  "tokens": [
+   {
+    "chain": "1",
+    "address": "0x01E7eaF05Be1d0c2D1834fC65080188376026d07",
+    "issuer": "Ondo",
+    "symbol": "NOKon"
+   },
+   {
+    "chain": "56",
+    "address": "0xE9518CB0010C717DB69001F1418EFF9e97330137",
+    "issuer": "Ondo",
+    "symbol": "NOKon"
+   },
+   {
+    "chain": "501",
+    "address": "amE2ANm5dyG6RTkJHdtzvWcuR8ChBZCEm5Jiqwdondo",
+    "issuer": "Ondo",
+    "symbol": "NOKon"
+   },
+   {
+    "chain": "56",
+    "address": "0x7c4d7a180d737dd5a70d8065a90e6746a69c37ea",
+    "issuer": "bStocks",
+    "symbol": "NOKB"
+   },
+   {
+    "chain": "501",
+    "address": "N7Q5fYX7YRnDQksfdBKnoUb3awm92n7QNAD35X3Rq1X",
+    "issuer": "Backpack",
+    "symbol": "NOK"
+   }
+  ]
+ },
+ {
+  "ticker": "CAKE",
+  "name": "Cheesecake Factory",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "CAKEcebDN4vqwAHBgj4ApzBvYCXsLWdsqCfFHNfW6Rui",
+    "issuer": "Backpack",
+    "symbol": "CAKE"
+   }
+  ]
+ },
+ {
+  "ticker": "RUM",
+  "name": "Rumble",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "RUMsPfFZFnN1ZmGANwP7FNMJMjKH4m9RiMePrtVtLe7",
+    "issuer": "Backpack",
+    "symbol": "RUM"
+   }
+  ]
+ },
+ {
+  "ticker": "DIS",
+  "name": "Disney",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x501B1B3B79750313AD2C4CcCD08586c4C17d7283",
+    "issuer": "Robinhood",
+    "symbol": "DIS"
+   },
+   {
+    "chain": "501",
+    "address": "Xsg93jDV656ULQ5u9yT2x5DS9b4xGD8aDCtfESSW6Bb",
+    "issuer": "xStocks",
+    "symbol": "DISx"
+   },
+   {
+    "chain": "1",
+    "address": "0xc3D93B45249E8E06cfeB01d25A96337E8893265d",
+    "issuer": "Ondo",
+    "symbol": "DISon"
+   },
+   {
+    "chain": "56",
+    "address": "0xeEe9eeE593cB8f7946260B4066CBa7907f40ACFa",
+    "issuer": "Ondo",
+    "symbol": "DISon"
+   },
+   {
+    "chain": "501",
+    "address": "mJf1xT3suXtkXBCfZcE9oUUuyxkvSgqYBWiX7v1ondo",
+    "issuer": "Ondo",
+    "symbol": "DISon"
+   },
+   {
+    "chain": "501",
+    "address": "DfEtcVhiUZm5J3GySZjsZkkTMj79HdR18jxGiF7DvMP",
+    "issuer": "Backpack",
+    "symbol": "DIS"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/DISx.png"
+ },
+ {
+  "ticker": "MNST",
+  "name": "Monster Beverage",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsyusqQvb8RDULsY9szwvUv2CxrDKa642w7kecZPdRM",
+    "issuer": "xStocks",
+    "symbol": "MNSTx"
+   },
+   {
+    "chain": "501",
+    "address": "MNSTy46haEN7sEaeXAWBXG6zHaRikCvqf3krAEDzxr2",
+    "issuer": "Backpack",
+    "symbol": "MNST"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/MNSTx.png"
+ },
+ {
+  "ticker": "PENG",
+  "name": "Penguin Solutions",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x9b23573b156B52565012F5cE02CDF60AFBaa70Be",
+    "issuer": "Robinhood",
+    "symbol": "PENG"
+   },
+   {
+    "chain": "501",
+    "address": "XsNKpPnrpzt3MRF7dA9EtAxWyrdivwN5xyvHUi2iweV",
+    "issuer": "xStocks",
+    "symbol": "PENGx"
+   },
+   {
+    "chain": "1",
+    "address": "0x41fA6d32917E17cF29a5e93940471492D7c301C8",
+    "issuer": "Ondo",
+    "symbol": "PENGon"
+   },
+   {
+    "chain": "56",
+    "address": "0x2144d620E3471441b12Bf256E01a09EAA5ea7F12",
+    "issuer": "Ondo",
+    "symbol": "PENGon"
+   },
+   {
+    "chain": "501",
+    "address": "dWFwjcUKdc7bPH9GEebpJVmEmUjvQTgEWGVR9WYondo",
+    "issuer": "Ondo",
+    "symbol": "PENGon"
+   },
+   {
+    "chain": "56",
+    "address": "0x7f732f9d2f2ea3e7e223c2e737e5257007f90e01",
+    "issuer": "bStocks",
+    "symbol": "PENGB"
+   },
+   {
+    "chain": "501",
+    "address": "PENGTDQeQSXEjKcYw3CTQi9qznxcTHXAA7LMfUNrxLV",
+    "issuer": "Backpack",
+    "symbol": "PENG"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/PENGx.png"
+ },
+ {
+  "ticker": "LUV",
+  "name": "Southwest Airlines",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XseRUafvQDXZSddDFpsXQPBNggurszyztkh4TEnvEuM",
+    "issuer": "xStocks",
+    "symbol": "LUVx"
+   },
+   {
+    "chain": "501",
+    "address": "LUV9GB51PNZNRyzzyYK3rtqFfvDvWtRiXZ34wVq2HrX",
+    "issuer": "Backpack",
+    "symbol": "LUV"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/LUVx.png"
+ },
+ {
+  "ticker": "ARM",
+  "name": "Arm",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XswUFSYE5CWsZM3X3yo6e2pZvxcAzx912DonGvgUFka",
+    "issuer": "xStocks",
+    "symbol": "ARMx"
+   },
+   {
+    "chain": "1",
+    "address": "0x5Bf1b2A808598C0eF4Af1673a5457d86fE6d7B3d",
+    "issuer": "Ondo",
+    "symbol": "ARMon"
+   },
+   {
+    "chain": "56",
+    "address": "0x527C6436E1eAa4f2065CDE4090F798Cb5D031dD6",
+    "issuer": "Ondo",
+    "symbol": "ARMon"
+   },
+   {
+    "chain": "501",
+    "address": "15SsCZqCsM9fZGhTmP4rdJTPT9WGZKazDSsgeQ8ondo",
+    "issuer": "Ondo",
+    "symbol": "ARMon"
+   },
+   {
+    "chain": "56",
+    "address": "0xd42a79ebb7f527f40faecd196ffb47ad5e8d6f8c",
+    "issuer": "bStocks",
+    "symbol": "ARMB"
+   },
+   {
+    "chain": "501",
+    "address": "ARMbSB1MBRQrY6PNMao1HdQ431VafC6JRJCsGZ2Yv3iJ",
+    "issuer": "Backpack",
+    "symbol": "ARM"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/ARMx.png"
+ },
+ {
+  "ticker": "NU",
+  "name": "Nu",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x408c14038a04f7bD235329E26d2bf569ee20e250",
+    "issuer": "Robinhood",
+    "symbol": "NU"
+   },
+   {
+    "chain": "501",
+    "address": "Xstn27LaCPFZashxd1eEn6NV4fVfuye1AM3MMsbuB97",
+    "issuer": "xStocks",
+    "symbol": "NUx"
+   },
+   {
+    "chain": "56",
+    "address": "0x3cf7b2b634bac8c5e977e1576d79ea667e62f31c",
+    "issuer": "bStocks",
+    "symbol": "NUB"
+   },
+   {
+    "chain": "501",
+    "address": "NUD6HURM6jMmn374iHH1ebVbTdPijN4mLzvz4HFoXyf",
+    "issuer": "Backpack",
+    "symbol": "NU"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/NUx.png"
+ },
+ {
+  "ticker": "USAR",
+  "name": "USA Rare Earth",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xd917B029C761D264c6A312BBbcDA868658eF86a6",
+    "issuer": "Robinhood",
+    "symbol": "USAR"
+   },
+   {
+    "chain": "501",
+    "address": "XsJJneENiaBPqqcdK1gMsfwi9cbw111azigzRYHoctX",
+    "issuer": "xStocks",
+    "symbol": "USARx"
+   },
+   {
+    "chain": "1",
+    "address": "0xE2c149FA719d43912BfE584c71c9a6a018a5e916",
+    "issuer": "Ondo",
+    "symbol": "USARon"
+   },
+   {
+    "chain": "56",
+    "address": "0x2206E07410A8fE9Ef595e7184B2E9d160fdb7211",
+    "issuer": "Ondo",
+    "symbol": "USARon"
+   },
+   {
+    "chain": "501",
+    "address": "aA1dRckexLmQyppFoWmjKDFjrNFUsZeGzZ7L5xpondo",
+    "issuer": "Ondo",
+    "symbol": "USARon"
+   },
+   {
+    "chain": "56",
+    "address": "0xcd345d4450e04cdef422a60b97d9265d24e0bcee",
+    "issuer": "bStocks",
+    "symbol": "USARB"
+   },
+   {
+    "chain": "501",
+    "address": "USARDXfMvukvAWkhyC8Ymeo1H38zqnf7Q7VbtgJsBAT",
+    "issuer": "Backpack",
+    "symbol": "USAR"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/USARx.png"
+ },
+ {
+  "ticker": "PURR",
+  "name": "Hyperliquid Strategies",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XscLQvx6mzoarzvLF6CntvUPFa6ukUkFCvqzLxiihmw",
+    "issuer": "xStocks",
+    "symbol": "PURRx"
+   },
+   {
+    "chain": "1",
+    "address": "0x211d1d372E6A782e9786b045004382834bDB224e",
+    "issuer": "Ondo",
+    "symbol": "PURRon"
+   },
+   {
+    "chain": "56",
+    "address": "0x89CC700F308a4C59889fBF3286216554C53B0601",
+    "issuer": "Ondo",
+    "symbol": "PURRon"
+   },
+   {
+    "chain": "501",
+    "address": "rsiKbHCdsvmExvDfkYWypAXFsqKz6V8XuoxbkHtondo",
+    "issuer": "Ondo",
+    "symbol": "PURRon"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/PURRx.png"
+ },
+ {
+  "ticker": "CBRS",
+  "name": "Cerebras Systems",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x5c90450Bbb4273D7b2f17CF6917AEB237A569679",
+    "issuer": "Robinhood",
+    "symbol": "CBRS"
+   },
+   {
+    "chain": "501",
+    "address": "Xstq9oUsBPd8LSyivHhnt8P8t9xK5RYoM9P6izLczvm",
+    "issuer": "xStocks",
+    "symbol": "CBRSx"
+   },
+   {
+    "chain": "1",
+    "address": "0x61882Bb63aF8e6A39531175CdfDe1Fcd98346503",
+    "issuer": "Ondo",
+    "symbol": "CBRSon"
+   },
+   {
+    "chain": "56",
+    "address": "0x441a4D4Fc23f17F4cf23E3d60F12d2BD6F176728",
+    "issuer": "Ondo",
+    "symbol": "CBRSon"
+   },
+   {
+    "chain": "501",
+    "address": "c7KEKjzaTQYpTrHM2db8yq3bikPpcXrHgBV8Qcgondo",
+    "issuer": "Ondo",
+    "symbol": "CBRSon"
+   },
+   {
+    "chain": "56",
+    "address": "0xe81c6bb0266cd68b4f17278531dd03ea1f12da4e",
+    "issuer": "bStocks",
+    "symbol": "CBRSB"
+   },
+   {
+    "chain": "501",
+    "address": "CBRSFBbQPpp77NpMcwbTN6fhBHmZM94oFLJvruytw4Fi",
+    "issuer": "Backpack",
+    "symbol": "CBRS"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/CBRSx.png"
+ },
+ {
+  "ticker": "NET",
+  "name": "Cloudflare",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x116F00968269B7bfbaD4109cE591d6E74c0601d4",
+    "issuer": "Robinhood",
+    "symbol": "NET"
+   },
+   {
+    "chain": "501",
+    "address": "XsR3LAMkzuPP8DnfYaiB2grTWqkBVy286gjJVErK1bi",
+    "issuer": "xStocks",
+    "symbol": "NETx"
+   },
+   {
+    "chain": "1",
+    "address": "0x4f5A3B3E184b1424816D9107448314ba0aAd63e1",
+    "issuer": "Ondo",
+    "symbol": "NETon"
+   },
+   {
+    "chain": "56",
+    "address": "0xfEb0793EEa97585Eb3a541F3FD53450D225b2B87",
+    "issuer": "Ondo",
+    "symbol": "NETon"
+   },
+   {
+    "chain": "501",
+    "address": "ZtAY65FCh3YB9H1wkbjRxxY5nXt9VfuTTz3Mzbuondo",
+    "issuer": "Ondo",
+    "symbol": "NETon"
+   },
+   {
+    "chain": "501",
+    "address": "NETqruv6aqCknkyHpuMCBiBM3kxkhTEMPqhqNNUWFUe",
+    "issuer": "Backpack",
+    "symbol": "NET"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/NETx.png"
+ },
+ {
+  "ticker": "BULL",
+  "name": "Webull",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xceF9027c7d6985b85f0BA431125073529A947A68",
+    "issuer": "Robinhood",
+    "symbol": "BULL"
+   },
+   {
+    "chain": "501",
+    "address": "BULL151gUXcFV5wXEUqu9Am2L7Qt4bTJRLRuAUjkcspC",
+    "issuer": "Backpack",
+    "symbol": "BULL"
+   }
+  ]
+ },
+ {
+  "ticker": "F",
+  "name": "Ford Motor",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x25C288E6D899b9BC30160965aD9644c67e73bE0C",
+    "issuer": "Robinhood",
+    "symbol": "F"
+   },
+   {
+    "chain": "501",
+    "address": "XsBNJXGu68cBH5hgFxdqZkeh8cMQv32jeEtZtYTYvfS",
+    "issuer": "xStocks",
+    "symbol": "Fx"
+   },
+   {
+    "chain": "1",
+    "address": "0xf72936Fa8AFC808C99eb76e620a98dDc6a7a53D1",
+    "issuer": "Ondo",
+    "symbol": "Fon"
+   },
+   {
+    "chain": "56",
+    "address": "0xb1ABa049C42B6Fe811766EBa61f51F11C57ACC4b",
+    "issuer": "Ondo",
+    "symbol": "Fon"
+   },
+   {
+    "chain": "501",
+    "address": "5hT2o25X9tGXipwhLckaUdgnxrZ6Y8eiUwdhpLeondo",
+    "issuer": "Ondo",
+    "symbol": "Fon"
+   },
+   {
+    "chain": "501",
+    "address": "F7YtEZDj776vxYj9rgxbhnVy3qxVKXbTpmtdtVcaVtE1",
+    "issuer": "Backpack",
+    "symbol": "F"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/Fx.png"
+ },
+ {
+  "ticker": "DFDV",
+  "name": "DFDV",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xs2yquAgsHByNzx68WJC55WHjHBvG9JsMB7CWjTLyPy",
+    "issuer": "xStocks",
+    "symbol": "DFDVx"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/DFDVx.png"
+ },
+ {
+  "ticker": "SNOW",
+  "name": "Snowflake",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xBa0CAB75495255d0cB58E22B648bFED4ECD1F47E",
+    "issuer": "Robinhood",
+    "symbol": "SNOW"
+   },
+   {
+    "chain": "501",
+    "address": "Xs3QCTNpPWTFYRQ9yPv9gsvWKNJGk45UQ1bb1w7xznc",
+    "issuer": "xStocks",
+    "symbol": "SNOWx"
+   },
+   {
+    "chain": "1",
+    "address": "0x5D1a9a9B118fF19721e0111f094f2360b6Ef7A2f",
+    "issuer": "Ondo",
+    "symbol": "SNOWon"
+   },
+   {
+    "chain": "56",
+    "address": "0x138ED6833ff4E8811E1FEa0D005E13726c8886F9",
+    "issuer": "Ondo",
+    "symbol": "SNOWon"
+   },
+   {
+    "chain": "501",
+    "address": "JmFLCBwoNvcXy6B2VqABg6m784ubkXpaEx3p7S5ondo",
+    "issuer": "Ondo",
+    "symbol": "SNOWon"
+   },
+   {
+    "chain": "501",
+    "address": "SNfgYznvRyg5ZpbVUedbtuunXNH6S8ZqnT7mtSpyWBQ",
+    "issuer": "Backpack",
+    "symbol": "SNOW"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SNOWx.png"
+ },
+ {
+  "ticker": "FIG",
+  "name": "Figma",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x41F4267525a8AFf329540eF24fD83d9044758B33",
+    "issuer": "Robinhood",
+    "symbol": "FIG"
+   },
+   {
+    "chain": "501",
+    "address": "XssfYT48PeXG2EmNdEaVtQcveNhxYnM42KTqdjmiBS9",
+    "issuer": "xStocks",
+    "symbol": "FIGx"
+   },
+   {
+    "chain": "1",
+    "address": "0x073E7a0669833d356fa88ca65CC6D454EFaAa3c5",
+    "issuer": "Ondo",
+    "symbol": "FIGon"
+   },
+   {
+    "chain": "56",
+    "address": "0x93fac02b22B6743423381D163aec418178019B7a",
+    "issuer": "Ondo",
+    "symbol": "FIGon"
+   },
+   {
+    "chain": "501",
+    "address": "aLDdFsr3VTUQaHFK6yNvQxztvxQ8nxW4AMuSGC7ondo",
+    "issuer": "Ondo",
+    "symbol": "FIGon"
+   },
+   {
+    "chain": "501",
+    "address": "F2PYZNM8vfWLoTLNLpY8Un8yb7jeQ1V62gpsZZZeL9gm",
+    "issuer": "Backpack",
+    "symbol": "FIG"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/FIGx.png"
+ },
+ {
+  "ticker": "WYFI",
+  "name": "WhiteFiber",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x9e7ABD3C9139D14E4c86DcE0e455AAB7A0C2FB3E",
+    "issuer": "Robinhood",
+    "symbol": "WYFI"
+   },
+   {
+    "chain": "501",
+    "address": "XsLkMYrJVUPJv23tH3PB167BV6kpdubPe5F3KfVvSFN",
+    "issuer": "xStocks",
+    "symbol": "WYFIx"
+   },
+   {
+    "chain": "1",
+    "address": "0xceb37aD46957047E22f726A7B25B134fC53AD753",
+    "issuer": "Ondo",
+    "symbol": "WYFIon"
+   },
+   {
+    "chain": "56",
+    "address": "0xCe128eDcF46B281b7df8880867B74E11B055E8E7",
+    "issuer": "Ondo",
+    "symbol": "WYFIon"
+   },
+   {
+    "chain": "501",
+    "address": "jtnRMv1U3bJHQCsi47E6Lf8Nzkaqsisef7SkHBgondo",
+    "issuer": "Ondo",
+    "symbol": "WYFIon"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/WYFIx.png"
+ },
+ {
+  "ticker": "LITE",
+  "name": "Lumentum",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x8eF20885F94e3D9bc7eB3080279188Bd5ED7c08C",
+    "issuer": "Robinhood",
+    "symbol": "LITE"
+   },
+   {
+    "chain": "501",
+    "address": "XsexQ9qqNbDkLE6XwCN9ceVhLo8Lxc7UheVR6eBkKyo",
+    "issuer": "xStocks",
+    "symbol": "LITEx"
+   },
+   {
+    "chain": "1",
+    "address": "0xbF5ab848efff75D897a3DBE4647B939C59D3cdb0",
+    "issuer": "Ondo",
+    "symbol": "LITEon"
+   },
+   {
+    "chain": "56",
+    "address": "0x0fAcaFB97ffDbA3cAe88512070AF49bd30674cD9",
+    "issuer": "Ondo",
+    "symbol": "LITEon"
+   },
+   {
+    "chain": "501",
+    "address": "YrquZHx3f6sXsnZZAQiVsyQfvHwLmn2XTkDiZ1uondo",
+    "issuer": "Ondo",
+    "symbol": "LITEon"
+   },
+   {
+    "chain": "56",
+    "address": "0x64748bea17b6d19e242adf20425de2440c656142",
+    "issuer": "bStocks",
+    "symbol": "LITEB"
+   },
+   {
+    "chain": "501",
+    "address": "LXbw9zC8bc9QB4ZX6bingMLQySoYaFS1fhXaYtmfRsA",
+    "issuer": "Backpack",
+    "symbol": "LITE"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/LITEx.png"
+ },
+ {
+  "ticker": "ASML",
+  "name": "ASML Holding NV",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x47F93d52cBeC7C6D2CfC080e154002370a60dAEA",
+    "issuer": "Robinhood",
+    "symbol": "ASML"
+   },
+   {
+    "chain": "501",
+    "address": "XshuHQ6o6SVpUNawvnnTMxsZ4tacZsNgVCLorv7TkFq",
+    "issuer": "xStocks",
+    "symbol": "ASMLx"
+   },
+   {
+    "chain": "1",
+    "address": "0xE51bA774ebF6392c45Bf1d9E6b334d07992460d3",
+    "issuer": "Ondo",
+    "symbol": "ASMLon"
+   },
+   {
+    "chain": "56",
+    "address": "0xb034f6Cb52b7f2Fd5a7EeeffCa6b9aDCD6b9A6F6",
+    "issuer": "Ondo",
+    "symbol": "ASMLon"
+   },
+   {
+    "chain": "501",
+    "address": "1eLZPRsn8bAKmoxsqDMH9Q2m2k7GMNp6RLSQGm8ondo",
+    "issuer": "Ondo",
+    "symbol": "ASMLon"
+   },
+   {
+    "chain": "56",
+    "address": "0xfbfb4f79cfb4c34dcd7c82bdee5a0fa199b2e7f9",
+    "issuer": "bStocks",
+    "symbol": "ASMLB"
+   },
+   {
+    "chain": "501",
+    "address": "ASMLjWiCGtRVmKNA46MGAe4juDeZW9gxfgovAVuXBmpp",
+    "issuer": "Backpack",
+    "symbol": "ASML"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/ASMLx.png"
+ },
+ {
+  "ticker": "BRK.B",
+  "name": "Berkshire Hathaway",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
+    "issuer": "xStocks",
+    "symbol": "BRK.Bx"
+   },
+   {
+    "chain": "56",
+    "address": "0xd42890342929f9ee362a8de900b638bc10095346",
+    "issuer": "bStocks",
+    "symbol": "BRKBB"
+   },
+   {
+    "chain": "501",
+    "address": "BRKyxuqqxN4ZdGZ5JfQeP4uUCovKy71zqhLDFC3JXFNk",
+    "issuer": "Backpack",
+    "symbol": "BRK.B"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BRK.Bx.png"
+ },
+ {
+  "ticker": "AAOI",
+  "name": "Applied Optoelectronics",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x521Cf887E6531c6F667b5BC4D896E5d9bfE8EB2E",
+    "issuer": "Robinhood",
+    "symbol": "AAOI"
+   },
+   {
+    "chain": "501",
+    "address": "XsGHwSbPaUJu6r5dtJLHXkXenPgCQf4Sx2hb4e2sbCZ",
+    "issuer": "xStocks",
+    "symbol": "AAOIx"
+   },
+   {
+    "chain": "1",
+    "address": "0x99888f2CCD08258eD5F66e94bA59d7E75016900F",
+    "issuer": "Ondo",
+    "symbol": "AAOIon"
+   },
+   {
+    "chain": "56",
+    "address": "0x149Bda9e7251DC36f536d1fE7F92A5ea203F4F3D",
+    "issuer": "Ondo",
+    "symbol": "AAOIon"
+   },
+   {
+    "chain": "501",
+    "address": "YuFZvc8JCN3a6BUAqwnbY4AnhuVEXD4V7QnBTmwondo",
+    "issuer": "Ondo",
+    "symbol": "AAOIon"
+   },
+   {
+    "chain": "56",
+    "address": "0x10343ef7da3301493d7ecb647d68a288c6c1db2f",
+    "issuer": "bStocks",
+    "symbol": "AAOIB"
+   },
+   {
+    "chain": "501",
+    "address": "AASUXcQnUvyQi8KLTs42pm5i4oz3Nsmrnh1GB5XZtvHP",
+    "issuer": "Backpack",
+    "symbol": "AAOI"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/AAOIx.png"
+ },
+ {
+  "ticker": "RUN",
+  "name": "Sunrun",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x756Bc80af765C82da966a788858d65aDF14f3793",
+    "issuer": "Robinhood",
+    "symbol": "RUN"
+   }
+  ]
+ },
+ {
+  "ticker": "PEP",
+  "name": "PepsiCo",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xsv99frTRUeornyvCfvhnDesQDWuvns1M852Pez91vF",
+    "issuer": "xStocks",
+    "symbol": "PEPx"
+   },
+   {
+    "chain": "1",
+    "address": "0x3cE219D498D807317F840f4CB0f03FA27dd65046",
+    "issuer": "Ondo",
+    "symbol": "PEPon"
+   },
+   {
+    "chain": "56",
+    "address": "0xf99F8f3a95257d82006183bd524efa7aaCc9Ef7A",
+    "issuer": "Ondo",
+    "symbol": "PEPon"
+   },
+   {
+    "chain": "501",
+    "address": "gud6b3fYekjhMG5F818BALwbg2vt4JKoow59Md9ondo",
+    "issuer": "Ondo",
+    "symbol": "PEPon"
+   },
+   {
+    "chain": "501",
+    "address": "PEPMV9yEKnQzQ6iiQRKdLhu2RpUq4dCjN6iEYda8QFK",
+    "issuer": "Backpack",
+    "symbol": "PEP"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/PEPx.png"
+ },
+ {
+  "ticker": "VTI",
+  "name": "Vanguard Morningstar Total Stock Market ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x0594134DF3f171a354D9C85eBD65b7A6148F6D09",
+    "issuer": "Robinhood",
+    "symbol": "VTI"
+   },
+   {
+    "chain": "501",
+    "address": "XsssYEQjzxBCFgvYFFNuhJFBeHNdLWYeUSP8F45cDr9",
+    "issuer": "xStocks",
+    "symbol": "VTIx"
+   },
+   {
+    "chain": "1",
+    "address": "0x57B392146848C6321Bb2A3D4358df1BDeacdc62A",
+    "issuer": "Ondo",
+    "symbol": "VTIon"
+   },
+   {
+    "chain": "56",
+    "address": "0x158734153f354cB326EE690c3D55F810Dcb0fC90",
+    "issuer": "Ondo",
+    "symbol": "VTIon"
+   },
+   {
+    "chain": "501",
+    "address": "jCCU4GwukjNxAXJowG2S4KCrr5g6YyUB61WHYvGondo",
+    "issuer": "Ondo",
+    "symbol": "VTIon"
+   },
+   {
+    "chain": "501",
+    "address": "VTs4SQUeefk93Lnfv7cAo3eo1pTQBq5niNDN7XuCMuE",
+    "issuer": "Backpack",
+    "symbol": "VTI"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/VTIx.png",
+  "etf": true
+ },
+ {
+  "ticker": "JD",
+  "name": "JD.com",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XstnmTaJXkobEbbs7AgmGLBsBeWyHTSJAFcJ6BF6ycs",
+    "issuer": "xStocks",
+    "symbol": "JDx"
+   },
+   {
+    "chain": "1",
+    "address": "0xdeB6B89088cA9B7d7756087c8a0F7C6DF46f319C",
+    "issuer": "Ondo",
+    "symbol": "JDon"
+   },
+   {
+    "chain": "56",
+    "address": "0xE92bE960aE64F6a914Ca77014CaC9E56DE7f36C1",
+    "issuer": "Ondo",
+    "symbol": "JDon"
+   },
+   {
+    "chain": "501",
+    "address": "E1aUS5nyv7kaBzdQzPVJW5zfaMgoUJpKYzdnFS2ondo",
+    "issuer": "Ondo",
+    "symbol": "JDon"
+   },
+   {
+    "chain": "501",
+    "address": "JDw3eJqkTFisCzPNjQjDJQxHdGVPAk3KZd9QLUXR9W6K",
+    "issuer": "Backpack",
+    "symbol": "JD"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/JDx.png"
+ },
+ {
+  "ticker": "BIDU",
+  "name": "Baidu",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsnStpqwfPD5mC1KRVrJ3w6kxEYVkUQivDHBSEr4uxf",
+    "issuer": "xStocks",
+    "symbol": "BIDUx"
+   },
+   {
+    "chain": "1",
+    "address": "0x9d4C6AD12B55E4645b585209F90Cc26614061E91",
+    "issuer": "Ondo",
+    "symbol": "BIDUon"
+   },
+   {
+    "chain": "56",
+    "address": "0x467e59ce5D5fe01686D4A80dd1E1DAE13549AA6c",
+    "issuer": "Ondo",
+    "symbol": "BIDUon"
+   },
+   {
+    "chain": "501",
+    "address": "54CoRF2FYMZNJg9tS36xq5BUcLZ7rju1r59jGc2ondo",
+    "issuer": "Ondo",
+    "symbol": "BIDUon"
+   },
+   {
+    "chain": "501",
+    "address": "BpSdWY3H8jpudcid8LJP46sPr3zJFGKVCWfKRxk1x2Ag",
+    "issuer": "Backpack",
+    "symbol": "BIDU"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/BIDUx.png"
+ },
+ {
+  "ticker": "VIDA",
+  "name": "Vida Global",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsfCC9VL4DamVGNgdJpfLXB3sBVa158Gbx8sh7NzmTk",
+    "issuer": "xStocks",
+    "symbol": "VIDAx"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/VIDAx.png"
+ },
+ {
+  "ticker": "SCHH",
+  "name": "Schwab U.S. REIT ETF",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "SCHHJ3jRdSjeFEVAaLrnYdx3Brphn92Ys7z1qkiCtPX",
+    "issuer": "Backpack",
+    "symbol": "SCHH"
+   }
+  ],
+  "etf": true
+ },
+ {
+  "ticker": "GDX",
+  "name": "VanEck Gold Miners ETF",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xBDFa7A06458Aa26b8E736E0fC87aD37C3BB8Ac2e",
+    "issuer": "Robinhood",
+    "symbol": "GDX"
+   },
+   {
+    "chain": "501",
+    "address": "XsVRhRg9eRE9PrsoPsAt5Mifa8mfjm9R3vdw6orp54j",
+    "issuer": "xStocks",
+    "symbol": "GDXx"
+   },
+   {
+    "chain": "501",
+    "address": "GDX8bsP9nzmZC5nFbK68okhJytHXctmKmjcdkYLtJzxP",
+    "issuer": "Backpack",
+    "symbol": "GDX"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/GDXx.png",
+  "etf": true
+ },
+ {
+  "ticker": "FLNC",
+  "name": "Fluence Energy",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x282e87451E10fA6679BC7D76C69BE44cD3fC777C",
+    "issuer": "Robinhood",
+    "symbol": "FLNC"
+   },
+   {
+    "chain": "501",
+    "address": "Xsc5BxL1ucvrQNXZqW3CT8M9gWTko1LPSLLkSVzGe9h",
+    "issuer": "xStocks",
+    "symbol": "FLNCx"
+   },
+   {
+    "chain": "1",
+    "address": "0xf6C9C6b33BD3df0d761702db7075f89e561A54D8",
+    "issuer": "Ondo",
+    "symbol": "FLNCon"
+   },
+   {
+    "chain": "56",
+    "address": "0xF1a96d4B591E446445600789D60C73Dd636B357c",
+    "issuer": "Ondo",
+    "symbol": "FLNCon"
+   },
+   {
+    "chain": "501",
+    "address": "bzoe1epsQLx65zmez4pWfBumYzpaFwRTvnmCjZVondo",
+    "issuer": "Ondo",
+    "symbol": "FLNCon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4af1d41cd9dd950dca43984b43aaa2a8702714ac",
+    "issuer": "bStocks",
+    "symbol": "FLNCB"
+   },
+   {
+    "chain": "501",
+    "address": "FLNC3gqX5ptQyGbrUbzRPRGmqZRqKU5AGBC4KokJmAqT",
+    "issuer": "Backpack",
+    "symbol": "FLNC"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/FLNCx.png"
+ },
+ {
+  "ticker": "AMBR",
+  "name": "Amber",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "XsaQTCgebC2KPbf27KUhdv5JFvHhQ4GDAPURwrEhAzb",
+    "issuer": "xStocks",
+    "symbol": "AMBRx"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/AMBRx.png"
+ },
+ {
+  "ticker": "KORU",
+  "name": "Korea 3x Long ETF",
+  "tokens": [
+   {
+    "chain": "501",
+    "address": "Xs2LakxmT2YycpcxRDCJ7crPbFf91JKdAAWnfzANFmt",
+    "issuer": "xStocks",
+    "symbol": "KORUx"
+   },
+   {
+    "chain": "56",
+    "address": "0x1ffad32d69c5fead99f88c25ca0191edc3757636",
+    "issuer": "bStocks",
+    "symbol": "KORUB"
+   },
+   {
+    "chain": "501",
+    "address": "KQ2MdvVyodfDBjPE5vJxK8BpJcusoN68f2nQmBmuhju",
+    "issuer": "Backpack",
+    "symbol": "KORU"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/KORUx.png",
+  "etf": true
+ },
+ {
+  "ticker": "PYPL",
+  "name": "PayPal",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xa45aBDc77918F7B9199b022eEe400C0BC5712BD2",
+    "issuer": "Robinhood",
+    "symbol": "PYPL"
+   },
+   {
+    "chain": "501",
+    "address": "XshWQWYVp5ff8CrAEsGmLVKD47nBWi3Ygn5v8wXK27G",
+    "issuer": "xStocks",
+    "symbol": "PYPLx"
+   },
+   {
+    "chain": "1",
+    "address": "0x4EFD92F372898B57F292De69fCe377dd7D912bDd",
+    "issuer": "Ondo",
+    "symbol": "PYPLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x374D03A6c0d5bd4bE0A5117eBE1B49D52aC8a53F",
+    "issuer": "Ondo",
+    "symbol": "PYPLon"
+   },
+   {
+    "chain": "501",
+    "address": "hM7B3UQTTR81mS27SxDDPzBbjejmo8fnpFjzgv9ondo",
+    "issuer": "Ondo",
+    "symbol": "PYPLon"
+   },
+   {
+    "chain": "56",
+    "address": "0x2806a561fc1f9259b2d54a281796bde0d92762ae",
+    "issuer": "bStocks",
+    "symbol": "PYPLB"
+   },
+   {
+    "chain": "501",
+    "address": "PYPLP4YSiv8iqcuegh8XQ9grcemmJ9AgdawLsEXE3yc",
+    "issuer": "Backpack",
+    "symbol": "PYPL"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/PYPLx.png"
+ },
+ {
+  "ticker": "XOM",
+  "name": "ExxonMobil Holdings",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xf9B46d3D1B22199D4D1025a9cEDB540A33F1a2d5",
+    "issuer": "Robinhood",
+    "symbol": "XOM"
+   },
+   {
+    "chain": "501",
+    "address": "XsaHND8sHyfMfsWPj6kSdd5VwvCayZvjYgKmmcNL5qh",
+    "issuer": "xStocks",
+    "symbol": "XOMx"
+   },
+   {
+    "chain": "1",
+    "address": "0xf05aD9840924Ea6F977eBcCb3B1da87E31dCD0b4",
+    "issuer": "Ondo",
+    "symbol": "XOMon"
+   },
+   {
+    "chain": "56",
+    "address": "0x4D209d275e3492AC08497a7a42915899c4DD5e86",
+    "issuer": "Ondo",
+    "symbol": "XOMon"
+   },
+   {
+    "chain": "501",
+    "address": "qCYD74QnXzd9pzv6pGHQKJVwoibL6sNcPQDnpDiondo",
+    "issuer": "Ondo",
+    "symbol": "XOMon"
+   },
+   {
+    "chain": "501",
+    "address": "XnM2BArr2rpRJd8LvCt9dobUNUdrhVhjnPFMTPrJy45",
+    "issuer": "Backpack",
+    "symbol": "XOM"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/XOMx.png"
+ },
+ {
+  "ticker": "UNH",
+  "name": "UnitedHealth",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0xcF364ea52787e289De6F32077834056E3E70D6A8",
+    "issuer": "Robinhood",
+    "symbol": "UNH"
+   },
+   {
+    "chain": "501",
+    "address": "XszvaiXGPwvk2nwb3o9C1CX4K6zH8sez11E6uyup6fe",
+    "issuer": "xStocks",
+    "symbol": "UNHx"
+   },
+   {
+    "chain": "1",
+    "address": "0x075756F3b6381a79633438fAA8964946bf40163d",
+    "issuer": "Ondo",
+    "symbol": "UNHon"
+   },
+   {
+    "chain": "56",
+    "address": "0x3385Cb29cCA0aC66f5d2354d13ef977b49A2510f",
+    "issuer": "Ondo",
+    "symbol": "UNHon"
+   },
+   {
+    "chain": "501",
+    "address": "kPBGL8vAwKN3UGmr9cjkM2dU79SC3nzTC9yu7F8ondo",
+    "issuer": "Ondo",
+    "symbol": "UNHon"
+   },
+   {
+    "chain": "501",
+    "address": "UNH43aWWHQYq8G516u8hMVrH7KgrQ92Mk4vvm6yTfeV",
+    "issuer": "Backpack",
+    "symbol": "UNH"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/UNHx.png"
+ }
+]
