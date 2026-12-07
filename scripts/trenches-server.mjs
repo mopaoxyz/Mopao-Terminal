@@ -701,8 +701,10 @@ createServer(async(req,res)=>{
   if(![wallet,address].every(value=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value))){res.writeHead(400);res.end('{}');return;}
   try{const rpc=async(method,params)=>{const response=await fetch(process.env.SOLANA_RPC_URL||'https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(10000)});const body=await response.json();if(!response.ok||body.error)throw Error('Balance unavailable');return body.result;};const [native,tokens]=await Promise.all([rpc('getBalance',[wallet,{commitment:'confirmed'}]),rpc('getTokenAccountsByOwner',[wallet,{mint:address},{encoding:'jsonParsed',commitment:'confirmed'}])]);let amount=0n;let decimals;for(const entry of tokens.value){const token=entry.account.data.parsed.info.tokenAmount;amount+=BigInt(token.amount);decimals=token.decimals;}if(decimals===undefined)decimals=(await quoteMetadata('501',address)).decimals;res.end(JSON.stringify({nativeAmount:String(native.value),tokenAmount:String(amount),tokenDecimals:decimals}));}catch{res.writeHead(502);res.end('{"error":"Balance unavailable"}');}return;
  }
+ // Our own token: the indexers have no profile for it, so its official links are set here.
+ const MOPAO_TOKEN='0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096',MOPAO_SOCIALS={website:'https://mopao.xyz',x:'https://x.com/mopaoxyz',telegram:'https://t.me/mopaoxyz'};
  if(url.pathname==='/api/trenches/socials'){
-  try{const chain=url.searchParams.get('chain'),address=url.searchParams.get('address')||'';const target=address.toLowerCase();let social;for(const entry of cache.values()){const t=Array.isArray(entry.data)?entry.data.find(t=>String(t.tokenAddress||t.tokenContractAddress||'').toLowerCase()===target):null;if(t?.social){social=t.social;break;}}const extra=await tokenSocials(chain,address).catch(()=>({}));res.end(JSON.stringify({...extra,...social}));}catch{res.writeHead(502);res.end('{}');}return;
+  try{const chain=url.searchParams.get('chain'),address=url.searchParams.get('address')||'';const target=address.toLowerCase();if(chain==='4663'&&target===MOPAO_TOKEN){res.end(JSON.stringify(MOPAO_SOCIALS));return;}let social;for(const entry of cache.values()){const t=Array.isArray(entry.data)?entry.data.find(t=>String(t.tokenAddress||t.tokenContractAddress||'').toLowerCase()===target):null;if(t?.social){social=t.social;break;}}const extra=await Promise.race([tokenSocials(chain,address).catch(()=>({})),new Promise(r=>setTimeout(r,6000,{}))]);res.end(JSON.stringify({...extra,...social}));}catch{res.writeHead(502);res.end('{}');}return;
  }
  if(url.pathname==='/api/trenches/terminal'){
   const kind=url.searchParams.get('kind'),chainQ=url.searchParams.get('chain'),addressQ=url.searchParams.get('address')||'';
@@ -800,7 +802,7 @@ createServer(async(req,res)=>{
      finish();
     }
    };
-   Promise.resolve().then(() => freeCandles(chain,address,bar)).then(v => accept(v,'geckoterminal'), () => accept(null,'geckoterminal'));
+   Promise.resolve().then(() => freeCandles(chain,address,bar,!url.searchParams.has('warm'))).then(v => accept(v,'geckoterminal'), () => accept(null,'geckoterminal'));
    fallbackTimer = setTimeout(() => {
     candleFeed(chain,address,bar).then(v => accept(v,'okx'), () => accept(null,'okx'));
    },400);
@@ -869,7 +871,7 @@ createServer(async(req,res)=>{
   const chain=url.searchParams.get('chain'),address=url.searchParams.get('address');
   if(!isTradeChain(chain)||!address||!validAddress(chain,address)){res.writeHead(400);res.end('{}');return;}
   // Token logo / name: DexScreener only has images of paid profiles, so the token's Trenches card fills them.
-  try{const free=await freeQuoteMetadata(chain,address).catch(()=>null);const meta=free||await quoteMetadata(chain,address);const card=cardFor(address);res.end(JSON.stringify(meta?{...meta,logo:meta.logo||card?.logoUrl||null,name:meta.name||card?.name,symbol:meta.symbol||card?.symbol}:meta));}catch{res.writeHead(502);res.end('{"error":"Quote metadata unavailable"}');}return;
+  try{const free=await freeQuoteMetadata(chain,address).catch(()=>null);const meta=free||await quoteMetadata(chain,address);if(meta&&chain==='4663'&&address.toLowerCase()==='0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096')meta.logo='https://app.mopao.xyz/mopao-token-logo.png';const card=cardFor(address);res.end(JSON.stringify(meta?{...meta,logo:meta.logo||card?.logoUrl||null,name:meta.name||card?.name,symbol:meta.symbol||card?.symbol}:meta));}catch{res.writeHead(502);res.end('{"error":"Quote metadata unavailable"}');}return;
  }
  if(url.pathname==='/api/trenches/protocols'){
   try{const metadata=await protocolMetadata();res.end(JSON.stringify({items:[...metadata.entries()].filter(([key])=>isTradeChain(key.split(':')[0])).map(([key,p])=>({chainIndex:key.split(':')[0],protocolName:p.protocolName,protocolLogo:p.protocolLogo})).sort((a,b)=>a.protocolName.localeCompare(b.protocolName))}));}catch{

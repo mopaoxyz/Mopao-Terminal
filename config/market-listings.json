@@ -27,5 +27,6 @@
   {"approved":true,"chain":"501","symbol":"ORCA","tokenAddress":"orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE","logo":"https://cdn.dexscreener.com/cms/images/bfd0d54a2ff7a764291354b848f3f05c8b6b89213b16b240807e9cb9a78dd128?width=800&height=800&quality=95&format=auto"},
   {"approved":true,"chain":"501","symbol":"USELESS","tokenAddress":"Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk","logo":"https://cdn.dexscreener.com/cms/images/4f8af59f26d45252fb4379d4b1a1e61d0b419fd34dab2ec9f3ba77585d1783cb?width=800&height=800&quality=95&format=auto"},
   {"approved":true,"chain":"8453","symbol":"VVV","tokenAddress":"0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf","logo":"https://cdn.dexscreener.com/cms/images/a581d4cf10079a278196c97485dda06cf4fb77d539a94f8d986be6d1f2445ddc?width=800&height=800&quality=95&format=auto"},
-  {"approved":true,"chain":"8453","symbol":"AERO","tokenAddress":"0x940181a94A35A4569E4529A3CDfB74e38FD98631","logo":"https://cdn.dexscreener.com/cms/images/f950c4e0a9ded4f6b5c811cf33570a65c6f7ea8630d937cd69065269e9dc3a03?width=800&height=800&quality=95&format=auto"}
+  {"approved":true,"chain":"8453","symbol":"AERO","tokenAddress":"0x940181a94A35A4569E4529A3CDfB74e38FD98631","logo":"https://cdn.dexscreener.com/cms/images/f950c4e0a9ded4f6b5c811cf33570a65c6f7ea8630d937cd69065269e9dc3a03?width=800&height=800&quality=95&format=auto"},
+  {"approved":true,"chain":"4663","symbol":"MOPAO","tokenAddress":"0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096","logo":"https://app.mopao.xyz/mopao-token-logo.png"}
 ]
