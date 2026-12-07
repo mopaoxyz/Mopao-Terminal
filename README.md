@@ -1,28 +1,79 @@
+<div align="center">
+
 # Mopao Terminal
 
-A multichain trading terminal for new tokens: live launches (Trenches), Spot markets, a cross-chain Bridge, Portfolio and an AI analyst, on BSC, Solana, Base, Ethereum and Robinhood Chain.
+**Every new launch, served hot.**
 
-- `web/` React + Vite app (Light and Dark themes, phone and desktop layouts).
-- `src/` API and AI analyst (Hono), also run as a Cloudflare Worker with a Durable Object (`src/worker.ts`).
-- `scripts/` Markets and Trenches data servers, plus `data-gateway.mjs`, the single token-protected door used in production.
-- `shared/` chain definitions shared by the app and the data servers.
+A multichain trading terminal: find new tokens, check them, and trade them in one place.
 
-## Local development
+[Open the app](https://app.mopao.xyz) | [Website](https://mopao.xyz) | [Docs](https://mopao.xyz/docs) | [X](https://x.com/mopaoxyz)
 
-Requires Node.js 22 or newer. Create a local `.env` with the API keys you need (never commit it), then start the servers listed in `start-local.cmd`: API on 3100, Trenches on 3102, Markets on 3104 and the web app on 5181.
+![Mopao Terminal](.github/assets/landing.png)
 
-The web type check is `cd web && npx tsc -b`.
+</div>
 
-## Deployment
+## Features
 
-- App: Cloudflare Worker `mopao-app` (`wrangler.app.jsonc`), served at `app.mopao.xyz`. Build the web app, then `npx wrangler deploy -c wrangler.app.jsonc`.
-- Data: Markets and Trenches in one container (`Dockerfile.data`) behind `scripts/data-gateway.mjs`. The Worker forwards `/api/markets` and `/api/trenches` to it with a shared token (`MOPAO_PROXY_TOKEN`); without the token the data service answers 401.
-- Secrets live only in Cloudflare and the data host as encrypted variables. Nothing secret belongs in this repository.
+| Feature | What it does |
+| --- | --- |
+| Trenches | Live feed of new launchpad tokens, from launch to graduation |
+| Spot | Charts, onchain trades, holders and risk checks, with market and limit orders |
+| Stocks | Tokenized stocks and ETFs with charts and news |
+| Bridge | Move native coins between networks |
+| Portfolio | Balances, positions and PnL across networks |
+| Mopao AI | Ask about a token or the market, answered from live data |
+
+**Networks:** Solana, BNB Chain, Ethereum, Base, Robinhood Chain and Elysium.
+
+When a number is not available, the app says so instead of showing zero or a guess.
+
+![Tokenized stocks](.github/assets/stocks.png)
+
+Tokenized stocks track share prices. They are not the shares themselves.
+
+## Project layout
+
+| Folder | Contents |
+| --- | --- |
+| `web/` | React and Vite app, phone and desktop layouts |
+| `src/` | API and AI assistant (Hono), also run as a Cloudflare Worker |
+| `scripts/` | Markets and Trenches data servers and the gateway in front of them |
+| `shared/` | Chain definitions used by the app and the servers |
+| `tests/` | Tests |
+
+## Run it locally
+
+Requires Node.js 22 or newer and your own API keys.
+
+```bash
+npm install
+npm --prefix web install
+cp .env.example .env
+cp web/.env.example web/.env.local
+```
+
+Fill in the keys, then start the four servers listed in `start-local.cmd` (Windows can run that file directly). The web app opens on http://localhost:5181.
+
+Type check the web app with `cd web && npx tsc -b`.
+
+Never commit your `.env` files.
+
+## $MOPAO
+
+The only official contract is on Robinhood Chain:
+
+```
+0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096
+```
+
+The only official channel is [x.com/mopaoxyz](https://x.com/mopaoxyz). Anything else claiming to be Mopao is not us.
+
+## Risk
+
+Trading new tokens is very risky and you can lose everything. Risk checks reduce that risk but do not remove it. Nothing here is financial advice.
 
 ## License
 
-Code: GNU AGPL-3.0. If you run a modified version as a service, you must publish your changes.
+Code: [GNU AGPL-3.0](LICENSE). If you run a modified version as a service, you must publish your changes.
 
 The Mopao name, logo, mascot and artwork are not covered by that license. Do not use them for your own product or token. Third-party names and logos belong to their owners.
-
-The only official $MOPAO contract is `0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096` on Robinhood Chain. The only official channel is [x.com/mopaoxyz](https://x.com/mopaoxyz).
