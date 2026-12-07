@@ -1,35 +1,71 @@
 <div align="center">
 
-# Mopao Terminal
+<a href="https://app.mopao.xyz"><img src=".github/assets/banner.png" alt="Mopao Terminal: every new launch, served hot" width="100%"></a>
 
-**Every new launch, served hot.**
+<p>
+<a href="https://app.mopao.xyz"><img src="https://img.shields.io/badge/Launch_App-ee6a24?style=for-the-badge" alt="Launch App"></a>
+<a href="https://mopao.xyz/docs"><img src="https://img.shields.io/badge/Docs-3d2316?style=for-the-badge" alt="Docs"></a>
+<a href="https://mopao.xyz"><img src="https://img.shields.io/badge/Website-f59e57?style=for-the-badge" alt="Website"></a>
+<a href="https://x.com/mopaoxyz"><img src="https://img.shields.io/badge/Follow-000000?style=for-the-badge&logo=x" alt="Follow on X"></a>
+</p>
 
-A multichain trading terminal: find new tokens, check them, and trade them in one place.
+<p>
+<img src="https://img.shields.io/badge/license-AGPL--3.0-ee6a24" alt="AGPL-3.0">
+<img src="https://img.shields.io/badge/React-20232a?logo=react" alt="React">
+<img src="https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white" alt="Vite">
+<img src="https://img.shields.io/badge/Cloudflare_Workers-f38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers">
+</p>
 
-[Open the app](https://app.mopao.xyz) | [Website](https://mopao.xyz) | [Docs](https://mopao.xyz/docs) | [X](https://x.com/mopaoxyz)
+**Find new tokens, check them, and trade them in one place.**
 
-![Mopao Terminal](.github/assets/landing.png)
+<br>
+
+<img src=".github/assets/landing.png" alt="mopao.xyz" width="92%">
 
 </div>
 
-## Features
+## 🥟 What's inside
 
-| Feature | What it does |
-| --- | --- |
-| Trenches | Live feed of new launchpad tokens, from launch to graduation |
-| Spot | Charts, onchain trades, holders and risk checks, with market and limit orders |
-| Stocks | Tokenized stocks and ETFs with charts and news |
-| Bridge | Move native coins between networks |
-| Portfolio | Balances, positions and PnL across networks |
-| Mopao AI | Ask about a token or the market, answered from live data |
+<table>
+<tr>
+<td width="33%" valign="top"><h3>🔥 Trenches</h3>Live feed of new launchpad tokens, from launch to graduation.</td>
+<td width="33%" valign="top"><h3>📈 Spot</h3>Charts, onchain trades, holders and risk checks, with market and limit orders.</td>
+<td width="33%" valign="top"><h3>🏛️ Stocks</h3>Tokenized stocks and ETFs with charts and news.</td>
+</tr>
+<tr>
+<td valign="top"><h3>🌉 Bridge</h3>Move native coins between networks.</td>
+<td valign="top"><h3>👜 Portfolio</h3>Balances, positions and PnL across networks.</td>
+<td valign="top"><h3>🤖 Mopao AI</h3>Ask about a token or the market, answered from live data.</td>
+</tr>
+</table>
 
-**Networks:** Solana, BNB Chain, Ethereum, Base, Robinhood Chain and Elysium.
+<div align="center">
 
-When a number is not available, the app says so instead of showing zero or a guess.
+**Solana | BNB Chain | Ethereum | Base | Robinhood Chain | Elysium**
 
-![Tokenized stocks](.github/assets/stocks.png)
+</div>
+
+> When a number is not available, the app says so instead of showing zero or a guess.
+
+## 📊 Tokenized stocks
+
+<div align="center"><img src=".github/assets/stocks.png" alt="Stocks board" width="92%"></div>
 
 Tokenized stocks track share prices. They are not the shares themselves.
+
+## ⚙️ How it fits together
+
+```mermaid
+flowchart LR
+  U([Trader]) --> W["web: React app"]
+  W --> A["src: API and AI (Cloudflare Worker)"]
+  A --> G["scripts: data gateway"]
+  G --> M["Markets server"]
+  G --> T["Trenches server"]
+  M --> D[("Chains and market data")]
+  T --> D
+```
 
 ## Project layout
 
