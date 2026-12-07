@@ -95,6 +95,7 @@ function Logo() {
 
 const mopaoLinks = [
   { label: "Docs", href: docsPath, icon: <BookOpen size={17} aria-hidden="true" /> },
+  { label: "Telegram", href: () => "https://t.me/mopaoxyz", icon: <img src="/socials/telegram-official.svg" alt="" /> },
   { label: "X", href: () => "https://x.com/mopaoxyz", icon: <img className="community-brand-x" src="/socials/x.svg" alt="" /> },
 ];
 
@@ -394,6 +395,7 @@ export function Shell() {
             <summary aria-label="Mopao links">Links</summary>
             <div className="mopao-profile-menu">
               <a href={docsPath()} target="_blank" rel="noopener noreferrer"><BookOpen size={15}/> Docs</a>
+              <a href="https://t.me/mopaoxyz" target="_blank" rel="noopener noreferrer"><img src="/socials/telegram-official.svg" width="15" height="15" alt=""/> Telegram</a>
               <a href="https://x.com/mopaoxyz" target="_blank" rel="noopener noreferrer"><img src="/socials/x.svg" width="15" height="15" alt=""/> X</a>
             </div>
           </details>

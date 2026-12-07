@@ -175,6 +175,7 @@ export default function Docs() {
           ))}
           <GatedLink to="/trenches" className="dc-btn dc-side-app">Enter App</GatedLink>
           <div className="dc-side-foot">
+            <a href="https://t.me/mopaoxyz" target="_blank" rel="noreferrer">Telegram</a>
             <a href={SOCIALS[0].href} target="_blank" rel="noreferrer">X</a>
           </div>
         </aside>

@@ -8,6 +8,7 @@
 | 应用 | [app.mopao.xyz](https://app.mopao.xyz) |
 | 文档 | [mopao.xyz/docs](https://mopao.xyz/docs) |
 | X | [@mopaoxyz](https://x.com/mopaoxyz) |
+| Telegram | [t.me/mopaoxyz](https://t.me/mopaoxyz) |
 | GitHub | [mopaoxyz/Mopao-Terminal](https://github.com/mopaoxyz/Mopao-Terminal) |
 | Pons | [ponsfamily.com/profile/mopaodev](https://ponsfamily.com/profile/mopaodev) |
 
