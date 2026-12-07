@@ -12,17 +12,18 @@ const V3_SWAP = '0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcc
 const PCS_V3_SWAP = '0x19b47279256b2a23a1665c810c8d55a1758940ee09377d4f8d26497a3577dc83';
 const V4_SWAP = '0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f'; // Swap(bytes32 id, sender, int128 a0, int128 a1, ...)
 const POOL_TOPICS = [V2_SWAP, AERO_V2_SWAP, V3_SWAP, PCS_V3_SWAP];
-const V4_POOL_MANAGER = {'99901': '0xe2e105d3f7209a9da11f83ccf3e7398a753823f1', '1': '0x000000000004444c5dc75cb358380d2e3de08a90', '8453': '0x498581ff718922c3f8e6a244956af099b2652b2b', '56': '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df'};
+const V4_POOL_MANAGER = {'4663': '0x8366a39cc670b4001a1121b8f6a443a643e40951', '99901': '0xe2e105d3f7209a9da11f83ccf3e7398a753823f1', '1': '0x000000000004444c5dc75cb358380d2e3de08a90', '8453': '0x498581ff718922c3f8e6a244956af099b2652b2b', '56': '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df'};
 // Log-friendly endpoints (some defaults cap or refuse eth_getLogs) and how far back to look. Robinhood makes blocks
 // very fast (400k blocks ~ 12 h) and its RPC answers wide ranges in ~0.5 s.
 const LOGS = {
  '56': {url: 'https://bsc-rpc.publicnode.com', near: 2_000, far: 20_000},
  '8453': {url: 'https://base-rpc.publicnode.com', near: 2_000, far: 5_000},
  '1': {url: null, near: 1_000, far: 5_000},
- '4663': {url: null, near: 40_000, far: 400_000},
+ '4663': {url: null, near: 29_000, far: 400_000},
  '99901': {url: null, near: 10_000, far: 100_000}, // Elysium ~0.42s blocks, Kinetiq RPC answers 100k-block ranges
 };
 const WANT = 60;
+const MAX_SPAN = {'4663': 29_000};
 
 const rpcUrl = chain => LOGS[chain]?.url || EVM_CHAINS[chain].rpc(process.env);
 // Public endpoints cap JSON-RPC batches (~10-20 calls), so big batches go out as parallel chunks of 10.
@@ -105,7 +106,18 @@ async function read(chain, address, knownPool) {
  // Recent range and a wider one at once: busy tokens fill WANT in the recent range, quiet ones need the wider one.
  // A refused read is retried once on the chain's default RPC.
  const filter = from => ({address: v4 ? manager : id, topics: v4 ? [V4_SWAP, id] : [POOL_TOPICS], fromBlock: hex(from), toBlock: hex(head)});
- const getLogs = from => rpc(chain, 'eth_getLogs', [filter(from)]).catch(() => rpc(chain, 'eth_getLogs', [filter(from)], EVM_CHAINS[chain].rpc(process.env))).catch(() => null);
+ const getRange = f => rpc(chain, 'eth_getLogs', [f]).catch(() => rpc(chain, 'eth_getLogs', [f], EVM_CHAINS[chain].rpc(process.env)));
+ const getLogs = from => (head - from > (MAX_SPAN[chain] || Infinity) ? chunked(from) : getRange(filter(from))).catch(() => null);
+ // Some RPCs refuse long ranges: read newest first in allowed pieces and stop once there are enough trades.
+ const chunked = async from => {
+  const span = MAX_SPAN[chain], found = [];
+  for (let to = head; to >= from && found.length < WANT; to -= span * 4) {
+   const parts = [0, 1, 2, 3].map(i => to - i * span).filter(end => end >= from)
+    .map(end => getRange({...filter(from), fromBlock: hex(Math.max(from, end - span + 1)), toBlock: hex(end)}));
+   found.unshift(...(await Promise.all(parts)).reverse().flat());
+  }
+  return found;
+ };
  const created = Number(knownPool?.createdBlock);
  const coversLaunch = Number.isSafeInteger(created) && created > 0 && created <= head && head - created <= range.near;
  let logs;
