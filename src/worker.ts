@@ -154,6 +154,8 @@ export default {
       const headers = new Headers(request.headers);
       headers.set("x-mopao-proxy", typeof env.MOPAO_PROXY_TOKEN === "string" ? env.MOPAO_PROXY_TOKEN : "");
       headers.delete("cookie");
+      // Rate limits on the data service count by visitor; always overwritten so a caller cannot pick its own.
+      headers.set("x-mopao-client", request.headers.get("cf-connecting-ip") || "unknown");
       try {
         const upstream = await fetch(new URL(incoming.pathname + incoming.search, env.DATA_ORIGIN).toString(), { method: request.method, headers, body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body, redirect: "manual" } as RequestInit);
         const result = new Response(upstream.body as unknown as BodyInit, upstream as unknown as ResponseInit);

@@ -102,13 +102,32 @@ export async function confirmedFlow(read, {attempts = 15, timeout = 10000, wait 
  throw Error('Transaction not found yet');
 }
 
+// The record endpoint is public and every lookup costs RPC calls and disk, so both are bounded.
+const MAX_WALLET_ENTRIES = 2000, MAX_ENTRIES = 100000;
+let total = Object.values(ledger).reduce((sum, list) => sum + list.length, 0);
+export function createRecordGuard({perMinute = 12, perClient = 3, overall = 30, now = Date.now} = {}) {
+ const recent = new Map(), running = new Map();
+ let active = 0;
+ /** Returns a release function, or null when this caller has to wait. */
+ return client => {
+  const at = now();
+  if (recent.size > 5000) for (const [key, times] of recent) if (at - times.at(-1) >= 60000) recent.delete(key);
+  const times = (recent.get(client) || []).filter(time => at - time < 60000);
+  if (times.length >= perMinute || (running.get(client) || 0) >= perClient || active >= overall) return null;
+  times.push(at); recent.set(client, times);
+  active++; running.set(client, (running.get(client) || 0) + 1);
+  return () => { active--; const left = running.get(client) - 1; if (left) running.set(client, left); else running.delete(client); };
+ };
+}
+
 /** Verify a confirmed trade on-chain and add it to its signer's ledger. Retries while the tx propagates (~45s). */
 export async function recordTrade(chain, txHash) {
  if (!isTradeChain(chain)) throw Error('Unsupported network');
  if (!(isEvm(chain) ? /^0x[0-9a-fA-F]{64}$/ : /^[1-9A-HJ-NP-Za-km-z]{64,90}$/).test(txHash)) throw Error('Invalid transaction hash');
  const flow = await confirmedFlow(() => isEvm(chain) ? readEvm(chain, txHash) : readSolana(txHash));
- const key = walletKey(chain, flow.wallet), list = ledger[key] ||= [];
+ const key = walletKey(chain, flow.wallet), list = ledger[key] || [];
  if (list.some(e => e.tx === txHash)) return list.filter(e => e.tx === txHash);
+ if (total >= MAX_ENTRIES || list.length >= MAX_WALLET_ENTRIES) throw Error('Trade history is full');
  let usdLeg = null;
  const stableUsd = [...flow.deltas].filter(([t]) => isStable(chain, t)).reduce((s, [t, raw]) => flow.decimals.get(t) == null ? NaN : s + Number(units(raw, flow.decimals.get(t))), 0);
  const nativeAmount = flow.nativeRaw === null ? null : Number(units(flow.nativeRaw, flow.nativeDecimals));
@@ -127,6 +146,8 @@ export async function recordTrade(chain, txHash) {
   list.push(entry); added.push(entry);
  }
  if (!added.length) throw Error('No token trade found in this transaction');
+ // Stored only once there is a trade, so a lookup that finds none leaves nothing behind.
+ ledger[key] = list; total += added.length;
  list.sort((a, b) => a.time - b.time);
  save();
  return added;

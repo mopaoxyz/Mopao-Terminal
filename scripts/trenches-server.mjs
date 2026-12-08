@@ -18,7 +18,7 @@ import {runItUpRows, pickhooksRows, setRunItUpListener} from './runitup.mjs';
 import {touchStream, streamItems, setStreamListener, learnMetadata, streamGraduating, streamGraduated, streamChains, solanaTerminal} from './trench-stream.mjs';
 import {readFileSync, writeFileSync, mkdirSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
-import {recordTrade, ledgerTrades} from './trade-ledger.mjs';
+import {recordTrade,createRecordGuard, ledgerTrades} from './trade-ledger.mjs';
 import {decorateProtocol, learnProtocolLogo, canonicalProtocol} from './launchpad-logos.mjs';
 import {learnHooksFrom, evmTerminal, evmGraduating, pollErrors, factoryBrand, evmItems} from './trench-evm-stream.mjs';
 import {dexPaid, setDexPaidListener} from './dex-paid.mjs';
@@ -676,6 +676,7 @@ function observeVolumeFromMixed(chain, items) {
  for (const t of items) if (t.protocolId) sums.set(t.protocolId, (sums.get(t.protocolId) || 0) + (Number(t.market?.volumeUsd1h) || 0));
  for (const [protocolId, volume] of sums) { const key = `${chain}:${protocolId}`, old = protocolVolume.get(key); if (!old || volume > old.volume) protocolVolume.set(key, {volume, time: Date.now()}); }
 }
+const recordGuard=createRecordGuard();
 createServer(async(req,res)=>{
  res.setHeader('Content-Type','application/json');
  const url=new URL(req.url,'http://localhost');
@@ -854,7 +855,9 @@ createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   const origin=req.headers.origin;
   if(origin&&!/^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)(:\d+)?$/.test(origin)){res.writeHead(403);res.end('{"error":"Origin not allowed"}');return;}
-  try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024)throw Error('Request too large');}const input=JSON.parse(raw);res.end(JSON.stringify({entries:await recordTrade(String(input.chain||''),String(input.txHash||''))}));}catch(error){res.writeHead(422);res.end(JSON.stringify({error:error.message||'Trade could not be recorded'}));}return;
+  const release=recordGuard(String(req.headers['x-mopao-client']||req.socket.remoteAddress||''));
+  if(!release){res.writeHead(429,{'Retry-After':'60'});res.end('{"error":"Too many requests. Try again in a minute."}');return;}
+  try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024)throw Error('Request too large');}const input=JSON.parse(raw);res.end(JSON.stringify({entries:await recordTrade(String(input.chain||''),String(input.txHash||''))}));}catch(error){res.writeHead(422);res.end(JSON.stringify({error:error.message||'Trade could not be recorded'}));}finally{release();}return;
  }
  if(url.pathname==='/api/trenches/trade-config'){
   const config=tradeConfiguration();res.end(JSON.stringify({feeBps:config.feeBps,feePercent:config.feePercent,bscFeeConfigured:Boolean(config.recipients.bsc),solanaFeeConfigured:Boolean(config.recipients.solana),executionEnabled:config.executionEnabled}));return;

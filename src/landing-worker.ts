@@ -33,6 +33,8 @@ export default {
     const headers = new Headers(response.headers);
     headers.set("Cache-Control", "no-cache");
     headers.set("X-Robots-Tag", "index, follow");
+    headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+    headers.set("X-Frame-Options", "SAMEORIGIN");
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   },
 };
