@@ -103,15 +103,24 @@ export async function portfolioSnapshot(chain, wallet, {lite = false} = {}) {
     const last = lastSnapshot(chain, wallet), sources = {assets: okx.assets ? 'okx' : null, positions: okx.positions ? 'okx' : null};
     let {assets, positions, complete, summary} = okx;
     const notes = [];
+    // Tokens this wallet is known to hold: Mopao trades, what was seen before, positions, and MOPAO itself.
+    const known = [...new Set([...ledgerEntries(chain, wallet).map(e => e.token), ...(last?.assets || []).filter(x => !x.native).map(x => x.address),
+      ...[...(positions || []), ...(last?.positions || [])].map(p => p.address), ...(chain === '4663' ? ['0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096'] : [])].filter(Boolean))];
     if (!assets) {
-      // Also check tokens the wallet has positions in, and MOPAO itself: after a restart nothing is remembered yet,
-      // and a holding must not vanish just because the balance indexer is out of quota.
-      const known = [...new Set([...ledgerEntries(chain, wallet).map(e => e.token), ...(last?.assets || []).filter(a => !a.native).map(a => a.address),
-        ...[...(positions || []), ...(last?.positions || [])].map(p => p.address), ...(chain === '4663' ? ['0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096'] : [])].filter(Boolean))];
       const result = await fallbackAssets(chain, wallet, known).catch(() => null);
       if (result) {
         assets = result.assets; sources.assets = 'rpc';
         if (!result.complete) notes.push('Balances read on-chain for tokens Mopao already knows in this wallet; other tokens may be missing.');
+      }
+    } else if (chain !== '501') {
+      // The indexer sometimes answers with only part of the wallet, so ask the chain about every known token it left out.
+      const listed = new Set(assets.map(x => keyFor(chain, x.address)));
+      const missing = known.filter(address => !listed.has(keyFor(chain, address))).slice(0, 25);
+      if (missing.length) {
+        const wanted = new Set(missing.map(address => keyFor(chain, address)));
+        const result = await fallbackAssets(chain, wallet, missing).catch(() => null);
+        const found = (result?.assets || []).filter(x => !x.native && wanted.has(keyFor(chain, x.address)) && Number(x.balance) > 0);
+        if (found.length) { assets = [...assets, ...found]; sources.assets = 'okx+rpc'; }
       }
     }
     // An indexer that answers with an empty or partial list must not hide trades made in Mopao.

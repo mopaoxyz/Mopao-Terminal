@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { ArrowDownToLine, Wallet } from "lucide-react";
 import { useMopaoWallet } from "../lib/mopao-wallet";
-import { formatUsd, knownTotal, usePortfolioBalanceSnapshot } from "../lib/portfolio-data";
+import { formatUsd, knownTotal, useSharedBalanceSnapshot } from "../lib/portfolio-data";
 import { WalletDeposit } from "./WalletDeposit";
 
 /** Small wallet card at the bottom of the sidebar: real balance across the trade chains + Deposit.
@@ -10,12 +10,12 @@ import { WalletDeposit } from "./WalletDeposit";
 export function SidebarWallet() {
   const wallet = useMopaoWallet();
   const [depositOpen, setDepositOpen] = useState(false);
-  const sol = usePortfolioBalanceSnapshot("501", wallet.solAddress);
-  const bsc = usePortfolioBalanceSnapshot("56", wallet.evmAddress);
-  const base = usePortfolioBalanceSnapshot("8453", wallet.evmAddress);
-  const eth = usePortfolioBalanceSnapshot("1", wallet.evmAddress);
-  const hood = usePortfolioBalanceSnapshot("4663", wallet.evmAddress);
-  const ely = usePortfolioBalanceSnapshot("99901", wallet.evmAddress);
+  const sol = useSharedBalanceSnapshot("501", wallet.solAddress);
+  const bsc = useSharedBalanceSnapshot("56", wallet.evmAddress);
+  const base = useSharedBalanceSnapshot("8453", wallet.evmAddress);
+  const eth = useSharedBalanceSnapshot("1", wallet.evmAddress);
+  const hood = useSharedBalanceSnapshot("4663", wallet.evmAddress);
+  const ely = useSharedBalanceSnapshot("99901", wallet.evmAddress);
 
   if (!wallet.configured) return null;
   if (!wallet.authenticated) {

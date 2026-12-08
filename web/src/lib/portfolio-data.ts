@@ -1,4 +1,4 @@
-import {useQueries, useQuery, type QueryClient} from '@tanstack/react-query';
+import {useQueries, useQuery, type QueryClient, skipToken} from '@tanstack/react-query';
 import {formatUnits} from 'viem';
 import {portfolioPublicClient} from './portfolio-chain';
 import networkCatalog from './portfolio-networks.json';
@@ -39,6 +39,22 @@ export type PortfolioSnapshot = {
 };
 export type PortfolioHistory = {chain: string; wallet: string; begin: number; end: number; timeZone: string; asOf: number; daily: {date: string; pnl: number | null}[]; complete: boolean; realized: number | null};
 
+/** When the balance indexer is down the server can only list some tokens. Keep the ones this browser saw a moment ago
+    (10 minutes at most, marked as saved) so the total does not drop and jump back. */
+export function keepRecentAssets(data: PortfolioSnapshot & {sources?: {assets?: string | null}}, now = Date.now()): PortfolioSnapshot {
+  if (!data.assets) return data;
+  const key = `mopao.portfolio.assets.${data.chain}.${data.wallet.toLowerCase()}`;
+  try {
+    if (data.sources?.assets?.startsWith('okx')) { localStorage.setItem(key, JSON.stringify({at: now, assets: data.assets})); return data; }
+    const saved = JSON.parse(localStorage.getItem(key) || 'null') as {at: number; assets: NonNullable<PortfolioSnapshot['assets']>} | null;
+    if (!saved || now - saved.at > 600000) return data;
+    const listed = new Set(data.assets.map(a => a.address.toLowerCase()));
+    const missing = saved.assets.filter(a => !listed.has(a.address.toLowerCase()));
+    if (!missing.length) return data;
+    const assets = [...data.assets, ...missing];
+    return {...data, assets, totalValue: assets.reduce((sum, a) => sum + (a.value ?? 0), 0), stale: true, asOf: saved.at};
+  } catch { return data; }
+}
 async function read<T>(params: Record<string, string>, signal: AbortSignal): Promise<T> {
   const response = await fetch('/api/trenches/portfolio?' + new URLSearchParams(params), {signal, cache: 'no-store'});
   const data = await response.json();
@@ -46,13 +62,19 @@ async function read<T>(params: Record<string, string>, signal: AbortSignal): Pro
   // Never display cached data from a different account or network.
   const equal = params.chain !== '501' ? String(data.wallet).toLowerCase() === params.wallet.toLowerCase() : data.wallet === params.wallet;
   if (data.chain !== params.chain || !equal) throw new Error('Portfolio wallet mismatch.');
-  return data;
+  return params.kind === 'history' ? data : keepRecentAssets(data) as T;
 }
 /** Balances + native price only (no OKX PnL call): for Quick Buy sizing. Shares the 'portfolio' key prefix so trades refresh it. */
 export function usePortfolioBalanceSnapshot(chain: string, wallet?: string) {
   return useQuery({queryKey: ['portfolio', chain, wallet, 'snapshot-lite'], enabled: Boolean(wallet),
     queryFn: ({signal}) => read<PortfolioSnapshot>({chain, wallet: wallet!, lite: '1'}, signal),
     staleTime: 15000, refetchInterval: 30000, retry: 1});
+}
+/** For the sidebar total: reuse the full snapshot when the Portfolio page already has it, so both show the same number. Never fetches it. */
+export function useSharedBalanceSnapshot(chain: string, wallet?: string) {
+  const full = useQuery<PortfolioSnapshot>({queryKey: ['portfolio', chain, wallet, 'snapshot'], queryFn: skipToken});
+  const lite = usePortfolioBalanceSnapshot(chain, wallet);
+  return {data: full.data ?? lite.data, isLoading: !full.data && !lite.data && lite.isLoading};
 }
 // OKX portfolio (PnL/positions) endpoints are quota-limited (HTTP 402 once exhausted, seen 2026-11-12): poll gently.
 export function usePortfolioSnapshot(chain: string, wallet?: string) {
