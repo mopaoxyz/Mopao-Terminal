@@ -104,7 +104,10 @@ export async function portfolioSnapshot(chain, wallet, {lite = false} = {}) {
     let {assets, positions, complete, summary} = okx;
     const notes = [];
     if (!assets) {
-      const known = [...ledgerEntries(chain, wallet).map(e => e.token), ...(last?.assets || []).filter(a => !a.native).map(a => a.address)];
+      // Also check tokens the wallet has positions in, and MOPAO itself: after a restart nothing is remembered yet,
+      // and a holding must not vanish just because the balance indexer is out of quota.
+      const known = [...new Set([...ledgerEntries(chain, wallet).map(e => e.token), ...(last?.assets || []).filter(a => !a.native).map(a => a.address),
+        ...[...(positions || []), ...(last?.positions || [])].map(p => p.address), ...(chain === '4663' ? ['0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096'] : [])].filter(Boolean))];
       const result = await fallbackAssets(chain, wallet, known).catch(() => null);
       if (result) {
         assets = result.assets; sources.assets = 'rpc';

@@ -37,3 +37,4 @@
 .pf-actions { white-space: nowrap; text-align: right; }
 .pf-share-card { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; vertical-align: middle; border: 1px solid var(--mp-line); border-radius: 8px; background: none; color: var(--mp-ink-2); cursor: pointer; }
 .pf-share-card:hover { color: var(--mp-ink); border-color: var(--mp-ink-3); }
+td.pf-actions .pf-share-card:last-child { margin: 0 0 0 8px; }
