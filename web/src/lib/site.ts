@@ -28,3 +28,7 @@ export const landingHref = () => (isDocsHost() ? `${LANDING_ORIGIN}/` : isLandin
 
 /** Switch for the Stocks menu, tab and /stocks page. */
 export const STOCKS_ENABLED: boolean = true;
+
+
+/** Per-token PnL share card, released. */
+export const PNL_CARD_PREVIEW = true;

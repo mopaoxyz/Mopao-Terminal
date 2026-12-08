@@ -33,3 +33,7 @@
 .pf-source-note.is-stale { background: rgba(214, 140, 30, .12); color: #7a4d0c; }
 /* The older ".vault-table-wrap td:first-child img" rule made the chain badge as big as the logo, hiding it. */
 .vault-table-wrap td:first-child .pf-avatar>img{margin:0;width:30px;height:30px}.vault-table-wrap td:first-child .pf-avatar>img.pf-chain-badge{width:15px;height:15px}
+
+.pf-actions { white-space: nowrap; text-align: right; }
+.pf-share-card { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; vertical-align: middle; border: 1px solid var(--mp-line); border-radius: 8px; background: none; color: var(--mp-ink-2); cursor: pointer; }
+.pf-share-card:hover { color: var(--mp-ink); border-color: var(--mp-ink-3); }

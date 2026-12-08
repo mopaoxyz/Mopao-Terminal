@@ -4,6 +4,9 @@ import {useQuery} from '@tanstack/react-query';
 import {paymentAssets} from './PayFrom';
 import './portfolio-pro.css';
 import networkCatalog from '../lib/portfolio-networks.json';
+import {Share2} from 'lucide-react';
+import {exportPnlCard} from '../lib/export-pnl-card';
+import {PNL_CARD_PREVIEW} from '../lib/site';
 import {formatUsd, pnlClass, type PortfolioSnapshot, type PortfolioHistory, type PortfolioPosition} from '../lib/portfolio-data';
 import {compactPrice} from '../lib/compact-price';
 import {compactNumber} from './TerminalData';
@@ -30,6 +33,13 @@ export function TokenIdentity({chain, address, symbol, showChain, logoHint}: {ch
     <span className="pf-avatar">{logo ? <img src={logo} alt="" onError={() => setBroken(true)}/> : <span className="portfolio-token-initial">{symbol.slice(0, 2)}</span>}{badge && <img className="pf-chain-badge" src={badge} alt=""/>}</span>
     <span className="pf-token-name"><strong>{symbol}</strong>{native ? <small>{native.name}</small> : meta.data?.name && meta.data.name !== symbol && <small>{meta.data.name}</small>}</span>
   </span>;
+}
+function ShareCard({position}: {position: PortfolioPosition}) {
+  const pnl = position.closed ? position.realized : position.pnl;
+  if (!PNL_CARD_PREVIEW || pnl === null) return null;
+  return <button type="button" className="pf-share-card" aria-label={'Download PnL card for ' + position.symbol} title="Download PnL card"
+    onClick={event => { const tokenLogo = event.currentTarget.closest('tr')?.querySelector<HTMLImageElement>('.pf-avatar img:not(.pf-chain-badge)')?.src;
+      void exportPnlCard({tokenLogo, symbol: position.symbol, network: networkCatalog.find(n => n.id === position.chain)?.name ?? 'Mopao Terminal', closed: position.closed, pnl, percent: position.pnlPercent, bought: position.bought, sold: position.sold, value: position.value}).catch(() => {}); }}><Share2 size={13}/></button>;
 }
 function Profit({value, percent}: {value: number | null; percent?: number | null}) {
   return <span className={pnlClass(value)}>{formatUsd(value, true)}{percent != null && <small className="portfolio-pnl-percent">{percent > 0 ? '+' : ''}{percent.toFixed(2)}%</small>}</span>;
@@ -80,7 +90,7 @@ export function PortfolioLiveTable({data, loading, error, tab, search, chain, si
         <td className="pf-num"><span className="pf-value">{usd(asset.value)}</span>{share != null && <span className="pf-share"><i style={{background: `linear-gradient(90deg,var(--mp-accent, #1d837d) ${Math.max(2, share)}%,var(--mp-accent-dim, rgba(29,131,125,.14)) 0)`}}/><small>{share < 0.1 ? '<0.1' : share.toFixed(1)}%</small></span>}</td>
         <td className="pf-num"><Profit value={position?.unrealized ?? null}/></td>
       </tr>;
-    }) : positions.map(position => <tr key={position.chain + ':' + position.address} className={(TRADE_CHAINS as readonly string[]).includes(position.chain) ? 'pf-row-link' : undefined} onClick={e => { if ((TRADE_CHAINS as readonly string[]).includes(position.chain) && !(e.target as HTMLElement).closest('a,button')) navigate(`/trade/${position.chain}/${encodeURIComponent(position.address)}`); }}><td><TokenIdentity chain={position.chain || chain} address={position.address} symbol={position.symbol} showChain={multi}/></td><td className="pf-num">{usd(position.bought)}</td><td className="pf-num">{usd(position.sold)}</td>{tab === 'Open Position' && <td className="pf-num">{usd(position.value)}</td>}<td className="pf-num"><Profit value={tab === 'Open Position' ? position.pnl : position.realized} percent={position.pnlPercent}/></td><td><TradeLink position={position}/></td></tr>)}
+    }) : positions.map(position => <tr key={position.chain + ':' + position.address} className={(TRADE_CHAINS as readonly string[]).includes(position.chain) ? 'pf-row-link' : undefined} onClick={e => { if ((TRADE_CHAINS as readonly string[]).includes(position.chain) && !(e.target as HTMLElement).closest('a,button')) navigate(`/trade/${position.chain}/${encodeURIComponent(position.address)}`); }}><td><TokenIdentity chain={position.chain || chain} address={position.address} symbol={position.symbol} showChain={multi}/></td><td className="pf-num">{usd(position.bought)}</td><td className="pf-num">{usd(position.sold)}</td>{tab === 'Open Position' && <td className="pf-num">{usd(position.value)}</td>}<td className="pf-num"><Profit value={tab === 'Open Position' ? position.pnl : position.realized} percent={position.pnlPercent}/></td><td className="pf-actions"><ShareCard position={position}/><TradeLink position={position}/></td></tr>)}
     {(tab === 'Balance' ? !assets.length : !positions.length) && <tr className="vault-balances-empty"><td colSpan={columns.length}>{empty}</td></tr>}
   </tbody></table>
   {tab === 'Balance' && signedIn && searched.length > 0 && <div className="pf-table-foot"><label><input type="checkbox" checked={hideDust} onChange={toggleDust}/>Hide small &amp; unpriced balances</label>{hideDust && hidden > 0 && <span>{hidden} hidden</span>}</div>}</div>;

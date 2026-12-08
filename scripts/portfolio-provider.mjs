@@ -111,14 +111,19 @@ export async function portfolioSnapshot(chain, wallet, {lite = false} = {}) {
         if (!result.complete) notes.push('Balances read on-chain for tokens Mopao already knows in this wallet; other tokens may be missing.');
       }
     }
-    if (!lite && !positions) {
+    // An indexer that answers with an empty or partial list must not hide trades made in Mopao.
+    const indexed = new Set((positions || []).map(p => keyFor(chain, p.address)));
+    const unlisted = !lite && positions && ledgerEntries(chain, wallet).some(e => !indexed.has(keyFor(chain, e.token)));
+    if (!lite && (!positions || unlisted)) {
       const price = address => assets?.find(a => !a.native && keyFor(chain, a.address) === keyFor(chain, address))?.price ?? null;
       const balance = address => { const a = assets?.find(x => !x.native && keyFor(chain, x.address) === keyFor(chain, address)); return assets ? a ? Number(a.balance) : 0 : null; };
       const symbol = address => assets?.find(a => keyFor(chain, a.address) === keyFor(chain, address))?.symbol || last?.positions?.find(p => keyFor(chain, p.address) === keyFor(chain, address))?.symbol;
-      positions = ledgerPositions(chain, wallet, price, balance, symbol); sources.positions = 'mopao'; complete = true;
+      const own = ledgerPositions(chain, wallet, price, balance, symbol).filter(p => !indexed.has(keyFor(chain, p.address)));
+      sources.positions = positions ? 'okx+mopao' : 'mopao'; complete = positions ? complete : true;
+      positions = [...(positions || []), ...own];
       const closed = positions.filter(p => p.closed);
       summary = {realized: sumKnown(positions, 'realized'), unrealized: sumKnown(positions, 'unrealized'), tokensTraded: positions.length,
-        transactions: positions.reduce((n, p) => n + p.buyCount + p.sellCount, 0),
+        transactions: positions.every(p => p.buyCount !== null && p.sellCount !== null) ? positions.reduce((n, p) => n + p.buyCount + p.sellCount, 0) : null,
         winRate: closed.length && closed.every(p => p.realized !== null) ? closed.filter(p => p.realized > 0).length / closed.length * 100 : null};
       notes.push('PnL covers trades made in Mopao; tokens traded elsewhere show balance only.');
     }
@@ -202,7 +207,9 @@ export async function portfolioHistory(chain, wallet, begin, end, timeZone) {
   if (begin > Date.now()) return {chain, wallet, begin, end, timeZone, asOf: Date.now(), daily: [], complete: true, realized: null};
   return cached(`history:${chain}:${wallet}:${begin}:${end}:${timeZone}`, 10000, async () => {
     const okx = await okxHistory(chain, wallet, begin, end, timeZone).catch(() => null);
-    return okx || {chain, wallet, begin, end, timeZone, asOf: Date.now(), ...ledgerHistory(chain, wallet, begin, end, timeZone)};
+    // No realized value from the indexer on any day: Mopao's own sells are the better record.
+    if (okx && (okx.daily.some(d => d.pnl) || !ledgerEntries(chain, wallet).length)) return okx;
+    return {chain, wallet, begin, end, timeZone, asOf: Date.now(), ...ledgerHistory(chain, wallet, begin, end, timeZone)};
   });
 }
 async function okxHistory(chain, wallet, begin, end, timeZone) {
