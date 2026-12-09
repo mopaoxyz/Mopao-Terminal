@@ -3,7 +3,8 @@ import { TradeMenu } from "./TradeMenu";
 import "./terminal-workspace.css";
 import {languages, setLanguage, useLanguage, translate as translateLabel} from "../lib/language";
 import "./terminal-navigation.css";
-import { LayoutGrid, Flame, ChartCandlestick, MessageSquareText, ArrowLeftRight, Landmark } from "lucide-react";
+import { Coins, LayoutGrid, Flame, ChartCandlestick, MessageSquareText, ArrowLeftRight, Landmark } from "lucide-react";
+import { STAKING_PREVIEW } from "../lib/site";
 import "./sidebar-nav.css";
 import "./terminal-mobile.css";
 import { DexPaidAlerts } from "./DexPaidAlerts";
@@ -16,6 +17,7 @@ import { docsPath, STOCKS_ENABLED } from "../lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 import { TradePhoneDialog, usePhoneTradeLayout } from "./TradePhoneDialog";
 import { SidebarWallet } from "./SidebarWallet";
+import { AutoRuleRunner } from "./AutoRuleRunner";
 import clsx from "clsx";
 import { api } from "../lib/api";
 import { MopaoMark } from "./ui/MopaoMark";
@@ -52,6 +54,7 @@ const SIDE_GROUPS = [
   { label: "Personal", items: [
     { to: "/portfolio", label: "Portfolio", icon: Wallet },
     { to: "/analyst", label: "Mopao AI", icon: MessageSquareText },
+    ...(STAKING_PREVIEW ? [{ to: "/staking", label: "Staking", icon: Coins }] : []),
   ] },
 ];
 
@@ -359,6 +362,7 @@ export function Shell() {
       <AlertsPanel open={alertsOpen} onClose={() => setAlertsOpen(false)} listings={adminListings} unseenListingAddresses={new Set(unseenListings.map((listing) => listing.tokenAddress.toLowerCase()))} />
       <AlertsWatcher />
       <OrderNotificationsWatcher />
+      <AutoRuleRunner />
       <DexPaidAlerts />
       <TerminalNavigation />
       <header className={clsx("site-header -mx-4 mb-6 min-w-0 items-center gap-3 border-b border-line px-4 py-3 sm:-mx-6 sm:gap-4 sm:px-6 lg:-mx-8 lg:px-8", analyst ? "hidden lg:flex" : "flex")}>

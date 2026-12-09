@@ -14,6 +14,8 @@
   "vars": {
     "NODE_ENV": "production",
     "STOCK_ENABLED": "0",
+    "MOPAO_ANALYST_PUBLIC": "1",
+    "MOPAO_ANALYST_DAILY_TOTAL": "300",
     "PUBLIC_APP_URL": "https://app.mopao.xyz",
     "DATA_ORIGIN": "https://data-production-5868ca42.up.railway.app"
   },

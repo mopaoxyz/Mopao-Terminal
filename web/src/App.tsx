@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useMopaoWallet } from "./lib/mopao-wallet";
-import { appUrl, isDocsHost, isLandingHost, STOCKS_ENABLED } from "./lib/site";
+import { appUrl, isDocsHost, isLandingHost, STAKING_PREVIEW, STOCKS_ENABLED } from "./lib/site";
 import { Shell } from "./components/Shell";
 import Home from "./pages/Home";
 import Landing from "./pages/LandingCream";
@@ -19,6 +19,8 @@ import Keys from "./pages/Keys";
 import Learn from "./pages/Learn";
 import MopaoListings from "./pages/MopaoListings";
 import MopaoListingApply from "./pages/MopaoListingApply";
+import Staking from "./pages/Staking";
+import AutoRules from "./pages/AutoRules";
 
 /** On the landing host, any app route continues on the app host (same path and query). */
 function ToApp() {
@@ -94,6 +96,8 @@ export default function App() {
         <Route path="coin/:id" element={<CoinPage />} />
         <Route path="portfolio" element={<MopaoPortfolio />} />
         <Route path="analyst" element={<Analyst />} />
+        <Route path="auto" element={<AutoRules />} />
+        {STAKING_PREVIEW && <Route path="staking" element={<Staking />} />}
         <Route path="status" element={<Status />} />
         <Route path="s/:id" element={<Shared />} />
         <Route path="badge" element={<Keys />} />

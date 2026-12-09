@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { visitorHeaders, type CallRecord } from "./api";
 import { readConversations, saveConversation, titleFrom, type Conversation } from "./conversations";
 import { getHoldings } from "./holdings";
+import { useMopaoWallet } from "./mopao-wallet";
 import { createId } from "./ids";
 import { holderHeaders } from "../components/analyst/HolderAccess";
 
@@ -32,6 +33,8 @@ export interface ChatMessage {
   usage?: { input_tokens: number; output_tokens: number; cache_read_input_tokens: number | null };
   error?: string;
   done?: boolean;
+  /** A buy Mopao AI prepared; the card asks for the final tap. Only the server's fixed order reply sets it. */
+  buy?: { chain: string; token: string; usd: number; symbol: string; side?: "sell"; percent?: number; trigger?: { kind: "below" | "above"; price: number } };
 }
 
 /** Strip a trailing (possibly partial) followups block from streamed text before display. */
@@ -45,6 +48,10 @@ function newConversation(): Conversation {
 }
 
 export function useChat(initialId?: string | null) {
+  // Public addresses, so "check my portfolio" can read balances.
+  const mopaoWallet = useMopaoWallet();
+  const wallets = useRef<{ evm?: string; sol?: string }>({});
+  wallets.current = { evm: mopaoWallet.evmAddress || undefined, sol: mopaoWallet.solAddress || undefined };
   const [conv, setConv] = useState<Conversation>(() => {
     if (initialId) {
       const found = readConversations().find((c) => c.id === initialId);
@@ -112,7 +119,7 @@ export function useChat(initialId?: string | null) {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "content-type": "application/json", ...visitorHeaders(), ...holderHeaders() },
-          body: JSON.stringify({ requestId: createId(), sessionId: cur.sessionId, message: question, history: transcript, portfolio: getHoldings() }),
+          body: JSON.stringify({ requestId: createId(), sessionId: cur.sessionId, message: question, history: transcript, portfolio: getHoldings(), wallets: wallets.current }),
           signal: ctrl.signal,
         });
         if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { message?: string }).message ?? `Request failed (${res.status})`);
@@ -162,6 +169,9 @@ export function useChat(initialId?: string | null) {
               case "api_call":
                 patchLast((m) => ({ ...m, calls: [...m.calls, e.record] }));
                 break;
+              case "buy":
+                patchLast((m) => ({ ...m, buy: { chain: String(e.chain), token: String(e.token), usd: Number(e.usd), symbol: String(e.symbol), ...(e.side === "sell" && Number(e.percent) > 0 && Number(e.percent) <= 100 ? { side: "sell" as const, percent: Number(e.percent) } : {}), ...(e.trigger && (e.trigger.kind === "below" || e.trigger.kind === "above") && Number(e.trigger.price) > 0 ? { trigger: { kind: e.trigger.kind as "below" | "above", price: Number(e.trigger.price) } } : {}) } }));
+                break;
               case "done":
                 flushStream();
                 patchLast((m) => ({ ...m, text: e.text || m.text, followups: e.followups ?? [], usage: e.usage, done: true }));
@@ -182,6 +192,7 @@ export function useChat(initialId?: string | null) {
       } finally {
         requestBusy.current = false;
         setBusy(false);
+        window.dispatchEvent(new Event("mopao:chat-done"));
         abort.current = null;
         window.dispatchEvent(new Event("mopao:holder-quota-updated"));
       }

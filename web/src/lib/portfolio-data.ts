@@ -52,7 +52,7 @@ export function keepRecentAssets(data: PortfolioSnapshot & {sources?: {assets?: 
     const missing = saved.assets.filter(a => !listed.has(a.address.toLowerCase()));
     if (!missing.length) return data;
     const assets = [...data.assets, ...missing];
-    return {...data, assets, totalValue: assets.reduce((sum, a) => sum + (a.value ?? 0), 0), stale: true, asOf: saved.at};
+    return {...data, assets, totalValue: spamFree(assets, data.positions).reduce((sum, a) => sum + (a.value ?? 0), 0), stale: true, asOf: saved.at};
   } catch { return data; }
 }
 async function read<T>(params: Record<string, string>, signal: AbortSignal): Promise<T> {
@@ -121,10 +121,24 @@ export function nativeOnlySnapshot(network: PortfolioNetwork, wallet: string | u
     positions: [], complete: true, errors: [], totalValue: null, summary: null};
 }
 
+const SPAM_WORDS = /https?:|www\.|\.(com|io|xyz|net|org|app)\b|claim|airdrop|reward|voucher|visit|bonus/i;
+export const assetKey = (a: {chain: string; address: string}) => `${a.chain}:${a.address.toLowerCase()}`;
+/** Airdropped spam: a token that is not native, was never bought through Mopao, and either starts with a dollar sign or names a website or a claim. */
+export function suspectedSpam(assets: PortfolioAsset[] | null | undefined, positions: {chain?: string; address: string}[] | null | undefined): Set<string> {
+  const bought = new Set((positions ?? []).map(p => String(p.address).toLowerCase()));
+  const spam = new Set<string>();
+  for (const a of assets ?? []) {
+    if (a.native || !a.address || bought.has(a.address.toLowerCase())) continue;
+    if (a.address.toLowerCase() === '0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096') continue;
+    if (a.symbol.trim().startsWith('$') || SPAM_WORDS.test(a.symbol)) spam.add(assetKey(a));
+  }
+  return spam;
+}
+export const spamFree = (assets: PortfolioAsset[] | null | undefined, positions: {chain?: string; address: string}[] | null | undefined) => { const spam = suspectedSpam(assets, positions); return (assets ?? []).filter(a => !spam.has(assetKey(a))); };
 const sum = (values: (number | null | undefined)[]) => { const known = values.filter((v): v is number => v != null); return known.length ? known.reduce((a, b) => a + b, 0) : null; };
 /** Value of everything with a known price (the same rows the holdings table shows). Unpriced tokens are left out, never estimated;
     the server total is null as soon as one token has no price, which hid whole networks from the balance. */
-export const knownTotal = (s: PortfolioSnapshot | undefined | null): number | null => !s ? null : s.assets?.length ? sum(s.assets.map(a => a.value)) : s.totalValue;
+export const knownTotal = (s: PortfolioSnapshot | undefined | null): number | null => !s ? null : s.assets?.length ? sum(spamFree(s.assets, s.positions).map(a => a.value)) : s.totalValue;
 
 /** Combined portfolio across every supported network (All Networks view). */
 export function useAllPortfolio(networks: PortfolioNetwork[], wallets: {evm?: string; sol?: string}, month: Date, enabled: boolean) {
@@ -157,7 +171,7 @@ export function useAllPortfolio(networks: PortfolioNetwork[], wallets: {evm?: st
     positions: ok.flatMap(x => (x.q.data!.positions ?? []).map(p => ({...p, chain: p.chain || x.n.id}))),
     complete: snaps.every(q => q.data?.complete) && natives.every(q => q.data !== undefined),
     errors: snaps.flatMap((q, i) => q.isError ? [`${indexed[i].name} unavailable.`] : []),
-    totalValue: sum([...ok.flatMap(x => (x.q.data!.assets ?? []).map(a => a.value)), ...nativeAssets.map(a => a.value)]),
+    totalValue: sum([...ok.flatMap(x => spamFree(x.q.data!.assets, x.q.data!.positions).map(a => a.value)), ...nativeAssets.map(a => a.value)]),
     stale: ok.some(x => x.q.data!.stale), notes: [...new Set(ok.flatMap(x => x.q.data!.notes ?? []))],
     summary: summaries.length ? {
       realized: sum(summaries.map(s => s.realized)), unrealized: sum(summaries.map(s => s.unrealized)),

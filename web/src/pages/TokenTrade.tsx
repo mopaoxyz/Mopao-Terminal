@@ -157,6 +157,17 @@ export default function TokenTrade({ mode = "trenches" }: {
     const publicClient = portfolioPublicClient(chain);
     const [side, setSide] = useState<'buy' | 'sell'>(() => phoneViewport && location.state?.mobileOrderSide === 'sell' ? 'sell' : 'buy');
     const [amount, setAmount] = useState('');
+    // Mopao AI links here with ?usd=10: pre-fill a buy paid in a stablecoin. Nothing is sent until the user confirms in the panel.
+    useEffect(() => {
+        const usd = new URLSearchParams(location.search).get('usd');
+        if (!usd || !/^\d{1,6}(\.\d{1,2})?$/.test(usd) || Number(usd) <= 0) return;
+        const stable = paymentAssets(chain).find(a => ['USDC', 'USDT', 'USDG'].includes(a.symbol));
+        if (!stable) return;
+        setSide('buy');
+        setPaymentSymbol(stable.symbol);
+        setAmount(usd);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [chain, address]);
     const [slippage, setSlippage] = useState('1');
     const [quote, setQuote] = useState<Quote | null>(null);
     const [busy, setBusy] = useState(false);

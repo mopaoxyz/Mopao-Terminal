@@ -29,6 +29,8 @@ export const landingHref = () => (isDocsHost() ? `${LANDING_ORIGIN}/` : isLandin
 /** Switch for the Stocks menu, tab and /stocks page. */
 export const STOCKS_ENABLED: boolean = true;
 
+/** Staking has no contract yet: the page exists only on the local dev server. */
+export const STAKING_PREVIEW = import.meta.env.DEV;
 
 /** Per-token PnL share card, released. */
 export const PNL_CARD_PREVIEW = true;

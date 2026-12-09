@@ -1,0 +1,251 @@
+.stk { max-width: 1120px; margin: 0 auto; padding: 24px 16px 88px; display: grid; gap: 16px; color: var(--mp-ink); }
+:is(.stk, .stk-veil) p { margin: 0; color: var(--mp-ink-2); font-size: 13px; line-height: 1.5; }
+:is(.stk, .stk-veil) :is(h1, h2) { margin: 0; }
+.stk-hero, .stk-card, .stk-steps > div, .stk-collab { background: var(--mp-bg); border: 1px solid var(--mp-line); border-radius: 18px; }
+
+.stk-hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 28px; overflow: hidden;
+  background: radial-gradient(120% 160% at 92% 20%, color-mix(in srgb, #ff7a1a 26%, transparent), transparent 62%), var(--mp-bg); }
+.stk-hero h1 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; margin: 4px 0 8px; }
+.stk-hero img { width: 104px; height: 104px; border-radius: 50%; box-shadow: 0 18px 40px color-mix(in srgb, #ff7a1a 38%, transparent); }
+.stk-kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #ee6a0c; }
+
+.stk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.stk-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.stk-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, #ff7a1a 55%, var(--mp-line)); box-shadow: 0 16px 36px color-mix(in srgb, #ff7a1a 14%, transparent); }
+.stk-card h2 { font-size: 18px; }
+.stk-card > p { min-height: 39px; }
+.stk-card-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.stk-pair { display: flex; }
+.stk-pair > :last-child { margin-left: -12px; }
+.stk-token { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex: none; }
+.stk-token.is-big { width: 46px; height: 46px; border: 3px solid var(--mp-bg); }
+.stk-token.is-partner { display: inline-grid; place-items: center; background: var(--mp-surface-2); color: var(--mp-ink-2); }
+.stk-token.is-partner:not(.is-big) svg { width: 12px; height: 12px; }
+.stk-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: #c4560a; background: color-mix(in srgb, #ff7a1a 14%, transparent); }
+
+.stk-flow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px; border-radius: 12px; background: var(--mp-surface-2); }
+.stk-flow small { display: block; font-size: 11px; color: var(--mp-ink-3); margin-bottom: 4px; }
+.stk-flow strong { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+
+:is(.stk, .stk-veil) dl { margin: 0; display: grid; gap: 8px; font-size: 13px; }
+:is(.stk, .stk-veil) dl > div { display: flex; justify-content: space-between; gap: 12px; }
+:is(.stk, .stk-veil) dt { color: var(--mp-ink-3); }
+:is(.stk, .stk-veil) dd { margin: 0; text-align: right; font-weight: 600; }
+:is(.stk, .stk-veil) .stk-cta { margin-top: auto; height: 42px; border: 0; border-radius: 12px; font-weight: 700; color: #fff; background: linear-gradient(180deg, #ff8a2b, #f06a0a); cursor: pointer; }
+:is(.stk, .stk-veil) button:disabled { cursor: not-allowed; }
+:is(.stk, .stk-veil) .stk-cta:disabled { opacity: .55; }
+
+.stk-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.stk-steps > div { display: flex; gap: 12px; padding: 16px; }
+.stk-steps span, .stk-collab > span { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #ee6a0c; background: color-mix(in srgb, #ff7a1a 14%, transparent); }
+.stk-steps strong { font-size: 13px; }
+
+.stk-collab { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.stk-collab > div { flex: 1; }
+.stk-collab h2 { font-size: 16px; margin-bottom: 2px; }
+.stk-collab a { padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; white-space: nowrap; color: #fff; background: #f4730f; }
+.stk-collab a.is-quiet { color: var(--mp-ink); background: var(--mp-surface-2); }
+
+@media (max-width: 860px) {
+  .stk { padding: 14px 12px 96px; gap: 12px; }
+  .stk-grid, .stk-steps { grid-template-columns: 1fr; gap: 12px; }
+  .stk-card > p { min-height: 0; }
+  .stk-hero { padding: 20px; }
+  .stk-hero img { width: 64px; height: 64px; }
+  .stk-collab { flex-wrap: wrap; }
+  .stk-collab > div { flex: 1 1 200px; }
+  .stk-collab a { flex: 1; text-align: center; }
+}
+
+/* Showpiece layer: a bright hero with floating coins and a tinted stage on every pool. */
+.stk-hero { position: relative; min-height: 220px; padding: 34px 36px; border: 0; color: #fff;
+  background: radial-gradient(90% 140% at 82% 30%, #ffb45e 0%, transparent 55%), linear-gradient(118deg, #e85d04 0%, #ff7a1a 52%, #ff9a45 100%);
+  box-shadow: 0 22px 48px color-mix(in srgb, #f06a0a 28%, transparent), inset 0 1px 0 #ffffff55; }
+.stk-hero-copy { position: relative; z-index: 1; max-width: 520px; }
+.stk-hero h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.05; font-weight: 800; color: #fff; }
+.stk-hero p { color: #fff3e8; font-size: 14px; }
+.stk-kicker { color: #ffe6d0; }
+.stk-art { position: relative; flex: none; width: 260px; height: 170px; }
+.stk-ring { position: absolute; inset: 38px -6px; border: 12px solid #ffffff3d; border-top-color: #ffffff8c; border-radius: 50%; transform: rotate(-16deg); }
+.stk-hero .stk-coin { position: absolute; border-radius: 50%; border: 4px solid #ffd3a8; box-shadow: 0 7px 0 #b94a02, 0 22px 30px #7a2e0055; animation: stk-float 5s ease-in-out infinite; }
+.stk-hero .stk-coin.is-main { width: 128px; height: 128px; left: 66px; top: 14px; }
+.stk-hero .stk-coin.is-side { width: 62px; height: 62px; left: 4px; top: 92px; animation-delay: -1.6s; }
+.stk-coin.is-plus { display: grid; place-items: center; width: 52px; height: 52px; right: 6px; top: 6px; color: #e85d04; background: #fff; animation-delay: -3.1s; }
+@keyframes stk-float { 50% { transform: translateY(-9px); } }
+
+.stk-card { --tint: #ff7a1a; position: relative; overflow: hidden; padding-top: 0; }
+.stk-card.is-usdg { --tint: #7fb51d; }
+.stk-card.is-partner { --tint: #8b5cf6; }
+.stk-card:hover { border-color: color-mix(in srgb, var(--tint) 60%, var(--mp-line)); box-shadow: 0 20px 40px color-mix(in srgb, var(--tint) 20%, transparent); }
+.stk-card-top { position: relative; justify-content: center; align-items: center; height: 132px; margin: 0 -20px;
+  background: radial-gradient(60% 90% at 50% 62%, color-mix(in srgb, var(--tint) 42%, transparent), transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--tint) 16%, transparent), transparent); }
+.stk-card-top .stk-badge { position: absolute; top: 14px; right: 14px; color: var(--mp-ink); background: var(--mp-bg); border: 1px solid color-mix(in srgb, var(--tint) 45%, transparent); }
+.stk-card .stk-pair > * { width: 68px; height: 68px; border: 4px solid var(--mp-bg); box-shadow: 0 6px 0 color-mix(in srgb, var(--tint) 55%, #000 8%), 0 18px 24px color-mix(in srgb, var(--tint) 34%, transparent); transition: transform .22s ease; }
+.stk-card .stk-pair > :last-child { margin-left: -16px; margin-top: 12px; }
+.stk-card:hover .stk-pair > :first-child { transform: translate(-5px, -3px) rotate(-8deg); }
+.stk-card:hover .stk-pair > :last-child { transform: translate(5px, -3px) rotate(8deg); }
+.stk-card h2 { font-size: 20px; font-weight: 800; }
+:is(.stk, .stk-veil) .stk-cta { background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 88%, #fff), var(--tint)); box-shadow: 0 4px 0 color-mix(in srgb, var(--tint) 70%, #000); }
+:is(.stk, .stk-veil) .stk-cta:active:not(:disabled) { transform: translateY(2px); }
+
+@media (max-width: 860px) {
+  .stk-hero { min-height: 0; padding: 22px 20px; flex-direction: column; align-items: flex-start; }
+  .stk-art { align-self: center; transform: scale(.82); margin: -6px 0 -18px; }
+}
+@media (prefers-reduced-motion: reduce) { .stk-hero .stk-coin { animation: none; } }
+
+/* The local preview adds a seventh item to the phone bar. */
+.mopao-phone-nav:has(> a:nth-child(7)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mopao-phone-nav:has(> a:nth-child(7)) span { font-size: 9px; }
+
+.stk-mine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center; gap: 16px; padding: 16px 22px; border: 1px solid var(--mp-line); border-radius: 18px; background: var(--mp-bg); }
+.stk-mine small { display: block; font-size: 11px; color: var(--mp-ink-3); margin-bottom: 3px; }
+.stk-mine strong { font-size: 16px; }
+.stk-mine button { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border: 1px solid var(--mp-line); border-radius: 12px; font-weight: 700; font-size: 13px; color: var(--mp-ink-3); background: var(--mp-surface-2); }
+
+.stk-veil { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background: #2b140866; backdrop-filter: blur(6px); animation: stk-fade .18s ease; }
+.stk-sheet { --tint: #ff7a1a; width: min(420px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; color: var(--mp-ink); padding: 20px; border-radius: 22px; background: var(--mp-bg); border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--mp-line)); box-shadow: 0 30px 70px #2b140855; animation: stk-rise .22s ease; }
+.stk-sheet.is-usdg { --tint: #7fb51d; }
+.stk-sheet.is-partner { --tint: #8b5cf6; }
+.stk-sheet header { display: flex; align-items: center; gap: 12px; }
+.stk-sheet header > div { flex: 1; }
+.stk-sheet h2 { font-size: 18px; }
+.stk-veil .stk-close { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 10px; background: var(--mp-surface-2); color: var(--mp-ink-2); }
+.stk-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--mp-surface-2); }
+.stk-tabs button { height: 34px; border: 0; border-radius: 9px; font-weight: 700; font-size: 13px; background: none; color: var(--mp-ink-3); cursor: pointer; }
+.stk-tabs button[aria-pressed="true"] { background: var(--mp-bg); color: var(--mp-ink); box-shadow: 0 2px 8px #0000001a; }
+.stk-amount > span { font-size: 11px; color: var(--mp-ink-3); }
+.stk-amount > div { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--mp-line); border-radius: 14px; }
+.stk-amount > div:focus-within { border-color: var(--tint); }
+.stk-amount input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--mp-ink); font-size: 24px; font-weight: 700; }
+.stk-amount strong { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.stk-chips.is-four { grid-template-columns: repeat(4, 1fr); }
+.stk-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stk-chips button { height: 30px; border: 1px solid var(--mp-line); border-radius: 9px; background: none; font-size: 12px; color: var(--mp-ink-3); }
+@keyframes stk-fade { from { opacity: 0; } }
+@keyframes stk-rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
+@media (max-width: 860px) {
+  .stk-mine { grid-template-columns: 1fr 1fr; padding: 14px 16px; }
+  .stk-mine > div:nth-child(3) { display: none; }
+  .stk-mine button { grid-column: 1 / -1; justify-content: center; }
+  .stk-veil { align-items: end; padding: 0; }
+  .stk-sheet { width: 100%; border-radius: 22px 22px 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+}
+
+:is(.stk, .stk-veil) .stk-pills { display: flex; gap: 6px; }
+.stk-pills span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: var(--mp-surface-2); }
+.stk-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stk-terms button { text-align: left; padding: 10px 12px; border: 1px solid var(--mp-line); border-radius: 14px; background: none; color: var(--mp-ink); cursor: pointer; }
+.stk-terms strong { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.stk-terms span { display: block; margin-top: 3px; font-size: 11px; color: var(--mp-ink-3); }
+.stk-terms button[aria-pressed="true"], .stk-chips button[aria-pressed="true"] { border-color: var(--tint); background: color-mix(in srgb, var(--tint) 13%, transparent); color: var(--mp-ink); font-weight: 700; }
+.stk-chips button:not(:disabled) { cursor: pointer; }
+
+/* Rendered 3D art. The hero turns light so the orange coins stand out from it. */
+.stk .stk-hero { min-height: 250px; padding-block: 18px; color: var(--mp-ink); border: 1px solid color-mix(in srgb, #ff7a1a 35%, var(--mp-line));
+  background: radial-gradient(48% 120% at 80% 50%, color-mix(in srgb, #ff7a1a 42%, transparent), transparent 72%), linear-gradient(110deg, var(--mp-bg) 30%, color-mix(in srgb, #ff9a45 30%, var(--mp-bg))); }
+.stk .stk-hero h1 { color: var(--mp-ink); }
+.stk .stk-hero p { color: var(--mp-ink-2); }
+.stk .stk-kicker { color: #ee6a0c; }
+.stk .stk-hero img.stk-art { width: auto; height: 240px; border-radius: 0; box-shadow: none; margin-right: 12px; animation: stk-float 6s ease-in-out infinite; }
+.stk .stk-card-top { height: 160px; }
+.stk-render { max-width: 190px; max-height: 142px; object-fit: contain; transition: transform .22s ease; }
+.stk-card:hover .stk-render { transform: translateY(-5px) scale(1.05); }
+@media (max-width: 860px) {
+  .stk .stk-hero { min-height: 0; }
+  .stk .stk-hero img.stk-art { align-self: center; height: 190px; margin: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .stk .stk-hero img.stk-art { animation: none; } }
+
+/* The banner art is light in both themes, so the hero text stays dark. */
+.stk .stk-hero { border: 0; background: url("/staking/banner.webp") 62% center / cover no-repeat, #fdeee0; box-shadow: 0 18px 40px color-mix(in srgb, #f06a0a 18%, transparent); }
+.stk .stk-hero h1 { color: #33170a; }
+.stk .stk-hero p { color: #6b3c1f; }
+.stk .stk-kicker { color: #d45500; }
+@media (max-width: 860px) { .stk .stk-hero { background: linear-gradient(180deg, #fdf3e9 28%, transparent 70%), url("/staking/banner.webp") 82% bottom / cover no-repeat, #fdeee0; } }
+
+/* Backgrounds everywhere: page, summary bar, card bodies, steps and the partner banner. */
+html[data-theme="light"] body:has(.stk) { background: url("/staking/page.webp") center / cover fixed no-repeat, #fffaf4; }
+html[data-theme="light"] body:has(.stk) .mopao-app { background: transparent; }
+.stk .stk-collab { border: 0; min-height: 104px; padding: 22px 26px; background: url("/staking/collab.webp") right center / cover no-repeat, #f3ecfa; box-shadow: 0 14px 32px #8b5cf626; }
+.stk .stk-collab h2 { color: #33170a; font-size: 19px; }
+.stk .stk-collab p { color: #5d3d2c; }
+.stk .stk-collab a.is-quiet { color: #33170a; background: #fff; }
+.stk .stk-mine { border: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--mp-bg) 94%, transparent) 40%, color-mix(in srgb, var(--mp-bg) 55%, transparent)), url("/staking/banner.webp") right 45% / cover no-repeat; box-shadow: 0 10px 26px color-mix(in srgb, #f06a0a 12%, transparent); }
+.stk .stk-card { background: radial-gradient(120% 55% at 100% 100%, color-mix(in srgb, var(--tint) 24%, transparent), transparent 70%), radial-gradient(90% 40% at 0% 62%, color-mix(in srgb, var(--tint) 14%, transparent), transparent 70%), var(--mp-bg); }
+.stk-steps > div { position: relative; overflow: hidden; border: 0; }
+.stk-steps > div:nth-child(1) { --tint: #ff7a1a; }
+.stk-steps > div:nth-child(2) { --tint: #7fb51d; }
+.stk-steps > div:nth-child(3) { --tint: #8b5cf6; }
+.stk .stk-steps > div { background: radial-gradient(90% 150% at 100% 100%, color-mix(in srgb, var(--tint) 34%, transparent), transparent 70%), color-mix(in srgb, var(--tint) 9%, var(--mp-bg)); }
+.stk-steps > div::after { content: ""; position: absolute; right: -28px; bottom: -44px; width: 104px; height: 104px; border-radius: 50%; border: 16px solid color-mix(in srgb, var(--tint) 20%, transparent); }
+.stk .stk-steps span { color: #fff; background: var(--tint); }
+@media (max-width: 860px) { .stk .stk-collab { background: url("/staking/collab.webp") 78% center / cover no-repeat, #f3ecfa; } }
+
+/* Painted pool cards. The art ends in cream, so the text stays dark in both themes. */
+.stk .stk-card { --mp-ink: #33170a; --mp-ink-2: #5d3d2c; --mp-ink-3: #86644f; --mp-surface-2: #ffffffb8; --mp-bg: #fffaf3; color: var(--mp-ink); border: 2px solid #fff; background: url("/staking/card-mopao.webp") center top / cover no-repeat, #fdf6ee; box-shadow: 0 14px 34px color-mix(in srgb, var(--tint) 30%, transparent); }
+.stk .stk-card.is-usdg { background-image: url("/staking/card-usdg.webp"); }
+.stk .stk-card.is-partner { background-image: url("/staking/card-partner.webp"); }
+.stk .stk-card-top { background: none; }
+.stk-render { position: relative; filter: drop-shadow(0 14px 16px #00000033); }
+@media (max-width: 860px) { .stk .stk-card { background-size: 100% 100%; } }
+
+/* Fade the art out behind the pool name and description so they stay readable. */
+.stk .stk-card.is-mopao, .stk .stk-card.is-usdg, .stk .stk-card.is-partner { background-image: linear-gradient(180deg, transparent 130px, #fffaf3d9 184px, #fffaf399 260px, transparent 60%), var(--art); }
+.stk .stk-card { --art: url("/staking/card-mopao.webp"); }
+.stk .stk-card.is-usdg { --art: url("/staking/card-usdg.webp"); }
+.stk .stk-card.is-partner { --art: url("/staking/card-partner.webp"); }
+
+/* One seamless card: the art is lifted so its ribbons end above the text, then melts into cream. */
+.stk .stk-card.is-mopao, .stk .stk-card.is-usdg, .stk .stk-card.is-partner { padding: 0 20px 20px; background: linear-gradient(180deg, transparent 112px, var(--wash) 190px) , var(--art) center -62px / 100% auto no-repeat, var(--wash); }
+.stk .stk-card { --wash: #fff6ec; }
+.stk .stk-card.is-usdg { --wash: #f8f9ea; }
+.stk .stk-card.is-partner { --wash: #f7f2fb; }
+.stk .stk-card-top { height: 170px; }
+.stk-body { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.stk-body h2 { font-size: 21px; font-weight: 800; }
+.stk .stk-mine { background: linear-gradient(90deg, var(--mp-bg) 70%, color-mix(in srgb, var(--mp-bg) 45%, transparent)), url("/staking/banner.webp") right 45% / cover no-repeat; }
+
+/* Dense desktop layout: no search header here, so the page starts at the top. */
+@media (min-width: 861px) {
+  .mopao-app:has(.stk) > .site-header { display: none; }
+  .mopao-app:has(.stk) { padding-top: 12px; }
+  .mopao-app:has(.stk) > .page-canvas { padding-top: 0; }
+  .mopao-app:has(.stk) > footer { margin-top: 8px; }
+  .stk { max-width: none; padding: 0 0 52px; gap: 10px; }
+  .stk .stk-hero { min-height: 0; padding: 12px 28px; }
+  .stk .stk-hero h1 { font-size: 36px; margin: 2px 0 4px; }
+  .stk .stk-hero img.stk-art { height: 150px; }
+  .stk .stk-mine { padding: 9px 20px; }
+  .stk .stk-mine button { height: 32px; }
+  .stk-grid, .stk-steps { gap: 10px; }
+  .stk .stk-card { gap: 8px; }
+  .stk .stk-card.is-mopao, .stk .stk-card.is-usdg, .stk .stk-card.is-partner { padding: 0 16px 14px; background: linear-gradient(180deg, transparent 84px, var(--wash) 150px), var(--art) center -80px / 100% auto no-repeat, var(--wash); }
+  .stk .stk-card-top { height: 118px; margin: 0 -16px; }
+  .stk-render { max-height: 108px; }
+  .stk .stk-body { gap: 7px; }
+  .stk .stk-body h2 { font-size: 18px; }
+  .stk .stk-body > p { min-height: 39px; }
+  .stk .stk-flow { padding: 8px 12px; }
+  .stk .stk-flow small { margin-bottom: 2px; }
+  .stk dl { gap: 4px; }
+  .stk .stk-card .stk-cta { height: 36px; }
+  .stk .stk-steps > div { padding: 10px 14px; }
+  .stk .stk-collab { min-height: 0; padding: 12px 20px; }
+}
+
+/* Calm supporting sections so the hero and the three pools carry the page. */
+html[data-theme="light"] body:has(.stk) { background: #fff8f0; }
+.stk .stk-mine, .stk .stk-steps > div, .stk .stk-collab { background: var(--mp-bg); border: 1px solid var(--mp-line); box-shadow: none; }
+.stk .stk-steps > div { --tint: #ff7a1a; }
+.stk-steps > div::after { display: none; }
+.stk .stk-steps span { color: #ee6a0c; background: color-mix(in srgb, #ff7a1a 14%, transparent); }
+.stk .stk-collab h2 { color: var(--mp-ink); font-size: 16px; }
+.stk .stk-collab p { color: var(--mp-ink-2); }
+.stk .stk-collab a.is-quiet { color: var(--mp-ink); background: var(--mp-surface-2); }
+@media (min-width: 861px) { .stk { width: 100%; max-width: 1120px; margin-inline: auto; } }
+
+:is(.stk, .stk-veil) dd.stk-apr { color: #d45500; font-weight: 800; }
+:is(.stk, .stk-veil) .stk-note { text-align: center; font-size: 11px; margin-top: -8px; color: var(--mp-ink-3); }
+@media (min-width: 861px) { .stk { max-width: 1280px; } .stk .stk-hero { padding-block: 20px; } .stk .stk-hero img.stk-art { height: 170px; } }

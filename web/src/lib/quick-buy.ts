@@ -29,7 +29,8 @@ type Quote = { id: string; execution?: 'wallet' | 'jupiter'; expiresAt: number; 
 
 export type QuickBuyInput = { chain: string; token: string; symbol: string; logo?: string; usd: number; nativePrice: number; wallet: MopaoWalletState; client: QueryClient };
 
-export async function quickBuy({ chain, token, symbol, logo, usd, nativePrice, wallet, client }: QuickBuyInput) {
+/** Resolves true once the order was sent (or submitted and still pending), false when it failed or was cancelled. */
+export async function quickBuy({ chain, token, symbol, logo, usd, nativePrice, wallet, client }: QuickBuyInput): Promise<boolean> {
   const owner = chain === '501' ? wallet.solAddress : wallet.evmAddress;
   if (!owner) throw new Error('Sign in to trade');
   const native = paymentAssets(chain).find(a => a.native);
@@ -95,7 +96,7 @@ export async function quickBuy({ chain, token, symbol, logo, usd, nativePrice, w
       toast('pending', '', hash);
       const receipt = await portfolioPublicClient(chain)!.waitForTransactionReceipt({ hash: hash as `0x${string}`, timeout: 120_000 }).catch(() => null);
       // Not seen within 2 min: it may still land, so say "submitted" instead of a false failure.
-      if (!receipt) { renderToast('submitted', { side: 'buy', symbol, logo, chain, hash, paid, tokenUrl: `/trade/spot/${chain}/${token}` }, ''); return; }
+      if (!receipt) { renderToast('submitted', { side: 'buy', symbol, logo, chain, hash, paid, tokenUrl: `/trade/spot/${chain}/${token}` }, ''); return true; }
       if (receipt.status !== 'success') throw new Error('Transaction reverted.');
       // Venues that can't take the Mopao fee inside the trade: fee transfer after the buy confirmed.
       const fee = quote.feeTransfer;
@@ -104,9 +105,11 @@ export async function quickBuy({ chain, token, symbol, logo, usd, nativePrice, w
     toast('success', '', hash, received);
     playTradeSound('buy');
     refreshTradingPortfolio(client, chain, owner);
+    return true;
   } catch (e) {
     const message = e instanceof Error ? friendlySolanaError(e) : 'Buy failed';
     toast('error', /reject|denied|cancel/i.test(message) ? 'Cancelled.' : message);
     playTradeSound('error');
+    return false;
   }
 }

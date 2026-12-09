@@ -7,7 +7,7 @@ import networkCatalog from '../lib/portfolio-networks.json';
 import {Share2} from 'lucide-react';
 import {exportPnlCard} from '../lib/export-pnl-card';
 import {PNL_CARD_PREVIEW} from '../lib/site';
-import {formatUsd, pnlClass, type PortfolioSnapshot, type PortfolioHistory, type PortfolioPosition} from '../lib/portfolio-data';
+import {assetKey, formatUsd, pnlClass, spamFree, suspectedSpam, type PortfolioSnapshot, type PortfolioHistory, type PortfolioPosition} from '../lib/portfolio-data';
 import {compactPrice} from '../lib/compact-price';
 import {compactNumber} from './TerminalData';
 import {TRADE_CHAINS} from '../lib/chains';
@@ -60,16 +60,19 @@ export function PortfolioLiveTable({data, loading, error, tab, search, chain, si
   const multi = chain === 'all';
   const [hideDust, setHideDust] = useState(() => { try { return localStorage.getItem(HIDE_DUST_KEY) !== 'false'; } catch { return true; } });
   const toggleDust = () => setHideDust(v => { try { localStorage.setItem(HIDE_DUST_KEY, String(!v)); } catch { /* storage unavailable */ } return !v; });
+  const [hideSpam, setHideSpam] = useState(() => { try { return localStorage.getItem('mopao.hideSpam') !== 'false'; } catch { return true; } });
+  const toggleSpam = () => setHideSpam(v => { try { localStorage.setItem('mopao.hideSpam', String(!v)); } catch { /* storage unavailable */ } return !v; });
+  const spam = suspectedSpam(data?.assets, data?.positions);
   const matches = (symbol: string, address: string) => `${symbol} ${address}`.toLowerCase().includes(search.toLowerCase());
   // Small or unpriced (airdropped spam, leftovers no source can price) tokens hide behind the toggle; turning it off shows them.
   const isDust = (a: {native: boolean; value: number | null}) => !a.native && (a.value == null || a.value < DUST_USD);
   // Zero balances (or value that is only float noise) are never shown.
   // Leftover dust after a full sell (e.g. 1e-12 tokens, no price) shows as "0" in the table, so it counts as sold out too.
   const soldOut = (a: {native: boolean; balance: unknown; value: number | null}) => !a.native && Number(a.balance) < 0.000001 && !(a.value != null && a.value >= 0.01);
-  const searched = data?.assets?.filter(asset => Number(asset.balance) > 0 && !soldOut(asset) && !(asset.value != null && asset.value < 0.000001 && !asset.native) && matches(asset.symbol, asset.address)) || [];
+  const searched = data?.assets?.filter(asset => Number(asset.balance) > 0 && !soldOut(asset) && !(hideSpam && spam.has(assetKey(asset))) && !(asset.value != null && asset.value < 0.000001 && !asset.native) && matches(asset.symbol, asset.address)) || [];
   const assets = (hideDust ? searched.filter(a => !isDust(a)) : searched).sort((a, b) => (b.value ?? -1) - (a.value ?? -1));
   const hidden = searched.length - assets.length;
-  const total = data?.assets?.reduce((t, a) => t + (a.value ?? 0), 0) ?? 0;
+  const total = spamFree(data?.assets, data?.positions).reduce((t, a) => t + (a.value ?? 0), 0);
   const positions = data?.positions?.filter(position => position.closed === (tab === 'Closed Position') && matches(position.symbol, position.address)) || [];
   const navigate = useNavigate();
   const columns = tab === 'Balance' ? ['Asset', 'Price', 'Balance', 'Value', 'PnL'] : tab === 'Open Position' ? ['Token', 'Bought', 'Sold', 'Remaining', 'PnL', ''] : ['Token', 'Bought', 'Sold', 'Realized PnL', ''];
@@ -95,7 +98,7 @@ export function PortfolioLiveTable({data, loading, error, tab, search, chain, si
     }) : positions.map(position => <tr key={position.chain + ':' + position.address} className={(TRADE_CHAINS as readonly string[]).includes(position.chain) ? 'pf-row-link' : undefined} onClick={e => { if ((TRADE_CHAINS as readonly string[]).includes(position.chain) && !(e.target as HTMLElement).closest('a,button')) navigate(`/trade/${position.chain}/${encodeURIComponent(position.address)}`); }}><td><TokenIdentity chain={position.chain || chain} address={position.address} symbol={position.symbol} showChain={multi}/></td><td className="pf-num">{usd(position.bought)}</td><td className="pf-num">{usd(position.sold)}</td>{tab === 'Open Position' && <td className="pf-num">{usd(position.value)}</td>}<td className="pf-num"><Profit value={tab === 'Open Position' ? position.pnl : position.realized} percent={position.pnlPercent}/></td><td className="pf-actions"><ShareCard position={position}/><TradeLink position={position}/></td></tr>)}
     {(tab === 'Balance' ? !assets.length : !positions.length) && <tr className="vault-balances-empty"><td colSpan={columns.length}>{empty}</td></tr>}
   </tbody></table>
-  {tab === 'Balance' && signedIn && searched.length > 0 && <div className="pf-table-foot"><label><input type="checkbox" checked={hideDust} onChange={toggleDust}/>Hide small &amp; unpriced balances</label>{hideDust && hidden > 0 && <span>{hidden} hidden</span>}</div>}</div>;
+  {tab === 'Balance' && signedIn && searched.length > 0 && <div className="pf-table-foot"><label><input type="checkbox" checked={hideDust} onChange={toggleDust}/>Hide small &amp; unpriced balances</label>{hideDust && hidden > 0 && <span>{hidden} hidden</span>}{spam.size > 0 && <label title="Airdropped tokens that look like spam. They are left out of your balance."><input type="checkbox" checked={hideSpam} onChange={toggleSpam}/>Hide suspected spam ({spam.size}, not counted in balance)</label>}</div>}</div>;
 }
 export function PortfolioLiveChart({data}: {data: PortfolioHistory}) {
   const chart = useRef<HTMLDivElement>(null);
@@ -134,7 +137,7 @@ const CHAIN_COLORS: Record<string, string> = {'501': '#9945ff', '56': '#e8a90b',
 /** Allocation of portfolio value across networks (All Networks view). */
 export function NetworkSplit({data}: {data?: PortfolioSnapshot}) {
   const byChain = new Map<string, number>();
-  for (const a of data?.assets ?? []) if (a.value != null && a.value > 0) byChain.set(a.chain, (byChain.get(a.chain) ?? 0) + a.value);
+  for (const a of spamFree(data?.assets, data?.positions)) if (a.value != null && a.value > 0) byChain.set(a.chain, (byChain.get(a.chain) ?? 0) + a.value);
   const total = [...byChain.values()].reduce((t, v) => t + v, 0);
   if (!total) return <small className="vault-demo-usd">Across all networks</small>;
   const rows = [...byChain].sort((a, b) => b[1] - a[1]).map(([chain, value]) => ({chain, value, share: value / total * 100, name: networkCatalog.find(n => n.id === chain)?.name ?? chain}));

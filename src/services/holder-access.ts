@@ -52,6 +52,9 @@ async function updateLedger<T>(update: (ledger: Ledger) => T): Promise<T> {
     return result;
   } finally { closeSync(fd); unlinkSync(`${FILE}.lock`); }
 }
+export async function holderUsage(address: string) {
+  return updateLedger((all) => all.days[day()]?.[address] ?? 0);
+}
 export async function reserveHolderQuery(address: string, allowance: number) {
   return updateLedger((all) => { const today = day(), used = all.days[today]?.[address] ?? 0; if (used >= allowance) return false; (all.days[today] ??= {})[address] = used + 1; return true; });
 }

@@ -1,9 +1,10 @@
 import {Link,NavLink,useLocation} from "react-router-dom";
-import {LayoutGrid,Flame,Wallet,MessageSquareText,ChartCandlestick,ArrowLeftRight} from "lucide-react";
+import {LayoutGrid,Flame,Wallet,MessageSquareText,ChartCandlestick,ArrowLeftRight,Coins} from "lucide-react";
+import {STAKING_PREVIEW} from "../lib/site";
 import {useLanguage} from "../lib/language";
 import {TradeMenu} from "./TradeMenu";
 import {ThemeToggle} from "./ThemeToggle";
-const links=[{to:'/',label:'Home',icon:LayoutGrid,end:true},{to:'/trenches',label:'Trenches',icon:Flame},{to:'/portfolio',label:'Portfolio',icon:Wallet},{to:'/analyst',label:'Mopao AI',icon:MessageSquareText}];
+const links=[{to:'/',label:'Home',icon:LayoutGrid,end:true},{to:'/trenches',label:'Trenches',icon:Flame},{to:'/portfolio',label:'Portfolio',icon:Wallet},{to:'/analyst',label:'Mopao AI',icon:MessageSquareText},...(STAKING_PREVIEW?[{to:'/staking',label:'Staking',icon:Coins}]:[])];
 const phoneLinks = [
   ...links.slice(0, 2),
   {to:"/spot",label:"Spot",icon:ChartCandlestick},

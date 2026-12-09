@@ -1,3 +1,4 @@
+import { ChatBuyCard } from "../components/ChatBuyCard";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Sparkles, History as HistoryIcon, ChevronDown, ChevronLeft, ArrowDown, Plus, Share2, Check, KeyRound } from "lucide-react";
@@ -17,9 +18,9 @@ import { stripMentions } from "../lib/mentions";
 import { HolderAccess } from "../components/analyst/HolderAccess";
 
 const SUGGESTIONS=[
+ {group:"Scan a Token",items:["Scan 0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096","Is $MOPAO safe?"]},
+ {group:"Agent",items:["Check my portfolio","Find Solana tokens with dev under 5% and liquidity above $10k"]},
  {group:"Mopao",items:["Who are you?","What is Mopao’s token contract address?","Where are the Mopao docs?"]},
- {group:"BSC",items:["Show BSC markets with strong liquidity and volume","Which BSC tokens have unusual trading activity?"]},
- {group:"Solana",items:["Show active Solana markets and compare their liquidity","Compare recent Solana listings by market cap and volume"]},
  {group:"Risk",items:["What should I check before buying a new token?","How do holder concentration and liquidity affect exit risk?"]},
  {group:"Mopao Docs",items:["How does Mopao keep my wallet safe?","How do Mopao trading wallets work?"]}
 ];
@@ -54,6 +55,7 @@ const Bubble = memo(function Bubble({ m, live, onFollowup, onRetry, compact, isL
         </div>
       )}
       {text && <Markdown text={text} className="text-[14px] [&_h2]:text-[16px] [&_h3]:text-[15px]" />}
+      {m.done && m.buy && <ChatBuyCard action={m.buy} />}
       {live && text && <span className="ml-0.5 inline-block h-4 w-[2px] animate-pulse bg-gold align-middle" />}
       {m.done && compact && <AnswerCharts steps={m.steps} />}
       {m.error && (
@@ -223,7 +225,7 @@ export default function Analyst() {
         )}
 
         {/* Thread: its own scroll region on desktop, window scroll on phones. */}
-        <div ref={thread} className={clsx("scroll-thin relative min-h-0 flex-1 space-y-4 lg:overflow-y-auto lg:pb-0 lg:pr-2", chat.messages.length > 0 && "pb-[calc(6rem+env(safe-area-inset-bottom))]")}>
+        <div ref={thread} className={clsx("scroll-thin relative min-h-0 flex-1 space-y-4 lg:overflow-y-auto lg:pb-0 lg:pr-2", chat.messages.length > 0 && "pb-[calc(10rem+env(safe-area-inset-bottom))]")}>
           <HolderAccess onReady={setHolderReady} />
           {locked && (
             <div className="glass flex flex-col gap-3 border-gold/30 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -241,7 +243,7 @@ export default function Analyst() {
               <div className="relative z-[1]">
                 <div className="font-display text-[26px] font-light tracking-tight sm:text-[30px]">Ask Mopao</div>
                 <p className="mt-2 max-w-[640px] text-[13.5px] leading-relaxed text-ink-2">
-                  Ask about markets on BSC and Solana, or paste a token address to check liquidity and risk.
+                  Paste a token contract to scan its market, holders and risks, or ask anything about Mopao Terminal.
                 </p>
               </div>
               <div className="analyst-suggestions relative z-[1]">

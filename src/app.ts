@@ -20,6 +20,9 @@ import type { AgentMessage } from "./agent/agent.js";
  import { analystPaused } from "./services/settings.js";
 import { holderApi, authorizeHolder, reserveHolderRequest, settleHolderRequest } from "./services/holder-access.js";
 import { localAnalystPreviewEnabled } from "./services/local-preview.js";
+import { isPortfolioQuestion, readWallets } from "./agent/portfolio-check.js";
+import { publicAnalystEnabled } from "./services/public-analyst.js";
+import { refusal, reserveUnit, resolveCaller, usageFor } from "./services/mopao-access.js";
 
 
 
@@ -37,7 +40,12 @@ app.route("/api", api);
 app.route("/api/holder", holderApi);
 
 const localAnalystPreview=localAnalystPreviewEnabled();
-app.get('/api/analyst/access',c=>c.json({enabled:localAnalystPreview&&serverHasOpenRouterKey()&&!analystPaused(),mode:localAnalystPreview?'local-preview':'holder'}));
+app.get('/api/analyst/access',c=>c.json({enabled:(localAnalystPreview||publicAnalystEnabled())&&serverHasOpenRouterKey()&&!analystPaused(),mode:localAnalystPreview?'local-preview':publicAnalystEnabled()?'public':'holder'}));
+app.get('/api/analyst/limits',async c=>{
+  c.header('Cache-Control','no-store');
+  const caller=await resolveCaller(c.req.header('x-mopao-holder'),c.req.header('cf-connecting-ip')||'unknown');
+  return c.json(await usageFor(caller));
+});
 app.post("/api/chat", async (c) => {
   const body = (await c.req.json().catch(() => ({}))) as {
     sessionId?: string;
@@ -47,12 +55,13 @@ app.post("/api/chat", async (c) => {
     history?: Array<{ role: "user" | "assistant"; text: string }>;
     /** Optional holdings from the asker's browser, for portfolio questions. Never stored. */
     portfolio?: Array<{ id: number; amount: number }>;
+    wallets?: unknown;
   };
   const sessionId = typeof body.sessionId === "string" ? body.sessionId.trim().slice(0, 128) || crypto.randomUUID() : crypto.randomUUID();
   const message = typeof body.message === "string" ? body.message.trim() : "";
   if (!message) return c.json({ error: "message is required" }, 400);
   if (message.length > 8000) return c.json({ error: "message_too_long" }, 400);
-  const identity=mopaoIdentityReply(message);
+  const identity=isPortfolioQuestion(message)?null:mopaoIdentityReply(message);
   if(identity)return streamSSE(c,async stream=>{await stream.writeSSE({event:'session',data:JSON.stringify({sessionId})});await stream.writeSSE({event:'text',data:JSON.stringify({type:'text',delta:identity})});await stream.writeSSE({event:'done',data:JSON.stringify({type:'done',text:identity,followups:[]})});});
   // Deliberately neutral: public visitors should not learn whether service
   // availability was changed by an admin control or by a provider issue.
@@ -61,7 +70,12 @@ app.post("/api/chat", async (c) => {
   const requestId=typeof body.requestId==='string'?body.requestId.slice(0,128):crypto.randomUUID();
   const origin=c.req.header('origin');
   if(localAnalystPreview&&origin&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))return c.json({message:'Local preview is available on localhost only.'},403);
-  const holder=localAnalystPreview?await (async()=>{const reservation=await reserveHolderRequest('local-preview',20,requestId);return reservation.error?{ok:false as const,status:429 as const,message:'Preview allowance reached. Please try later.'}:{ok:true as const,address:'local-preview',reservationId:reservation.id!};})():await authorizeHolder(c.req.header('authorization'),requestId);
+  const open=!localAnalystPreview&&publicAnalystEnabled();
+  if(open&&origin&&origin!==new URL(process.env.PUBLIC_APP_URL||'http://localhost:5173').origin)return c.json({message:'Mopao AI is only available inside Mopao Terminal.'},403);
+  const caller=open?await resolveCaller(c.req.header('x-mopao-holder'),c.req.header('cf-connecting-ip')||'unknown'):null;
+  const reserved:string[]=[];
+  const gate=caller?async(kind:'scan'|'ask')=>{const r=await reserveUnit(caller,kind,requestId);if(r.ok){reserved.push(...r.ids);return {ok:true as const};}return {ok:false as const,message:r.reason==='capacity'?'Mopao AI is at capacity today. Try again tomorrow.':r.reason==='duplicate'?'This question was already sent.':refusal(kind,caller,/\b(apa|aku|saya|kamu|dong|gimana|beli|jual|tolong)\b/i.test(message))};}:undefined;
+  const holder=open?{ok:true as const,address:caller!.key,reservationIds:reserved}:localAnalystPreview?await (async()=>{const reservation=await reserveHolderRequest('local-preview',20,requestId);return reservation.error?{ok:false as const,status:429 as const,message:'Preview allowance reached. Please try later.'}:{ok:true as const,address:'local-preview',reservationId:reservation.id!};})():await authorizeHolder(c.req.header('authorization'),requestId);
   if (!holder.ok) return c.json({ error: "holder_access", message: holder.message }, holder.status);
 
   const holderSessionId = `${holder.address.toLowerCase()}:${sessionId}`;
@@ -94,9 +108,11 @@ app.post("/api/chat", async (c) => {
       const result = await runAgent({
         messages,
         maxIterations:6,
+        gate,
         usageKind:"analyst",
         signal: controller.signal,
         portfolio: Array.isArray(body.portfolio) ? body.portfolio.slice(0, 100) : undefined,
+        wallets: readWallets(body.wallets),
         onEvent: (e) => {
           if (e.type === "error") errored = true;
           void send(e.type, e);
@@ -110,7 +126,7 @@ app.post("/api/chat", async (c) => {
       if (!errored) await send("error", { type: "error", message: describeError(err) });
     } finally {
       await chain;
-      await settleHolderRequest(holder.reservationId, success && !deliveryFailed && !stream.aborted);
+      for (const id of "reservationIds" in holder ? holder.reservationIds : [holder.reservationId]) await settleHolderRequest(id, success && !deliveryFailed && !stream.aborted);
     }
   });
 });
