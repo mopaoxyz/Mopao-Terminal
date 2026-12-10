@@ -1,75 +1,29 @@
-import { useEffect } from "react";
-import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { useMopaoWallet } from "./lib/mopao-wallet";
-import { appUrl, isDocsHost, isLandingHost, STAKING_PREVIEW, STOCKS_ENABLED } from "./lib/site";
+import { lazy } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { STAKING_PREVIEW, STOCKS_ENABLED } from "./lib/site";
 import { Shell } from "./components/Shell";
-import Home from "./pages/Home";
-import Landing from "./pages/LandingCream";
-import Docs from "./pages/Docs";
-import Explore from "./pages/Explore";
-import TokenTrade from "./pages/TokenTrade";
-import Markets from "./pages/Markets";
-import RobinhoodPoolPage from "./pages/RobinhoodPool";
-import CoinPage from "./pages/Coin";
-import MopaoPortfolio from "./pages/MopaoPortfolio";
-import Analyst from "./pages/Analyst";
-import Status from "./pages/Status";
-import Shared from "./pages/Shared";
-import Keys from "./pages/Keys";
-import Learn from "./pages/Learn";
-import MopaoListings from "./pages/MopaoListings";
-import Staking from "./pages/Staking";
-import AutoRules from "./pages/AutoRules";
-import ListingApply from "./pages/ListingApply";
 
-/** On the landing host, any app route continues on the app host (same path and query). */
-function ToApp() {
-  const { pathname, search } = useLocation();
-  useEffect(() => { window.location.replace(appUrl(pathname + search)); }, [pathname, search]);
-  return null;
-}
-
-/** On a docs subdomain, old /docs/<slug> links drop the /docs prefix. */
-function DocsRedirect() {
-  const { pathname, hash } = useLocation();
-  return <Navigate to={pathname.replace(/^\/docs/, "") + hash} replace />;
-}
-
-/** Links from the docs and landing site add ?signin=1: the app then opens the Privy sign-in first, like the rest of the entry flow. */
-function SignInFromLink() {
-  const wallet = useMopaoWallet();
-  const { pathname, search } = useLocation();
-  const navigate = useNavigate();
-  useEffect(() => {
-    const params = new URLSearchParams(search);
-    if (params.get("signin") !== "1" || !wallet.ready) return;
-    params.delete("signin");
-    const rest = params.toString();
-    navigate(pathname + (rest ? `?${rest}` : ""), { replace: true });
-    if (wallet.configured && !wallet.authenticated) wallet.login().catch(() => {});
-  }, [search, pathname, wallet, navigate]);
-  return null;
-}
+// Pages download when they are opened, so the first screen does not wait for all of them.
+const Home = lazy(() => import("./pages/Home"));
+const Landing = lazy(() => import("./pages/LandingCream"));
+const Docs = lazy(() => import("./pages/Docs"));
+const Explore = lazy(() => import("./pages/Explore"));
+const TokenTrade = lazy(() => import("./pages/TokenTrade"));
+const Markets = lazy(() => import("./pages/Markets"));
+const RobinhoodPoolPage = lazy(() => import("./pages/RobinhoodPool"));
+const CoinPage = lazy(() => import("./pages/Coin"));
+const MopaoPortfolio = lazy(() => import("./pages/MopaoPortfolio"));
+const Analyst = lazy(() => import("./pages/Analyst"));
+const Status = lazy(() => import("./pages/Status"));
+const Shared = lazy(() => import("./pages/Shared"));
+const Keys = lazy(() => import("./pages/Keys"));
+const Learn = lazy(() => import("./pages/Learn"));
+const MopaoListings = lazy(() => import("./pages/MopaoListings"));
+const Staking = lazy(() => import("./pages/Staking"));
+const AutoRules = lazy(() => import("./pages/AutoRules"));
+const ListingApply = lazy(() => import("./pages/ListingApply"));
 
 export default function App() {
-  if (isDocsHost()) return (
-    <Routes>
-      <Route index element={<Docs />} />
-      <Route path="docs" element={<Navigate to="/" replace />} />
-      <Route path="docs/:slug" element={<DocsRedirect />} />
-      <Route path=":slug" element={<Docs />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
-  );
-  if (isLandingHost()) return (
-    <Routes>
-      <Route index element={<Landing />} />
-      <Route path="docs" element={<Docs />} />
-      <Route path="docs/:slug" element={<Docs />} />
-      <Route path="welcome" element={<Navigate to="/" replace />} />
-      <Route path="*" element={<ToApp />} />
-    </Routes>
-  );
   return (
     <Routes>
       {/* Preview of the landing page (mopao.xyz) on the app host; the old variant paths point here too. */}
@@ -78,7 +32,7 @@ export default function App() {
       <Route path="docs/:slug" element={<Docs />} />
       <Route path="welcome-2" element={<Navigate to="/welcome" replace />} />
       <Route path="welcome-3" element={<Navigate to="/welcome" replace />} />
-      <Route element={<><SignInFromLink /><Shell /></>}>
+      <Route element={<Shell />}>
         <Route index element={<Home />} />
         <Route path="trenches" element={<Explore />} />
         <Route path="explore" element={<Explore />} />

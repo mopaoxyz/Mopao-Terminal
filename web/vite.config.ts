@@ -14,17 +14,24 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
+    // One stylesheet in a fixed order: later files override earlier ones.
+    cssCodeSplit: false,
     chunkSizeWarningLimit: 900,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id: string) {
-          if (id.includes("node_modules/echarts") || id.includes("node_modules/zrender")) return "echarts";
-          if (id.includes("node_modules/motion") || id.includes("node_modules/framer-motion")) return "motion";
-          // Solana kit, Privy, WalletConnect and the EVM stack import each other (and lazy sub-chunks) in cycles; split apart they run
-          // out of order in the production bundle ("Fr is not a function" = a Solana codec called before its chunk finished). One chunk fixes the order.
-          if (/node_modules[\/](@solana|@privy-io|@walletconnect|@wagmi|wagmi|viem|ox|abitype|@noble|@scure)[\/]/.test(id)) return "web3";
-          if (id.includes("node_modules/react") || id.includes("node_modules/@tanstack") || id.includes("node_modules/scheduler")) return "react";
-          return undefined;
+        // A higher priority claims its modules (and what they import) first, so nothing the first screen needs ends up in the sign-in file.
+        codeSplitting: {
+          groups: [
+            // The loader for lazy chunks must not live inside a heavy one, or every page downloads it.
+            { name: "react", priority: 50, test: /vite[\/]preload-helper|node_modules[\/](react|react-dom|react-router|react-router-dom|@tanstack|scheduler)[\/]/ },
+            { name: "motion", priority: 40, test: /node_modules[\/](motion|motion-dom|motion-utils|framer-motion)[\/]/ },
+            { name: "echarts", priority: 40, test: /node_modules[\/](echarts|zrender)[\/]/ },
+            { name: "shared", priority: 35, test: /node_modules[\/](buffer|base64-js|ieee754|bs58|base-x)[\/]/ },
+            { name: "web3", priority: 30, test: /node_modules[\/](@wagmi|wagmi|viem|ox|abitype|@noble|@scure)[\/]/ },
+            // Sign-in (Privy, Solana, WalletConnect) loads after the page. Those three import each other in cycles, so they stay in one file;
+            // split apart they run out of order ("Fr is not a function" = a Solana codec called before its chunk finished).
+            { name: "signin", priority: 10, test: /node_modules[\/](@solana|@privy-io|@walletconnect)[\/]/ },
+          ],
         },
       },
     },

@@ -47,25 +47,16 @@ export const DOCS_URL = env.VITE_MOPAO_DOCS_URL?.trim() || "";
 /** Names shown first when a chain's launchpads are listed (the catalog itself is alphabetical). */
 const FEATURED = ["pump.fun", "bonk", "moonshot", "launchlab", "jupiter studio", "four.meme", "flap", "clanker", "zora", "flaunch", "virtuals", "bankr"];
 
-/* ---------- sign up gate ---------- */
+/* ---------- into the app ---------- */
 
-/** Sign up first (Privy modal in place), then continue to `path` in the app. Signed-in visitors go straight in. */
+/** Straight into the app, no sign-up first: visitors look around, and sign in from Portfolio or the Sign In button when they want a wallet. */
 export function useEnterApp() {
   const wallet = useMopaoWallet();
   const navigate = useNavigate();
-  const [target, setTarget] = useState<string | null>(null);
-  const go = useCallback((path: string) => {
-    if (isLandingHost() || isDocsHost() || /^\/(?:docs|welcome)(?:\/|$)/.test(window.location.pathname)) window.location.assign(appUrl(path + (path.includes("?") ? "&" : "?") + "signin=1"));
+  const enter = useCallback((path = "/trenches") => {
+    if (isLandingHost() || isDocsHost() || /^\/(?:docs|welcome)(?:\/|$)/.test(window.location.pathname)) window.location.assign(appUrl(path));
     else navigate(path);
   }, [navigate]);
-  useEffect(() => {
-    if (target && wallet.authenticated) { setTarget(null); go(target); }
-  }, [target, wallet.authenticated, go]);
-  const enter = useCallback((path = "/trenches") => {
-    if (!wallet.configured || wallet.authenticated) { go(path); return; }
-    setTarget(path);
-    wallet.login().catch(() => setTarget(null));
-  }, [wallet, go]);
   return { enter, authenticated: wallet.authenticated };
 }
 
@@ -82,7 +73,7 @@ export function EnterApp({ className, arrow = false, path, children }: { classNa
   );
 }
 
-/** Link into the app that asks the visitor to sign up first. */
+/** Link into the app. */
 export function GatedLink({ to, ...rest }: { to: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href">) {
   const { enter } = useEnterApp();
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -132,8 +123,9 @@ export function useFeed() {
         if (!r.ok) throw Error("feed unavailable");
         return ((await r.json()).items ?? []) as FeedToken[];
       },
-      refetchInterval: stage === "NEW" ? 4000 : 15000,
-      staleTime: 3000,
+      // A marketing page: eighteen large feeds every few seconds overwhelms the data server once visitors arrive.
+      refetchInterval: stage === "NEW" ? 30000 : 90000,
+      staleTime: 20000,
       retry: 1,
     })),
   });

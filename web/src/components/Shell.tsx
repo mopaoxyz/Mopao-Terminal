@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { CrashGuard } from "./CrashGuard";
 import { TerminalNavigation } from "./TerminalNavigation";
 import { TradeMenu } from "./TradeMenu";
 import "./terminal-workspace.css";
@@ -414,7 +416,7 @@ export function Shell() {
       <main className="page-canvas flex-1">
         <RouteAtmosphere route={loc.pathname} />
         <KeyHealthBanner />
-        <Outlet context={{portfolioSidebarOpen,togglePortfolioSidebar}} />
+        <CrashGuard resetKey={loc.pathname}><Suspense fallback={<div className="page-loading" role="status" aria-label="Loading page" />}><Outlet context={{portfolioSidebarOpen,togglePortfolioSidebar}} /></Suspense></CrashGuard>
       </main>
       {!analyst && <NavLink to="/analyst" data-tour="ask" className="mopao-ask-float"><MopaoMark size={38} glow={false} /><span>Ask Mopao</span><span aria-hidden="true">↗</span></NavLink>}
       {!analyst && <Footer />}

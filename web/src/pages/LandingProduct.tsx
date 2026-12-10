@@ -12,14 +12,36 @@ const BARS = ["1m", "5m", "15m", "1H", "4H", "1D"] as const;
 type Bar = (typeof BARS)[number];
 type Candle = { t: number; o: number; h: number; l: number; c: number; v: number };
 
+/** Our own token is always the first row; its market cap is the live price times the fixed supply. */
+const MOPAO: FeedToken = { chainIndex: "4663", tokenAddress: "0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096", symbol: "MOPAO", name: "Mopao", logoUrl: "/mopao-token-logo.png" };
+const MOPAO_SUPPLY = 1_000_000_000;
+
+const MOPAO_POOL = "0x42ed1ba12e6f131f8ee8baa4777dbbb489be08b85dfd89fe5383c52d9f00e861";
+const GECKO_BARS: Record<Bar, string> = { "1m": "minute?aggregate=1", "5m": "minute?aggregate=5", "15m": "minute?aggregate=15", "1H": "hour?aggregate=1", "4H": "hour?aggregate=4", "1D": "day?aggregate=1" };
+
+async function geckoCandles(bar: Bar): Promise<string[][]> {
+  const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/robinhood/pools/${MOPAO_POOL}/ohlcv/${GECKO_BARS[bar]}&limit=60&currency=usd&token=${MOPAO.tokenAddress}`);
+  if (!r.ok) throw Error("chart unavailable");
+  const list = ((await r.json()).data?.attributes?.ohlcv_list ?? []) as number[][];
+  return list.map(([t, o, h, l, c, v]) => [t * 1000, o, h, l, c, v].map(String));
+}
+
 /** Shared query options, so the hero can prefetch a token's candles before it rotates into view. */
 function candlesQuery(chain: string, address: string, bar: Bar) {
   return {
     queryKey: ["landing-candles", chain, address, bar],
     queryFn: async () => {
-      const r = await fetch(`/api/trenches/candles?chain=${chain}&address=${encodeURIComponent(address)}&bar=${bar}`);
-      if (!r.ok) throw Error("chart unavailable");
-      return ((await r.json()).candles ?? []) as string[][];
+      // Our own token has a second source, so its row never sits empty when our data server is down.
+      const own = address === MOPAO.tokenAddress;
+      try {
+        const r = await fetch(`/api/trenches/candles?chain=${chain}&address=${encodeURIComponent(address)}&bar=${bar}`, { signal: AbortSignal.timeout(own ? 6000 : 20000) });
+        if (!r.ok) throw Error("chart unavailable");
+        const rows = ((await r.json()).candles ?? []) as string[][];
+        if (rows.length || !own) return rows;
+      } catch (error) {
+        if (!own) throw error;
+      }
+      return geckoCandles(bar);
     },
     staleTime: 15000,
     retry: 1,
@@ -29,7 +51,7 @@ function candlesQuery(chain: string, address: string, bar: Bar) {
 function useCandles(token: FeedToken | undefined, bar: Bar, size: number) {
   const chain = token?.chainIndex ?? "";
   const address = token ? addressOf(token) : "";
-  const q = useQuery({ ...candlesQuery(chain, address, bar), enabled: !!address, refetchInterval: 20000 });
+  const q = useQuery({ ...candlesQuery(chain, address, bar), enabled: !!address, refetchInterval: 60000 });
   return useMemo(() => {
     const rows = (q.data ?? [])
       .map(c => ({ t: Number(c[0]), o: Number(c[1]), h: Number(c[2]), l: Number(c[3]), c: Number(c[4]), v: Number(c[6] ?? c[5]) }))
@@ -181,7 +203,9 @@ export function LiveProduct() {
   const { lists, loading } = useFeed();
   // Tokens whose logo fails are skipped, so the card never shows a letter placeholder.
   const [broken, setBroken] = useState<Set<string>>(() => new Set());
-  const tokens = column(lists, "MIGRATED", 12).filter(t => !broken.has(addressOf(t))).slice(0, 4);
+  const last = useCandles(MOPAO, "1m", 40).candles.at(-1)?.c;
+  const mopao: FeedToken = last ? { ...MOPAO, market: { marketCapUsd: String(last * MOPAO_SUPPLY) } } : MOPAO;
+  const tokens = [mopao, ...column(lists, "MIGRATED", 12).filter(t => !broken.has(addressOf(t)) && t.symbol?.toUpperCase() !== "MOPAO").slice(0, 3)];
   const [pick, setPick] = useState(0);
   const [hover, setHover] = useState(false);
   const count = tokens.length;

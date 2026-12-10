@@ -26,7 +26,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app has downloaded, so a slow connection never sees an empty screen. React replaces it. -->
+      <div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff6ea;color:#7a4a22;font:600 14px system-ui,sans-serif">
+        <img src="/themes/light/logo-full.webp" alt="Mopao Terminal" width="150" style="height:auto" />
+        <span style="width:30px;height:30px;border-radius:50%;border:3px solid #f6d9b8;border-top-color:#f07a2a;animation:boot-spin .8s linear infinite"></span>
+        <button id="boot-retry" hidden onclick="location.reload()" style="border:0;border-radius:99px;padding:10px 22px;background:#f07a2a;color:#fff;font:inherit">Reload</button>
+      </div>
+      <style>@keyframes boot-spin{to{transform:rotate(360deg)}}</style>
+    </div>
+    <script>
+      // A file that failed to download (weak signal, or a new version just went out) reloads the page once; after that, a Reload button.
+      (function () {
+        var showButton = function () { var b = document.getElementById("boot-retry"); if (b) b.hidden = false; };
+        var retry = function () {
+          try {
+            if (Date.now() - Number(sessionStorage.getItem("mopao:retried") || 0) > 60000) { sessionStorage.setItem("mopao:retried", String(Date.now())); location.reload(); return; }
+          } catch (e) {}
+          showButton();
+        };
+        addEventListener("vite:preloadError", retry);
+        addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT" && String(e.target.src).indexOf("/assets/") > -1) retry(); }, true);
+        setTimeout(showButton, 15000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

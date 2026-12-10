@@ -1,5 +1,5 @@
 import {EVM_LIMIT_CHAINS} from './limit-orders';
-import type {ReactNode} from 'react';
+import {useLayoutEffect} from 'react';
 
 import {PrivyProvider,usePrivy,useWallets,useSendTransaction,useSignTypedData,useSignMessage,useExportWallet} from '@privy-io/react-auth';
 
@@ -19,9 +19,10 @@ const solanaRpcConfig = {rpcs:{'solana:mainnet':{
  blockExplorerUrl:'https://explorer.solana.com'
 }}};
 
-import {MopaoWalletContext,type MopaoWalletState} from './mopao-wallet';
+import type {MopaoWalletState} from './mopao-wallet';
 
-function Bridge({children}:{children:ReactNode}){
+/** Reads Privy's state and hands it to the app, which sits outside PrivyProvider so it is never redrawn from scratch when this loads. */
+function Bridge({onState}:{onState:(state:MopaoWalletState)=>void}){
 
  const auth=usePrivy();const evm=useWallets();const sol=useSolanaWallets();const {sendTransaction}=useSendTransaction();const {signTypedData}=useSignTypedData();const {signMessage}=useSignMessage();const {signAndSendTransaction}=useSignAndSendTransaction();const {signTransaction}=useSignTransaction();const evmExport=useExportWallet();const solExport=useExportSolanaWallet();
 
@@ -47,9 +48,9 @@ function Bridge({children}:{children:ReactNode}){
 
  sendSol:async(bytes,quiet=false)=>{if(!solWallet||!auth.authenticated)throw Error('Sign in to your Mopao trading wallet');const result=await signAndSendTransaction({transaction:bytes,wallet:solWallet,chain:'solana:mainnet',options:{uiOptions:{showWalletUIs:!quiet}}});return bs58.encode(result.signature);}
 
- };return <MopaoWalletContext.Provider value={value}>{children}</MopaoWalletContext.Provider>;
+ };useLayoutEffect(()=>{onState(value);});return null;
 
 }
 
-export default function PrivyWalletProvider({appId,children}:{appId:string;children:ReactNode}){return <PrivyProvider appId={appId} config={{solana:solanaRpcConfig,loginMethods:['google','wallet'],appearance:{theme:'#fff6ea',accentColor:'#f07a2a',landingHeader:'Sign in to Mopao',loginMessage:'Your trading wallets, in one account.',logo:<img className="mopao-login-art" src="/themes/light/bao-goggles.webp" alt="Mopao mascot"/>,walletChainType:'ethereum-and-solana'},defaultChain:bsc,supportedChains:walletEvmChains,embeddedWallets:{ethereum:{createOnLogin:'all-users'},solana:{createOnLogin:'all-users'}},externalWallets:{solana:{connectors:toSolanaWalletConnectors()}}}}><Bridge>{children}</Bridge></PrivyProvider>;}
+export default function PrivyWalletProvider({appId,onState}:{appId:string;onState:(state:MopaoWalletState)=>void}){return <PrivyProvider appId={appId} config={{solana:solanaRpcConfig,loginMethods:['google','wallet'],appearance:{theme:'#fff6ea',accentColor:'#f07a2a',landingHeader:'Sign in to Mopao',loginMessage:'Your trading wallets, in one account.',logo:<img className="mopao-login-art" src="/themes/light/bao-goggles.webp" alt="Mopao mascot"/>,walletChainType:'ethereum-and-solana'},defaultChain:bsc,supportedChains:walletEvmChains,embeddedWallets:{ethereum:{createOnLogin:'all-users'},solana:{createOnLogin:'all-users'}},externalWallets:{solana:{connectors:toSolanaWalletConnectors()}}}}><Bridge onState={onState}/></PrivyProvider>;}
 

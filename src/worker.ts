@@ -1,3 +1,4 @@
+import { relayRpc } from "./rpc-relay.js";
 import type { DurableObjectState, DurableObjectNamespace, Fetcher, ExecutionContext } from "@cloudflare/workers-types";
 import { timingSafeEqual } from "node:crypto";
 import { useStateFiles } from "./storage/files.js";
@@ -148,6 +149,7 @@ export class MopaoBackend {
 export default {
   async fetch(request: Request, env: Env) {
     const path = new URL(request.url).pathname;
+    if (path === "/api/rpc/4663") return relayRpc(request as unknown as Request);
     // Market data and Trenches run on the separate data service (scripts/data-gateway.mjs). Only this Worker holds the token it requires.
     if ((path === "/api/markets" || path.startsWith("/api/markets/") || path === "/api/trenches" || path.startsWith("/api/trenches/")) && typeof env.DATA_ORIGIN === "string" && env.DATA_ORIGIN) {
       const incoming = new URL(request.url);

@@ -1,6 +1,6 @@
 /** The MOPAO staking contract on Robinhood Chain (contracts/MopaoStaking.sol). */
-import { createPublicClient, erc20Abi, http, parseAbi, type Address } from "viem";
-import { robinhoodChain } from "./wallet";
+import { createPublicClient, erc20Abi, parseAbi, type Address } from "viem";
+import { robinhoodChain, robinhoodTransport } from "./wallet";
 
 export const STAKING_ADDRESS: Address = "0x81727C1c23Ab23b4E3CEc6802239C5F69405Dfc5";
 export const STAKING_TOKEN: Address = "0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096";
@@ -18,7 +18,7 @@ export const stakingAbi = parseAbi([
   "function stakingOpen() view returns (bool)",
 ]);
 
-export const stakingClient = createPublicClient({ chain: robinhoodChain, transport: http() });
+export const stakingClient = createPublicClient({ chain: robinhoodChain, transport: robinhoodTransport, batch: { multicall: true } });
 
 const pool = { address: STAKING_ADDRESS, abi: stakingAbi } as const;
 

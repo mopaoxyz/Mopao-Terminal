@@ -1,4 +1,5 @@
-import {createContext,useContext,type ReactNode,lazy,Suspense} from 'react';
+import {createContext,useContext,useEffect,useMemo,useState,type ReactNode,lazy,Suspense} from 'react';
+import {CrashGuard} from '../components/CrashGuard';
 
 import type {Address,Hex} from 'viem';
 
@@ -12,11 +13,22 @@ const loadingFallback:MopaoWalletState={...fallback,configured:true,ready:false}
 export const MopaoWalletContext=createContext<MopaoWalletState>(fallback);
 
 const PrivyWalletProvider=lazy(()=>import('./privy-wallet'));
+// The sign-in code failed to load or start: the app stays usable, and Sign In reloads to try again.
+const brokenSignIn:MopaoWalletState={...fallback,configured:true,login:async()=>window.location.reload()};
+
+function SignInFailed({onState}:{onState:(state:MopaoWalletState)=>void}){
+ useEffect(()=>{onState(brokenSignIn);},[onState]);
+ return null;
+}
 
 export function MopaoWalletProvider({children}:{children:ReactNode}) {
  const appId=import.meta.env.VITE_PRIVY_APP_ID?.trim();
  // An HTTP LAN preview can render the terminal in guest mode.
- if (!appId || !window.isSecureContext) return <MopaoWalletContext.Provider value={fallback}>{children}</MopaoWalletContext.Provider>;
- return <MopaoWalletContext.Provider value={loadingFallback}><Suspense fallback={children}><PrivyWalletProvider appId={appId}>{children}</PrivyWalletProvider></Suspense></MopaoWalletContext.Provider>;
+ const enabled=Boolean(appId)&&window.isSecureContext;
+ const [state,setState]=useState<MopaoWalletState>(loadingFallback);
+ // Privy loads beside the app, not around it: the pages show at once and stay as they are when sign-in becomes ready.
+ // Memoised so that publishing its state does not draw Privy again.
+ const signIn=useMemo(()=>enabled?<CrashGuard fallback={<SignInFailed onState={setState}/>}><Suspense fallback={null}><PrivyWalletProvider appId={appId!} onState={setState}/></Suspense></CrashGuard>:null,[enabled,appId]);
+ return <MopaoWalletContext.Provider value={enabled?state:fallback}>{children}{signIn}</MopaoWalletContext.Provider>;
 }
 export const useMopaoWallet=()=>useContext(MopaoWalletContext);

@@ -426,7 +426,10 @@
   .cr .lp-device { font-size: 10px; }
   .cr .lp-body { grid-template-columns: minmax(0, 1fr); }
   .cr .lp-detail { display: none; }
-  .cr .lp-filters span:nth-child(n + 5) { display: none; }
+  /* all six chains in a 3 x 2 grid ("All" makes way) */
+  .cr .lp-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cr .lp-filters span { justify-content: center; min-width: 0; padding-left: .4em; padding-right: .4em; white-space: nowrap; }
+  .cr .lp-filters span:first-child { display: none; }
   .cr .cr-features { grid-template-columns: 1fr 1fr; gap: 10px; }
   .cr .cr-feature { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
   .cr .cr-feature:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }

@@ -1,9 +1,9 @@
-import { createPublicClient, erc20Abi, formatUnits, http, parseEventLogs, type Hash } from "viem";
-import { robinhoodChain } from "./wallet";
+import { createPublicClient, erc20Abi, formatUnits, parseEventLogs, type Hash } from "viem";
+import { robinhoodChain, robinhoodTransport } from "./wallet";
 
 export type Deposit = { ok: true; amount: string } | { ok: false; reason: string };
 
-const client = createPublicClient({ chain: robinhoodChain, transport: http() });
+const client = createPublicClient({ chain: robinhoodChain, transport: robinhoodTransport });
 
 /** Reads a transaction on Robinhood Chain and reports how much of `token` it sent to `wallet`. */
 export async function checkDeposit(hash: string, token: string, wallet: string): Promise<Deposit> {
