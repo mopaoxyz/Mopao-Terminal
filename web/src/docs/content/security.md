@@ -4,7 +4,7 @@ Your trading wallets hold real funds and sign with one click. Most losses in cry
 
 ## Protect Your Login
 
-Your Google account or sign-in wallet is the key to your Mopao account. Use a strong password and two-factor authentication on Google, and keep your sign-in wallet's seed phrase offline.
+Your Google account or sign-in wallet is the key to your Mopao account. Use a strong password and two-factor authentication on Google, and keep the seed phrase of your sign-in wallet offline.
 
 ## Protect Your Private Key
 

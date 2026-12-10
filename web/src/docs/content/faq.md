@@ -6,7 +6,7 @@ Your trading wallets are embedded wallets created through Privy when you sign up
 
 ## Is my Mopao wallet protected by Privy?
 
-Yes. Mopao trading wallets are protected through Privy's embedded-wallet infrastructure. These wallets do not use seed phrases, so there is no seed phrase for Mopao to know or store. Mopao Terminal does not need or store your private key.
+Yes. Mopao trading wallets are protected by the embedded-wallet system from Privy. These wallets do not use seed phrases, so there is no seed phrase for Mopao to know or store. Mopao Terminal does not need or store your private key.
 
 ## Why is there no wallet popup when I trade?
 

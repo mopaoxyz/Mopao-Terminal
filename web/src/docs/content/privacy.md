@@ -26,7 +26,7 @@ We do not use third-party analytics or advertising trackers.
 
 ## 3. Information Stored on Your Device
 
-Many settings live only in your browser's local storage, not on our servers. This includes your theme, Quick Buy amount, trade presets, quick amounts, chart settings, sound settings and your Mopao AI conversation history.
+Many settings live only in local storage in your browser, not on our servers. This includes your theme, Quick Buy amount, trade presets, quick amounts, chart settings, sound settings and your Mopao AI conversation history.
 
 Clearing your browser storage removes these settings and conversations from that device. They do not follow you to another device.
 

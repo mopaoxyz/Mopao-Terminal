@@ -14,17 +14,17 @@ const PACKAGE = [
 
 const REQUIREMENTS = [
   "Your token is on Robinhood Chain",
-  "At least $5,000 of liquidity, locked",
+  "At least $1,000 of liquidity, locked",
   "No honeypot, no new minting, no hidden tax",
   "An active X account or Telegram group",
   "All rewards deposited before the pools open",
-  "Both pools run for at least 30 days",
+  "Both pools run for at least 14 days",
 ];
 
 /** Wallet that receives listing deposits. While empty the form asks for no payment. */
 const DEPOSIT_ADDRESS: string = "0x612861670071dBE278259DC8dCa0124Ce1D9a272";
 
-const EMPTY = { tokenTx: "", mopaoTx: "", projectName: "", ticker: "", contractAddress: "", reward: "", days: "30", lockUrl: "", contact: "", website: "", note: "" };
+const EMPTY = { tokenTx: "", mopaoTx: "", projectName: "", ticker: "", contractAddress: "", reward: "", days: "14", lockUrl: "", contact: "", website: "", note: "" };
 
 /** Where a project applies for a partner staking pool. */
 export default function ListingApply() {
@@ -87,7 +87,7 @@ export default function ListingApply() {
             <label className={label}>Token Ticker<input className={input} required maxLength={17} placeholder="TOKEN" {...bind("ticker")} /></label>
             <label className={`${label} col-span-2`}>Contract Address<input className={mono} required pattern="\s*0x[a-fA-F0-9]{40}\s*" placeholder="0x..." {...bind("contractAddress")} /></label>
             <label className={label}>Token Reward (Min. $50)<input className={input} required maxLength={100} placeholder="1,000,000 TOKEN" {...bind("reward")} /></label>
-            <label className={label}>Pool Length (Days)<input className={input} required type="number" min={30} max={730} {...bind("days")} /></label>
+            <label className={label}>Pool Length (Days)<input className={input} required type="number" min={14} max={730} {...bind("days")} /></label>
             <label className={`${label} col-span-2`}>Liquidity Lock Link<input className={input} required type="url" placeholder="https://..." {...bind("lockUrl")} /></label>
             <label className={label}>Your Telegram or X<input className={input} required maxLength={100} placeholder="@yourname" {...bind("contact")} /></label>
             <label className={label}>Website (Optional)<input className={input} type="url" placeholder="https://..." {...bind("website")} /></label>
@@ -100,7 +100,10 @@ export default function ListingApply() {
         <section className={card}>
           <div className="flex items-center justify-between gap-3">
             <h2 className={title}>Send Your Deposit</h2>
+            <div className="flex gap-1.5">
+            <a href="https://ponsfamily.com/launchpad/0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096" target="_blank" rel="noreferrer" className="rounded-full border border-[#f26a0a] px-3.5 py-1.5 text-[11.5px] font-bold text-[#e8590c]">Buy on Pons</a>
             <a href="/trade/spot/4663/0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096" target="_blank" rel="noreferrer" className="rounded-full bg-[#f26a0a] px-3.5 py-1.5 text-[11.5px] font-bold text-white">Buy MOPAO</a>
+            </div>
           </div>
           <p className="mt-2 text-[12px] leading-snug text-ink-2">Send <b>at least $100 of MOPAO</b> and <b>at least $50 of your token</b> to this wallet on Robinhood Chain.</p>
           <div className="mt-2 flex items-center gap-2 rounded-lg border border-dashed border-[#ff7a1a] bg-[#ff7a1a12] py-1.5 pl-3 pr-1.5">

@@ -6,7 +6,7 @@ Spot is for tokens that already have a real market: established pairs with liqui
 
 A token only enters Spot after it meets minimum liquidity, market cap and volume, and passes automated sell and transfer checks that remove honeypots and other sell traps. Stablecoins and wrapped tokens are hidden. Full details: [Risk Checks](/docs/risk-checks).
 
-On a token's Spot page, **Liquidity Status** shows the lock data reported for its LP holders. Missing lock data does not mean the liquidity is unlocked; it means no data was reported.
+On the Spot page of a token, **Liquidity Status** shows the lock data reported for its LP holders. Missing lock data does not mean the liquidity is unlocked; it means no data was reported.
 
 ## Market Filters
 

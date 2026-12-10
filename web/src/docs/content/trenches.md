@@ -25,7 +25,7 @@ Use the search box to find a token by name, symbol or contract address.
 
 ## Token Cards
 
-Each card shows the token's age, market cap, volume, holders and curve progress, with a link to its launchpad. Hover the avatar for a larger preview. **Quick Buy** on the card buys the USD amount set in the Quick Buy field, using the native coin of that network.
+Each card shows token age, market cap, volume, holders and curve progress, with a link to its launchpad. Hover the avatar for a larger preview. **Quick Buy** on the card buys the USD amount set in the Quick Buy field, using the native coin of that network.
 
 ## The Token Page
 

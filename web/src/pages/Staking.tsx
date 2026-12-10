@@ -21,7 +21,7 @@ const pools: {id: string; name: string; text: string; stake: typeof MOPAO; earn:
 const listingRules = [
   {title: "Bring the Rewards", text: "Minimum $150: at least $50 of your token and $100 of MOPAO."},
   {title: "Deposit Up Front", text: "All rewards go into the pool before it opens, then pay out day by day."},
-  {title: "Run 30 Days or More", text: "Stakers get time to earn, so a pool cannot close early."},
+  {title: "Run 14 Days or More", text: "Stakers get time to earn, so a pool cannot close early."},
   {title: "Pass the Mopao Scan", text: "No honeypot, no minting, and liquidity locked."},
 ];
 

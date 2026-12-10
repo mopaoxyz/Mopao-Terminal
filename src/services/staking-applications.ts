@@ -69,7 +69,7 @@ export function parseStakingApplication(body: Record<string, unknown>): StakingA
   if (!/^[A-Z0-9._-]{1,16}$/.test(ticker)) throw fail("Enter your token ticker.", 400);
   if (!/^0x[a-fA-F0-9]{40}$/.test(contractAddress)) throw fail("Enter your Robinhood Chain contract address.", 400);
   if (!reward) throw fail("Enter the reward amount.", 400);
-  if (!Number.isInteger(days) || days < 30 || days > 730) throw fail("The pool must run between 30 and 730 days.", 400);
+  if (!Number.isInteger(days) || days < 14 || days > 730) throw fail("The pool must run between 14 and 730 days.", 400);
   if (!contact) throw fail("Enter your Telegram or X handle.", 400);
   return {
     projectName, ticker, contractAddress: contractAddress.toLowerCase(), reward, days, contact,

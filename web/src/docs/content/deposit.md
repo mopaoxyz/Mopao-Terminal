@@ -9,7 +9,7 @@ Deposit shows your trading wallet address for each network, with a QR code.
 3. Copy the address or scan the QR code.
 4. Send funds from your exchange or another wallet.
 
-**View on explorer** opens your address on the network's block explorer, so you can watch the funds arrive.
+**View on explorer** opens your address on the block explorer for that network, so you can watch the funds arrive.
 
 ## Use the Right Network
 

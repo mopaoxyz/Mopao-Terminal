@@ -4,7 +4,7 @@ Quick Buy buys a token straight from its card, without opening the token page.
 
 ## How It Works
 
-Quick Buy is sized in **USD**. The default is **$5**. When you press it, Mopao converts that amount to the network's native coin at the live price and buys. One setting means the same size on every network, whether the token is on Solana or BNB Chain.
+Quick Buy is sized in **USD**. The default is **$5**. When you press it, Mopao converts that amount to the native coin of the network at the live price and buys. One setting means the same size on every network, whether the token is on Solana or BNB Chain.
 
 ## Steps
 

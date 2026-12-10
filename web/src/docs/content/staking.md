@@ -41,8 +41,8 @@ Rates are variable. Rewards are paid from the reward pool, so the rate can go do
 These pools are planned after the MOPAO Pool:
 
 - **USDG Pool:** stake USDG, earn $MOPAO.
-- **Partner Earn:** stake $MOPAO, earn a partner project's token.
-- **Partner Stake:** stake a partner project's token, earn $MOPAO.
+- **Partner Earn:** stake $MOPAO, earn tokens from a partner project.
+- **Partner Stake:** stake tokens from a partner project, earn $MOPAO.
 
 ## List Your Token
 
