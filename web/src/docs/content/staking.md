@@ -2,7 +2,7 @@
 
 Stake $MOPAO on **Robinhood Chain** and earn more $MOPAO. Stay flexible, or lock longer for a higher rate.
 
-> Staking is not open yet. We will announce the opening and the contract address on our [Official Links](/docs/official-links). Do not send tokens to any address before then.
+> Staking is open. Contract address: [`0x81727C1c23Ab23b4E3CEc6802239C5F69405Dfc5`](https://robinhoodchain.blockscout.com/address/0x81727C1c23Ab23b4E3CEc6802239C5F69405Dfc5). Stake through the **Staking** page and never send tokens to this address directly, or they are lost for good.
 
 ## MOPAO Pool
 

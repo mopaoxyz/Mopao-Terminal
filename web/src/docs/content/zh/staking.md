@@ -2,7 +2,7 @@
 
 在 **Robinhood Chain** 上质押 $MOPAO，赚取更多 $MOPAO。可以随时取出，也可以锁定更长时间以获得更高利率。
 
-> 质押尚未开放。开放时间和合约地址将在[官方链接](/docs/official-links)公布。在此之前请勿向任何地址转入代币。
+> 质押已开放。合约地址：[`0x81727C1c23Ab23b4E3CEc6802239C5F69405Dfc5`](https://robinhoodchain.blockscout.com/address/0x81727C1c23Ab23b4E3CEc6802239C5F69405Dfc5)。请通过 **Staking** 页面质押，切勿直接向该地址转账，否则代币将永久丢失。
 
 ## MOPAO 池
 
