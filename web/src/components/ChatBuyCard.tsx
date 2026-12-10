@@ -42,7 +42,7 @@ function RuleCard({ action, trigger }: { action: BuyAction; trigger: { kind: "be
     <div className="glass-2 mt-4 rounded-2xl p-4 text-[13px]" data-testid="chat-rule-card">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-[14px] font-semibold text-ink">{selling ? `Sell ${action.percent}% of your ${symbol}` : `Buy ${usd} of ${symbol}`} when price {when}</div>
+          <div className="text-[14px] font-semibold text-ink">{selling ? `Sell ${action.percent}% of your ${symbol}` : `Buy $${usd} of ${symbol}`} when price {when}</div>
           <div className="mt-0.5 text-[12px] text-ink-3">{chainMeta(chain).name} · <span className="font-mono">{token.slice(0, 6)}…{token.slice(-4)}</span> · expires in 7 days</div>
           <div className="mt-1 text-[12px] text-ink-2">{selling ? "Nothing is sold now. The fill price can differ from the trigger." : "Nothing is bought now."} Runs only while Mopao is open, inside your limits.</div>
           {!selling && usd > state.settings.maxPerOrderUsd && <div className="mt-1 text-[12px] text-down">${usd} is above your per-order limit of ${state.settings.maxPerOrderUsd}. Raise it on the Auto rules page or this rule will not run.</div>}

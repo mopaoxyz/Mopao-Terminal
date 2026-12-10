@@ -18,9 +18,9 @@ import Shared from "./pages/Shared";
 import Keys from "./pages/Keys";
 import Learn from "./pages/Learn";
 import MopaoListings from "./pages/MopaoListings";
-import MopaoListingApply from "./pages/MopaoListingApply";
 import Staking from "./pages/Staking";
 import AutoRules from "./pages/AutoRules";
+import ListingApply from "./pages/ListingApply";
 
 /** On the landing host, any app route continues on the app host (same path and query). */
 function ToApp() {
@@ -91,13 +91,14 @@ export default function App() {
         <Route path="markets" element={<Markets />} />
         <Route path="robinhood" element={<Navigate to="/spot" replace />} />
         <Route path="admin/listings" element={<MopaoListings />} />
-        <Route path="mopao-listing" element={<MopaoListingApply />} />
+        <Route path="mopao-listing" element={<Navigate to="/listing" replace />} />
         <Route path="robinhood/pool/:address" element={<RobinhoodPoolPage />} />
         <Route path="coin/:id" element={<CoinPage />} />
         <Route path="portfolio" element={<MopaoPortfolio />} />
         <Route path="analyst" element={<Analyst />} />
         <Route path="auto" element={<AutoRules />} />
         {STAKING_PREVIEW && <Route path="staking" element={<Staking />} />}
+        <Route path="listing" element={<ListingApply />} />
         <Route path="status" element={<Status />} />
         <Route path="s/:id" element={<Shared />} />
         <Route path="badge" element={<Keys />} />

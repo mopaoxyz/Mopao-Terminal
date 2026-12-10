@@ -15,7 +15,8 @@ export class HolderBook {
  apply(wallet, delta, mark, minted = false) {
   if (!wallet || this.exclude.has(wallet) || !Number.isFinite(delta)) return;
   if (minted && delta > 0) this.devs.add(wallet);
-  if (delta > 0 && !this.first.has(wallet)) this.first.set(wallet, mark);
+  // Only early buyers are ever read (bundlers and snipers), so later wallets are not remembered.
+  if (delta > 0 && mark <= this.launchMark + this.sniperWindow && !this.first.has(wallet)) this.first.set(wallet, mark);
   const next = (this.balances.get(wallet) || 0) + delta;
   if (next > this.supply * 1e-12) this.balances.set(wallet, next); else this.balances.delete(wallet);
  }

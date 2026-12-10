@@ -20,7 +20,7 @@ import {readFileSync, writeFileSync, mkdirSync, renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {recordTrade,createRecordGuard, ledgerTrades} from './trade-ledger.mjs';
 import {decorateProtocol, learnProtocolLogo, canonicalProtocol} from './launchpad-logos.mjs';
-import {learnHooksFrom, evmTerminal, evmGraduating, pollErrors, factoryBrand, evmItems} from './trench-evm-stream.mjs';
+import {learnHooksFrom, evmTerminal, evmGraduating, pollErrors, factoryBrand, evmItems, evmMemoryStats} from './trench-evm-stream.mjs';
 import {dexPaid, setDexPaidListener} from './dex-paid.mjs';
 import {solanaTokenImages} from './solana-token-meta.mjs';
 import {fallbackStats, withPumpReserve} from './token-stats.mjs';
@@ -104,7 +104,7 @@ import {portfolioSnapshot, portfolioHistory, portfolioNetworks, validatePortfoli
 
 // Stay up on stray async errors (a failed provider call must not take the feed down); log them, plus memory every 10 min.
 process.on('unhandledRejection', e => console.error('[feed] unhandled rejection:', String(e?.stack || e).slice(0, 500)));
-setInterval(() => { const m = process.memoryUsage(); console.log(`[feed] memory rss=${Math.round(m.rss / 1048576)}MB heap=${Math.round(m.heapUsed / 1048576)}MB`); }, 600000).unref();
+setInterval(() => { const m = process.memoryUsage(); console.log(`[feed] memory rss=${Math.round(m.rss / 1048576)}MB heap=${Math.round(m.heapUsed / 1048576)}MB evm=${JSON.stringify(evmMemoryStats())}`); }, 600000).unref();
 
 const cache = new Map();
 const quoteCache=new Map();

@@ -24,7 +24,7 @@ export function Footer() {
           <MopaoMark size={32} glow={false} />
           <span className="leading-none"><span className="block font-display text-[14px] font-semibold tracking-[0.16em] text-ink">MOPAO</span><span className="mt-1 block text-[8px] uppercase tracking-[0.24em] text-ink-3">Terminal</span></span>
         </Link>
-        <p className="mt-3 max-w-md text-[11.5px] leading-relaxed text-ink-3">A crypto market terminal being prepared for BNB Smart Chain.</p>
+        <p className="mt-3 max-w-md text-[11.5px] leading-relaxed text-ink-3">A crypto trading terminal with Trenches, Spot and Mopao AI.</p>
       </div>
 
       <section aria-labelledby="footer-about">

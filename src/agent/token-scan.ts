@@ -1,4 +1,5 @@
 import { MOPAO_CA } from "./mopao-token.js";
+import { findPair } from "./market-pair.js";
 
 /** "Scan CA": a token report built straight from public data. No model is involved, so nothing is invented. */
 
@@ -77,11 +78,7 @@ export function solanaSecurity(raw: Json, indonesian: boolean): Security {
 
 async function collect(address: string, indonesian: boolean) {
   const evm = address.startsWith("0x");
-  const same = (value: unknown) => evm ? String(value).toLowerCase() === address.toLowerCase() : value === address;
-  const market = await getJson(`https://api.dexscreener.com/latest/dex/tokens/${address}`);
-  const pair = ((market?.pairs ?? []) as Json[])
-    .filter((row) => CHAINS[row.chainId] && same(row.baseToken?.address))
-    .sort((a, b) => Number(b.liquidity?.usd || 0) - Number(a.liquidity?.usd || 0))[0];
+  const pair = await findPair(address);
   if (!pair) return null;
   const chain = CHAINS[pair.chainId];
   const [security, orders] = await Promise.all([
@@ -98,11 +95,7 @@ type Report = NonNullable<Awaited<ReturnType<typeof collect>>>;
 
 /** Which supported chain holds the deepest market for this address, or null when none does. */
 export async function locateToken(address: string): Promise<{ id: string; name: string; symbol: string } | null> {
-  const evm = address.startsWith("0x");
-  const market = await getJson(`https://api.dexscreener.com/latest/dex/tokens/${address}`);
-  const pair = ((market?.pairs ?? []) as Json[])
-    .filter((row) => CHAINS[row.chainId] && (evm ? String(row.baseToken?.address).toLowerCase() === address.toLowerCase() : row.baseToken?.address === address))
-    .sort((a, b) => Number(b.liquidity?.usd || 0) - Number(a.liquidity?.usd || 0))[0];
+  const pair = await findPair(address);
   return pair ? { ...CHAINS[pair.chainId], symbol: String(pair.baseToken?.symbol ?? "") } : null;
 }
 

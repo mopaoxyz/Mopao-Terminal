@@ -447,6 +447,7 @@ input, textarea, select {
   accent-color: var(--color-gold);
   box-shadow: none;
 }
+input[type="checkbox"].native-check { -webkit-appearance: auto; appearance: auto; width: 16px; height: 16px; flex: none; cursor: pointer; accent-color: #e8590c; }
 input::placeholder, textarea::placeholder { color: var(--color-ink-3); opacity: 1; }
 input:focus, textarea:focus, select:focus {
   border-color: var(--color-line-2);
@@ -1267,3 +1268,12 @@ table tbody tr { transition: background-color .16s ease; }
 
 /* Token page header: ticker letter when the token has no image */
 .terminal-token-identity .terminal-token-letter { width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(135deg, #3b82c4, #2a5d8f); }
+
+/* Auto rules uses the sidebar layout, without the old top header and footer. */
+@media (min-width: 1024px) { .mopao-app[data-route="/auto"] .site-header { display: none !important } }
+.mopao-app[data-route="/auto"] > footer { display: none !important }
+
+/* Desktop has the sidebar and its own bar, so the old top header never shows there. */
+@media (min-width: 1024px) { .mopao-app > .site-header { display: none !important } }
+@media (min-width: 1024px) { .mopao-app > footer { display: none !important } }
+.mopao-app[data-route="/listing"] > footer, .mopao-app[data-route^="/admin/"] > footer { display: none !important }

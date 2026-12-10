@@ -33,6 +33,8 @@ const ENTRIES: Entry[] = [
   { slug: "portfolio", banner: true, group: "Products", icon: "icon-portfolio" },
   { slug: "mopao-ai", banner: true, group: "Products", icon: "icon-ai" },
   { slug: "bridge", banner: true, group: "Products", icon: "icon-bridge" },
+  { slug: "staking", group: "Products", icon: "bao-coin" },
+  { slug: "list-your-token", group: "Products", icon: "bao-links" },
   { slug: "risk-checks", banner: true, group: "Security", icon: "icon-risk" },
   { slug: "security", banner: true, group: "Security", icon: "icon-security" },
   { slug: "troubleshooting", group: "Help", icon: "bao-sad" },

@@ -119,10 +119,10 @@ async function build(order: Order, indonesian: boolean, sink: { buy?: BuyAction 
     target = { chainId: chain.id, chainName: chain.name, address: order.address, symbol: cleanSymbol(chain.symbol), spot: true };
   } else if (order.ticker) {
     const candidates = await findByTicker(order.ticker);
-    if (!candidates.length) return say(`Aku tidak menemukan **${order.ticker}** di Spot atau Trenches Mopao. Tempel kontraknya, misalnya "beli $${order.amount} 0x...".`, `I could not find **${order.ticker}** in Mopao Spot or Trenches. Paste its contract, for example "buy $${order.amount} of 0x...".`);
+    if (!candidates.length) return say(`Aku tidak menemukan **${order.ticker}** di Spot atau Trenches Mopao. Tempel kontraknya, misalnya "${order.sell ? `jual ${order.amount}% 0x...` : `beli $${order.amount} 0x...`}".`, `I could not find **${order.ticker}** in Mopao Spot or Trenches. Paste its contract, for example "${order.sell ? `sell ${order.amount}% of 0x...` : `buy $${order.amount} of 0x...`}".`);
     if (candidates.length > 1) {
       return [
-        say(`Ada ${candidates.length} token bernama **${order.ticker}**. Tempel kontrak yang kamu mau supaya tidak salah beli:`, `${candidates.length} tokens are called **${order.ticker}**. Paste the contract you want so you do not buy the wrong one:`),
+        say(`Ada ${candidates.length} token bernama **${order.ticker}**. Tempel kontrak yang kamu mau supaya tidak salah token:`, `${candidates.length} tokens are called **${order.ticker}**. Paste the contract you want so you do not trade the wrong one:`),
         "",
         "| Chain | MC | Liq | Contract |",
         "| --- | --- | --- | --- |",

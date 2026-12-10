@@ -1,0 +1,9 @@
+# The data image only needs scripts, shared, config and the package files (see Dockerfile.data).
+marketing/
+docs/
+design/
+graphify-out/
+web/public/
+*.jpg
+*.png
+*.mp4

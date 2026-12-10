@@ -696,7 +696,13 @@ function priceFromSqrt(pool, sqrt) {
  setPrice(pool, pool.tokenIs0 ? p01 : 1 / p01);
 }
 // Recent trades per token (for the token page's Trades tab and on-chain candles).
-const TRADES_KEEP = 400;
+const TRADES_KEEP = 200; // The Trades tab shows 100; 400 per token across hundreds of tokens filled the heap.
+/** What this stream holds in memory, for the periodic memory log. */
+export function evmMemoryStats() {
+ let tokens = 0, trades = 0, wallets = 0;
+ for (const map of Object.values(live)) for (const item of map.values()) { tokens++; trades += item.trades?.length || 0; wallets += item.book?.balances.size || 0; }
+ return {tokens, trades, wallets};
+}
 // Swap deltas are signed (negative on one side of every pool trade): buys and sells both get a price.
 export const tradePrice = (usd, tokenAmount) => usd !== null && tokenAmount ? usd / Math.abs(tokenAmount) : null;
 function trade(chain, item, buy, quoteAmount, tokenAmount, quote, log, wallet, headTime, head) {

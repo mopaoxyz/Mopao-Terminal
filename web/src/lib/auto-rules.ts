@@ -3,8 +3,8 @@
  * Everything that decides whether an order may go out is a plain function below so it can be tested.
  */
 
-/** Off unless the build sets VITE_AGENT_RULES=1. Keeps rules, the /auto page and the runner hidden until the agent is announced. */
-export const AGENT_RULES = import.meta.env.VITE_AGENT_RULES === "1";
+/** On by default. A build with VITE_AGENT_RULES=0 hides rules, the /auto page and the runner. */
+export const AGENT_RULES = import.meta.env?.VITE_AGENT_RULES !== "0";
 
 export interface AutoRule {
   id: string;

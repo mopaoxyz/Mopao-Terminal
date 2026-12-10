@@ -83,9 +83,9 @@ function AutoRulesPage() {
             : <button type="button" disabled={!understood} onClick={() => set({ enabled: true })} className="pill bg-gold px-4 py-2 text-[13px] font-semibold text-bg disabled:cursor-not-allowed disabled:opacity-40">Turn on</button>}
         </div>
         {!settings.enabled && (
-          <label className="mt-3 flex items-start gap-2 text-[12.5px] text-ink-2">
-            <input type="checkbox" checked={understood} onChange={(event) => setUnderstood(event.target.checked)} className="mt-0.5" />
-            <span>I understand that orders are sent automatically, cannot be undone, and only run while Mopao is open.</span>
+          <label className="mt-3 flex cursor-pointer items-center gap-3 rounded-xl p-3 text-[13px] text-ink-2" style={{ border: "1.5px solid #e8590c", background: understood ? "rgba(232,89,12,.1)" : "transparent" }}>
+            <input type="checkbox" checked={understood} onChange={(event) => setUnderstood(event.target.checked)} className="native-check" />
+            <span><strong className="block text-ink">{understood ? "Done. Now tap Turn on." : "Tick this box to enable Turn on"}</strong>I understand that orders are sent automatically, cannot be undone, and only run while Mopao is open.</span>
           </label>
         )}
         <div className="mt-4 grid gap-4 sm:grid-cols-3">

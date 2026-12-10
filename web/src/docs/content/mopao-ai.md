@@ -72,16 +72,35 @@ Holder tiers read your $MOPAO balance on Robinhood Chain.
 - The page shows how many scans and questions you have left today.
 
 
+## Buy With One Tap
+
+Say what you want, such as "buy $10 of MOPAO". Mopao AI checks the token and shows a card with the order. Nothing is sent until you tap **Buy**.
+
+## Auto Buy and Sell
+
+Write a rule in plain words:
+
+- "buy $10 of MOPAO when price below 0.00001"
+- "sell 50% of MOPAO when price above 0.00003"
+
+Tap **Create rule** on the card, then turn Auto buy on in the [Auto rules](https://app.mopao.xyz/auto) page.
+
+- It is **off** until you turn it on.
+- Rules run **only while Mopao is open** in your browser. Close the tab and nothing is sent.
+- Buys stay inside your limits per order and per day, and a token needs a minimum liquidity.
+- A sell rule sells the share of your position that you chose.
+- A rule expires after 7 days, and you can have up to 10 active rules. Stop any rule at any time.
+- Your wallet signs in your browser. Mopao never holds your key.
+
+> The fill price can differ from your trigger, and a trade that goes out cannot be undone.
+
 ## Agent Roadmap
 
-The goal is an agent that helps you act, not only read. These are **planned** and not part of the first release:
+The goal is an agent that helps you act, not only read.
 
-- **Order preparation:** say what you want, such as "buy $10 of this token". The agent fills in the order and you confirm it.
 - **Watch and alert:** ask it to follow a token and tell you when price, liquidity or holders change.
 - **Portfolio watch:** a heads-up when something you hold starts to look risky.
-- **Auto buy and sell:** coming soon. You write a rule in plain words, such as "buy $10 of this token when the price drops below a level", and set your own limits. You can stop a rule at any time.
-
-Auto buy and sell will be off unless you turn it on, and rules will only run while Mopao is open. Without it, every order needs your confirmation.
+These are still **planned**.
 
 ## Conversations
 

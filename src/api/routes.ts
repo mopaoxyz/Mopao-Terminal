@@ -32,6 +32,7 @@ import { getRobinhoodSwapQuote, SwapServiceError, swapIsConfigured } from "../se
 import { addMopaoListing, createMopaoAdminChallenge, getMopaoAdminAddress, getMopaoListings, mopaoAdminSessionAllowed, removeMopaoListing, verifyMopaoAdminSignature } from "../services/mopao-listings.js";
 import { createMopaoListingApplication, decideMopaoListingApplication, getMopaoListingApplication, listMopaoListingApplications } from "../services/mopao-listing-applications.js";
 import { verifyListingPayment } from "../services/listing-payments.js";
+import { createStakingApplication, listStakingApplications, parseStakingApplication, setStakingApplicationStatus } from "../services/staking-applications.js";
 import { adminMetrics, recordConfirmedSwap, rememberSwapQuote } from "../services/admin-metrics.js";
 import { addIntelligencePromo, deactivateIntelligencePromo, listIntelligencePromos } from "../services/intelligence-promos.js";
 import { subscribeRobinhoodPool } from "../services/robinhood-live.js";
@@ -312,6 +313,32 @@ api.get("/robinhood/mopao-admin/applications", (c) => {
   const token = c.req.header("authorization")?.replace(/^Bearer\s+/i, "");
   if (!mopaoAdminSessionAllowed(token)) return c.json({ error: "admin_required", message: "Sign in with the MOPAO admin wallet before reviewing applications." }, 401);
   return c.json({ applications: listMopaoListingApplications() });
+});
+// Partner staking pool applications: anyone can send one, only the admin wallet can read them.
+api.post("/staking-listing/applications", async (c) => {
+  const body = await c.req.json().catch(() => ({})) as Record<string, unknown>;
+  try {
+    const { id } = createStakingApplication(parseStakingApplication(body), c.req.header("cf-connecting-ip") || "unknown");
+    return c.json({ id }, 201);
+  } catch (error) {
+    const status = (error as { status?: number }).status;
+    if (status === 400 || status === 409 || status === 429) return c.json({ error: "application_not_sent", message: (error as Error).message }, status);
+    return c.json({ error: "application_not_sent", message: "Could not send your application. Try again." }, 500);
+  }
+});
+api.get("/robinhood/mopao-admin/staking-applications", (c) => {
+  const token = c.req.header("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!mopaoAdminSessionAllowed(token)) return c.json({ error: "admin_required", message: "Sign in with the admin wallet first." }, 401);
+  c.header("Cache-Control", "no-store");
+  return c.json({ applications: listStakingApplications() });
+});
+api.post("/robinhood/mopao-admin/staking-applications/:id", async (c) => {
+  const token = c.req.header("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!mopaoAdminSessionAllowed(token)) return c.json({ error: "admin_required", message: "Sign in with the admin wallet first." }, 401);
+  const body = await c.req.json().catch(() => ({})) as { status?: unknown };
+  if (body.status !== "approved" && body.status !== "rejected") return c.json({ error: "invalid_status" }, 400);
+  const application = setStakingApplicationStatus(c.req.param("id"), body.status);
+  return application ? c.json({ application }) : c.json({ error: "application_not_found" }, 404);
 });
 api.get("/robinhood/mopao-admin/metrics", (c) => {
   const token = c.req.header("authorization")?.replace(/^Bearer\s+/i, "");
