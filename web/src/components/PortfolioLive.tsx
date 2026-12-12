@@ -23,7 +23,9 @@ export function TokenIdentity({chain, address, symbol, showChain, logoHint}: {ch
   const native = !address ? networkCatalog.find(n => n.id === chain) : undefined;
   // Native coins keep the network logo; the network name under the symbol tells ETH on Base from ETH on Robinhood.
   // MOPAO has no logo at the metadata sources yet, so it ships with the app.
-  const own = chain === '4663' && address.toLowerCase() === '0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096' ? '/mopao-token-logo.png' : undefined;
+  const own = chain !== '4663' ? undefined
+    : address.toLowerCase() === '0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096' ? '/mopao-token-logo.png'
+    : address.toLowerCase() === '0x5fc5360d0400a0fd4f2af552add042d716f1d168' ? '/usdg-logo.svg' : undefined;
   const known = own || payment?.logo || native?.logo;
   const meta = useQuery({queryKey: ['token-logo', chain, address], enabled: !known && Boolean(address), staleTime: 3_600_000, retry: 0,
     queryFn: async ({signal}) => { const r = await fetch(`/api/trenches/quote?chain=${chain}&address=${encodeURIComponent(address)}`, {signal}); if (!r.ok) throw new Error('No metadata'); return (await r.json()) as {logo?: string; name?: string}; }});

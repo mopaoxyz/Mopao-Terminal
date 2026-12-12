@@ -228,7 +228,8 @@ export const ArrowIcon = () => <Svg size={18}><path d="M5 12h14" /><path d="m13 
 export const FEATURES = [
   { key: "trenches", title: "Trenches", text: "Find new launches early", to: "/trenches", icon: <Svg><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></Svg> },
   { key: "spot", title: "Spot Trading", text: "Trade tokens across chains", to: "/spot", icon: <Svg><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-8" /><path d="M22 20H2" /></Svg> },
+  { key: "perps", title: "Perps", text: "Long or short, up to 50x", to: "/perps", icon: <Svg><path d="M7 3v4M7 17v4M17 3v3M17 14v4" /><rect x="4.5" y="7" width="5" height="10" rx="1.2" fill="currentColor" /><rect x="14.5" y="6" width="5" height="8" rx="1.2" fill="currentColor" /></Svg> },
   { key: "portfolio", title: "Portfolio", text: "Track your on-chain assets", to: "/portfolio", icon: <Svg><path d="m12 2 9 5-9 5-9-5 9-5z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" /></Svg> },
   { key: "ai", title: "AI Assistant", text: "Ask Mopao about any token", to: "/analyst", icon: <Svg><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" /></Svg> },
-  { key: "bridge", title: "Bridge", text: "Move assets across chains", to: "/bridge", icon: <Svg><path d="M3 17V9" /><path d="M21 17V9" /><path d="M3 11c3 0 6-3 9-3s6 3 9 3" /><path d="M8 17v-4M16 17v-4M12 17v-5" /></Svg> },
+  { key: "bridge", title: "Swap", text: "Swap any token across chains", to: "/swap", icon: <Svg><path d="M3 17V9" /><path d="M21 17V9" /><path d="M3 11c3 0 6-3 9-3s6 3 9 3" /><path d="M8 17v-4M16 17v-4M12 17v-5" /></Svg> },
 ];

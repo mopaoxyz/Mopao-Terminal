@@ -153,9 +153,10 @@ function ProofStats() {
 const SHORT: Record<string, string> = {
   trenches: "Real-Time Token Discovery",
   spot: "Risk Checks & Limit Orders",
+  perps: "Long Or Short, Up To 50x",
   portfolio: "Onchain Portfolio Tracking",
   ai: "Ask About Any Token",
-  bridge: "Move Coins Across Chains",
+  bridge: "Swap Any Token Across Chains",
 };
 
 /** Small floating callouts around the product card. */

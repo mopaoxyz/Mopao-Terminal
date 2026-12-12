@@ -5,6 +5,7 @@ import {marketExplorerPage,geckoGet} from './market-explorer.mjs';
 import {spotRouter} from './spot-router.mjs';
 import {stockNews} from './stock-news.mjs';
 import {stockQuotes,startStockQuotes} from './stock-quotes.mjs';
+import {stockCandles} from './stock-candles.mjs';
 import {primaryMarketPools} from '../shared/market-assets.mjs';
 import {screenMarketRisks,okxDiscoveryStatus} from './market-okx-discovery.mjs';
 import {limitService} from './spot-limit-service.mjs';
@@ -40,6 +41,9 @@ createServer(async (req, res) => {
   if(url.pathname==='/api/markets/stock-quotes'&&req.method==='GET'){
     const body=await stockQuotes();if(!body){res.writeHead(503);res.end('{"error":"Stock prices are unavailable right now."}');return;}
     res.setHeader('Cache-Control','public, max-age=20');res.end(JSON.stringify(body));return;
+  }
+  if(url.pathname==='/api/markets/stock-candles'&&req.method==='GET'){
+    try{const candles=await stockCandles(url.searchParams.get('ticker'),url.searchParams.get('bar'));if(!candles){res.writeHead(404);res.end('{}');return;}res.setHeader('Cache-Control','public, max-age=30');res.end(JSON.stringify({candles}));}catch{res.writeHead(502);res.end('{"error":"Share price history is unavailable right now."}');}return;
   }
   if(url.pathname==='/api/markets/stock-news'&&req.method==='GET'){
     try{const items=await stockNews(url.searchParams.get('ticker'));if(!items){res.writeHead(404);res.end('{}');return;}res.end(JSON.stringify({items}));}catch{res.writeHead(502);res.end('{"error":"News is unavailable right now."}');}return;

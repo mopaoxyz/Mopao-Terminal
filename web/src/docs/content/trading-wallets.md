@@ -1,6 +1,6 @@
 # Your Trading Wallets
 
-Your trading wallets are the embedded EVM and Solana wallets Mopao creates when you sign up. Every trade, bridge, withdrawal and reclaim is signed by them.
+Your trading wallets are the embedded EVM and Solana wallets Mopao creates when you sign up. Every trade, swap, withdrawal and reclaim is signed by them.
 
 ## Not the Wallet You Signed In With
 
@@ -8,7 +8,7 @@ If you sign in with an external wallet, that wallet is only your login. Mopao ne
 
 ## One-Click Signing
 
-There is no wallet popup when you trade. The button in Mopao is the confirmation: pressing **Buy**, **Sell**, **Bridge**, **Withdraw** or **Reclaim** signs and sends the transaction straight away. Check the amount and the network before you press it.
+There is no wallet popup when you trade. The button in Mopao is the confirmation: pressing **Buy**, **Sell**, **Swap**, **Withdraw** or **Reclaim** signs and sends the transaction straight away. Check the amount and the network before you press it.
 
 ## The Wallet Card
 

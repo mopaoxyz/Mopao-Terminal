@@ -10,7 +10,7 @@ export async function reservePublicRequest(ip: string, requestId: string, env: N
   // Only a hash of the address is stored.
   const address = `public:${createHash("sha256").update(ip).digest("hex").slice(0, 24)}`;
   const own = await reserveHolderRequest(address, limit(env.MOPAO_ANALYST_DAILY_PER_VISITOR, 10), requestId);
-  if (own.error) return { ok: false as const, status: 429 as const, message: own.error === "quota" ? "You reached today's Mopao AI limit. Try again tomorrow." : "This question was already sent." };
+  if (own.error) return { ok: false as const, status: 429 as const, message: own.error === "quota" ? "You reached today's Mopao AI limit. Hold 1M $MOPAO for 5 questions a day, or 5M for 15. It resets at 00:00 UTC." : "This question was already sent." };
   const all = await reserveHolderRequest("public-total", limit(env.MOPAO_ANALYST_DAILY_TOTAL, 500), `${address}:${requestId}`);
   if (all.error) {
     await settleHolderRequest(own.id, false);

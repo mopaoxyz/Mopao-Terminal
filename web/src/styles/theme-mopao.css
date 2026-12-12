@@ -33,32 +33,32 @@
 }
 
 :root[data-theme="dark"] {
-  --mp-bg: #120d20;
+  --mp-bg: #12100e;
   --mp-bg-img: url("/themes/dark/bg-desktop.webp");
-  --mp-surface: #1e1635;
-  --mp-surface-2: #281e45;
-  --mp-surface-3: #322652;
-  --mp-card: #261d42;
-  --mp-card-hover: #30244f;
-  --mp-line: #3a2c5e;
-  --mp-line-2: #50407c;
-  --mp-ink: #f7f0ff;
-  --mp-ink-2: #c6b7de;
-  --mp-ink-3: #8f7fab;
-  --mp-accent: #ff8fd0;
-  --mp-accent-2: #f25fb0;
-  --mp-accent-hi: #ffb3e0;
-  --mp-accent-dim: rgba(255, 143, 208, .14);
-  --mp-accent-ink: #3a0b29;
-  --mp-btn: linear-gradient(180deg, #ffb3e0, #f25fb0);
-  --mp-up: #3ee08f;
-  --mp-down: #ff5c7a;
-  --mp-up-dim: rgba(62, 224, 143, .12);
-  --mp-down-dim: rgba(255, 92, 122, .12);
+  --mp-surface: #191614;
+  --mp-surface-2: #211d1a;
+  --mp-surface-3: #2b2622;
+  --mp-card: #1c1916;
+  --mp-card-hover: #24201c;
+  --mp-line: #2f2a25;
+  --mp-line-2: #453d35;
+  --mp-ink: #f9f1e5;
+  --mp-ink-2: #cbbca7;
+  --mp-ink-3: #948674;
+  --mp-accent: #ff8a2b;
+  --mp-accent-2: #f26d0f;
+  --mp-accent-hi: #ffb066;
+  --mp-accent-dim: rgba(255, 138, 43, .15);
+  --mp-accent-ink: #1c0f03;
+  --mp-btn: linear-gradient(180deg, #ffa24d, #f26d0f);
+  --mp-up: #3ddc97;
+  --mp-down: #ff6b5e;
+  --mp-up-dim: rgba(61, 220, 151, .13);
+  --mp-down-dim: rgba(255, 107, 94, .13);
   --mp-amber: #ffc35c;
-  --mp-shadow: 0 1px 0 rgba(255, 220, 245, .07) inset, 0 0 0 1px rgba(255, 143, 208, .04), 0 18px 40px -24px rgba(0, 0, 0, .85);
-  --mp-shadow-hover: 0 14px 34px -18px rgba(242, 95, 176, .45);
-  --mp-focus: rgba(255, 143, 208, .5);
+  --mp-shadow: 0 14px 32px -24px rgba(0, 0, 0, .7);
+  --mp-shadow-hover: 0 14px 32px -20px rgba(0, 0, 0, .8);
+  --mp-focus: rgba(255, 138, 43, .55);
 }
 
 /* Map the shared Tailwind tokens onto the theme so utility classes follow it. */
@@ -587,7 +587,7 @@
 
 /* Former teal brand colour, now theme-driven (old CSS files point here). */
 :root[data-theme="light"] { --mp-teal: #e06a1f; --mp-chart: #f07a2a; }
-:root[data-theme="dark"] { --mp-teal: #ff8fd0; --mp-chart: #ff8fd0; }
+:root[data-theme="dark"] { --mp-teal: #ffa55c; --mp-chart: #ffa55c; }
 
 /* ---------- Empty states: the bao mascot instead of bare text ---------- */
 :root[data-theme] :is(.home-list-empty, .home-ranking-empty, .markets-empty, .terminal-empty, .bx-empty, .rs-empty, .vault-pnl-empty, .vault-balances-empty td)::before {
@@ -615,28 +615,10 @@
 :root[data-theme] .vault-pnl-empty .vault-empty-chart-mark { display: none !important; }
 :root[data-theme] p.terminal-empty::before { width: 46px; height: 40px; margin-bottom: 6px; }
 
-/* ---------- Dark: depth and glow ---------- */
-:root[data-theme="dark"] body .mopao-app :is(.home-panel, .markets-panel, .vault-balance-panel, .vault-pnl-panel, .vault-lower, .trench-column),
-:root[data-theme="dark"] body .terminal-workspace :is(.trade-chart, .terminal-order, .terminal-info, .terminal-tokenbar),
-:root[data-theme="dark"] body .mopao-app[data-sidebar] .mopao-side,
-:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading,
-:root[data-theme="dark"] body .trench-toolbar {
-  background-image: linear-gradient(180deg, rgba(255, 143, 208, .045), rgba(255, 143, 208, 0) 140px) !important;
-}
-/* Active tabs / chips glow softly. */
-:root[data-theme="dark"] body .mopao-app :is(button, a)[aria-pressed="true"]:not(.trade-sides button),
-:root[data-theme="dark"] body .mopao-app [role="tab"][aria-selected="true"],
-:root[data-theme="dark"] body .mopao-side .side-nav-link.is-active { box-shadow: 0 0 18px -6px rgba(255, 143, 208, .55); }
-/* Headline numbers get a faint warm glow. */
-:root[data-theme="dark"] body .mopao-app :is(.home-main-value, .terminal-metric-lead b, .vault-balance-panel strong) { text-shadow: 0 0 22px rgba(255, 143, 208, .25); }
 /* Links that were teal. */
 :root[data-theme] body .mopao-app .home-workspace a { color: var(--mp-accent-2); }
 :root[data-theme="dark"] body .mopao-app .home-workspace a { color: var(--mp-accent); }
 :root[data-theme] body .mopao-app .home-workspace .home-positive { background: var(--mp-up-dim) !important; }
-
-/* ---------- Logo glow (Dark) ---------- */
-:root[data-theme="dark"] .mopao-logo-full { filter: drop-shadow(0 0 12px rgba(255, 190, 140, .28)) drop-shadow(0 2px 4px rgba(0, 0, 0, .5)); }
-:root[data-theme="dark"] .mopao-logo-mark img { filter: drop-shadow(0 0 10px rgba(255, 190, 140, .3)); }
 
 /* ---------- App logo (compact): bao head + crisp wordmark. The 3D lockup stays for landing/marketing. ---------- */
 :root[data-theme="light"] { --mp-logo-ink: #8a3a12; }
@@ -646,7 +628,6 @@
 .mopao-logo-text b { font: 800 21px/1 var(--font-display); letter-spacing: -.025em; color: var(--mp-logo-ink); }
 .mopao-logo-text small { margin-top: 4px; font: 700 8.5px/1 var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--mp-accent-2); }
 :root[data-theme="dark"] .mopao-logo-text small { color: var(--mp-accent); }
-:root[data-theme="dark"] .mopao-logo-text b { text-shadow: 0 0 18px rgba(255, 190, 140, .22); }
 .mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-text { display: none; }
 
 /* Logo per theme: Light = the 3D lockup (fits the cream UI), Dark = compact bao + crisp cream wordmark.
@@ -697,7 +678,7 @@
   display: flex; flex-direction: column; gap: 10px; margin-top: auto; margin-bottom: 10px; padding: 12px;
   border-radius: 14px; border: 1px solid var(--mp-line); background: var(--mp-surface-2);
 }
-:root[data-theme="dark"] .mopao-side-wallet { background-image: linear-gradient(160deg, rgba(255, 143, 208, .12), rgba(255, 143, 208, 0) 70%); }
+:root[data-theme="dark"] .mopao-side-wallet { background-image: linear-gradient(160deg, rgba(255, 165, 92, .12), rgba(255, 165, 92, 0) 70%); }
 .mopao-side-wallet + .mopao-theme-toggle { margin-top: 0; }
 .msw-head { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
 .msw-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mp-ink-3); }
@@ -804,7 +785,7 @@
   .language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div,
   .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .spot-expiry-options, .spot-risk-popover, .spot-info-dialog,
   .bx-menu, .rs-sheet, .vault-calendar, .wallet-deposit-sheet, .withdraw-network-options, .token-image-dialog, .trade-nav-flyout
-) { background-image: linear-gradient(180deg, rgba(255, 143, 208, .05), rgba(255, 143, 208, 0) 120px) !important; }
+) { background-image: linear-gradient(180deg, rgba(255, 165, 92, .05), rgba(255, 165, 92, 0) 120px) !important; }
 
 /* Rows and buttons inside those surfaces */
 :root[data-theme] body :is(.language-menu, .mopao-profile-menu, .portfolio-account-menu > div, .vault-account-menu > div, .pay-from-menu,  .timeframe-dropdown,  .trade-sound-options,  .spot-expiry-options, .bx-menu, .withdraw-network-options, .trade-nav-flyout) :is(a, button, li, [role="option"], [role="menuitem"], [role="menuitemradio"]) {
@@ -837,7 +818,7 @@
   -webkit-backdrop-filter: blur(3px) !important;
   backdrop-filter: blur(3px) !important;
 }
-:root[data-theme="dark"] body :is(.rs-overlay, .token-image-overlay, .vault-calendar-overlay, .wallet-deposit-overlay) { background: rgba(8, 4, 18, .62) !important; }
+:root[data-theme="dark"] body :is(.rs-overlay, .token-image-overlay, .vault-calendar-overlay, .wallet-deposit-overlay) { background: rgba(10, 9, 7, .62) !important; }
 
 /* Tooltips (CSS ::after on [data-tooltip]) */
 :root[data-theme] body :is(.holder-metric, .trench-socials a, .markets-curated, [data-tooltip])[data-tooltip]::after {
@@ -916,9 +897,12 @@
 :root[data-theme] body .spot-open-orders > header button[aria-pressed="true"] { color: var(--mp-ink) !important; border-bottom-color: var(--mp-accent) !important; }
 /* Dark token header: lift it off the page (card tone + soft candy glow) so the top doesn't read as a black band. */
 :root[data-theme="dark"] body .terminal-tokenbar.spot-trade-header, :root[data-theme="dark"] body .terminal-tokenbar {
-  background: radial-gradient(120% 160% at 0% 0%, rgba(255, 143, 208, .16), transparent 55%), linear-gradient(180deg, #2c2150, var(--mp-card)) !important;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(255, 165, 92, .16), transparent 55%), linear-gradient(180deg, #342d25, var(--mp-card)) !important;
   border-color: var(--mp-line-2) !important;
 }
 
 /* Links in Mopao AI answers must look clickable, also inside tables. */
 .prose-mopao a { text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+
+/* The black X mark disappears on charcoal. */
+:root[data-theme="dark"] .community-brand-x { filter: brightness(0) invert(.92); }

@@ -124,6 +124,13 @@ export default function Docs() {
   const prev = pages[index - 1];
   const next = pages[index + 1];
 
+  // A shared link can pick the edition: /docs?lang=zh or ?lang=en.
+  const { search: query } = useLocation();
+  useEffect(() => {
+    const wanted = new URLSearchParams(query).get("lang");
+    if (wanted === "zh" || wanted === "en") setLanguage(wanted);
+  }, [query]);
+
   useEffect(() => {
     if (!page) return;
     document.title = `${page.title} · Mopao Docs`;

@@ -11,6 +11,7 @@ import "./terminal.css";
 import "./portfolio.css";
 import "./styles/theme-mopao.css";
 import "./styles/mobile-polish.css";
+import "./styles/dark-terminal.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

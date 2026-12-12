@@ -142,7 +142,7 @@ function Article({ s, onClose }: { s: Story; onClose: () => void }) {
               <div className="mb-2 text-[11px] uppercase tracking-wider text-ink-3">Attribution · {s.attribution.window}</div>
               {[
                 ["Market beta", s.attribution.market_component_pct, "#8fb7ff"],
-                [s.attribution.sector ? `${s.attribution.sector.name} sector` : "Sector", s.attribution.sector?.excess_pct ?? null, "#c99cff"],
+                [s.attribution.sector ? `${s.attribution.sector.name} sector` : "Sector", s.attribution.sector?.excess_pct ?? null, "#ffa55c"],
                 ["Coin-specific", s.attribution.coin_specific_pct, "#e7c46a"],
               ].map(([label, v, color]) => (
                 <div key={String(label)} className="mb-2 flex items-center justify-between text-[12px]">

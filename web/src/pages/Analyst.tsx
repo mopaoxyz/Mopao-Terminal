@@ -1,4 +1,5 @@
 import { ChatBuyCard } from "../components/ChatBuyCard";
+import { ChatPerpsCard } from "../components/ChatPerpsCard";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Sparkles, History as HistoryIcon, ChevronDown, ChevronLeft, ArrowDown, Plus, Share2, Check, KeyRound } from "lucide-react";
@@ -56,11 +57,13 @@ const Bubble = memo(function Bubble({ m, live, onFollowup, onRetry, compact, isL
       )}
       {text && <Markdown text={text} className="text-[14px] [&_h2]:text-[16px] [&_h3]:text-[15px]" />}
       {m.done && m.buy && <ChatBuyCard action={m.buy} />}
+      {m.done && m.perps && <ChatPerpsCard action={m.perps} />}
       {live && text && <span className="ml-0.5 inline-block h-4 w-[2px] animate-pulse bg-gold align-middle" />}
       {m.done && compact && <AnswerCharts steps={m.steps} />}
       {m.error && (
         <div className="mt-2 flex flex-wrap items-center gap-3 text-[12.5px]">
           <span className="text-down">{m.error}</span>
+          {/limit/i.test(m.error) && /MOPAO/.test(m.error) && <Link to="/trade/spot/4663/0x66dc8c9951e98741eb3a3c1703184aa9c5cb4096" className="pill bg-gold px-3 py-1 text-[12px] font-semibold text-bg">Buy $MOPAO</Link>}
           <button onClick={onRetry} className="pill bg-surface-2 px-3 py-1 text-[12px] text-ink hover:bg-gold hover:text-bg">Try again</button>
         </div>
       )}

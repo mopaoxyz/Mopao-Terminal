@@ -1,14 +1,55 @@
 /** The wallet used on the staking page, and the three things it can do there. */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { encodeFunctionData, erc20Abi, type Address, type Hex } from "viem";
-import { useAccount, useConnect, useDisconnect, useSendTransaction, useSwitchChain } from "wagmi";
+import { useAccount, useConnect, useDisconnect, useSendTransaction, useSwitchChain, type Connector } from "wagmi";
 import { useMopaoWallet } from "./mopao-wallet";
 import { robinhoodChain } from "./wallet";
 import { readPool, readStaker, stakingAbi, stakingClient, STAKING_ADDRESS, STAKING_TOKEN, type StakePosition } from "./staking";
 
 export type WalletSource = "mopao" | "browser";
 const SOURCE_KEY = "mopao.staking.wallet";
+
+export type BrowserWallet = { connector: Connector; name: string; icon?: string };
+type Provider = { request?: unknown; isOkxWallet?: boolean; isOKExWallet?: boolean; isRabby?: boolean; isBitKeep?: boolean; isTrust?: boolean; isMetaMask?: boolean };
+
+/** Most wallets copy the MetaMask flag, so the more specific flags are checked first. */
+const nameOf = (p: Provider) =>
+  p.isOkxWallet || p.isOKExWallet ? "OKX Wallet" : p.isRabby ? "Rabby" : p.isBitKeep ? "Bitget Wallet" : p.isTrust ? "Trust Wallet" : p.isMetaMask ? "MetaMask" : "Browser Wallet";
+
+/** For wallets that do not send their own logo, such as the one built into a phone app's browser. */
+const LOGO_SITES: [RegExp, string][] = [[/okx/i, "okx.com"], [/metamask/i, "metamask.io"], [/rabby/i, "rabby.io"], [/bitget/i, "web3.bitget.com"], [/trust/i, "trustwallet.com"], [/coinbase/i, "wallet.coinbase.com"], [/phantom/i, "phantom.com"], [/binance/i, "binance.com"]];
+const logoFor = (name: string) => {
+  const site = LOGO_SITES.find(([pattern]) => pattern.test(name))?.[1];
+  return site && `https://www.google.com/s2/favicons?domain=${site}&sz=64`;
+};
+
+/** Every wallet this browser offers: extensions, or the one built into a wallet app's browser. */
+function useBrowserWallets(connectors: readonly Connector[]) {
+  const [wallets, setWallets] = useState<BrowserWallet[]>([]);
+  useEffect(() => {
+    let alive = true;
+    void Promise.all(
+      connectors.map(async (connector): Promise<BrowserWallet | null> => {
+        try {
+          const provider = (await connector.getProvider()) as Provider | undefined;
+          if (typeof provider?.request !== "function") return null;
+          const name = connector.id === "injected" ? nameOf(provider) : connector.name;
+          return { connector, name, icon: connector.icon || logoFor(name) };
+        } catch {
+          return null;
+        }
+      }),
+    ).then((found) => {
+      const usable = found.filter((w): w is BrowserWallet => w !== null);
+      // Wallets that announce themselves also answer as the generic one, so list that only when it is all there is.
+      const announced = usable.filter((w) => w.connector.id !== "injected");
+      if (alive) setWallets(announced.length ? announced : usable);
+    });
+    return () => { alive = false; };
+  }, [connectors]);
+  return wallets;
+}
 
 export function useStaker() {
   const mopao = useMopaoWallet();
@@ -18,6 +59,7 @@ export function useStaker() {
   const { sendTransactionAsync } = useSendTransaction();
   const { switchChainAsync } = useSwitchChain();
   const queries = useQueryClient();
+  const wallets = useBrowserWallets(connectors);
   const [source, setSource] = useState<WalletSource>(() => { try { return localStorage.getItem(SOURCE_KEY) === "browser" ? "browser" : "mopao"; } catch { return "mopao"; } });
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -34,12 +76,11 @@ export function useStaker() {
     try { localStorage.setItem(SOURCE_KEY, next); } catch { /* the choice just is not remembered */ }
   };
 
-  const connect = async (next: WalletSource) => {
+  const connect = async (next: WalletSource, connector?: Connector) => {
     choose(next);
     try {
       if (next === "mopao") { if (!mopao.authenticated) await mopao.login(); return; }
-      // A browser can hold several wallet extensions: prefer MetaMask.
-      const connector = connectors.find((item) => item.id === "io.metamask") ?? connectors.find((item) => item.name === "MetaMask") ?? connectors[0];
+      if (!connector) return;
       if (external.address) await disconnectAsync();
       await connectAsync({ connector });
     } catch (cause) { setError(reason(cause)); }
@@ -86,7 +127,7 @@ export function useStaker() {
 
   const clear = () => { setError(""); setDone(""); };
 
-  return { source, address, connect, pool: pool.data, account: account.data, loading: account.isLoading, busy, error, done, clear, stake, claim, unstake };
+  return { source, address, connect, wallets, pool: pool.data, account: account.data, loading: account.isLoading, busy, error, done, clear, stake, claim, unstake };
 }
 
 export type Staker = ReturnType<typeof useStaker>;

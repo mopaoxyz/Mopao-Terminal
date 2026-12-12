@@ -30,9 +30,9 @@ New history takes time to index. Days that are not fully indexed are left out of
 
 If you see "Order confirmation unavailable", open **Open Orders** before trying again. The order may already be there.
 
-## Bridge Quote Unavailable
+## Swap Quote Unavailable
 
-Try a different amount, and check that the source and destination networks are different. If the bridge is temporarily unavailable, try again shortly.
+Try a different amount, and check that you chose two different tokens. Very small amounts can be too small to route. If swaps are temporarily unavailable, try again shortly.
 
 ## Mopao AI Is Unavailable
 

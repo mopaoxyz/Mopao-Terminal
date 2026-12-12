@@ -10,7 +10,7 @@ By accessing or using Mopao Terminal, you agree to these terms. If you do not ag
 
 Mopao Terminal is a multichain trading platform that provides tools for discovering tokens, reviewing market information, managing wallets and interacting with blockchain networks.
 
-Our features include Trenches, Spot, Portfolio, Bridge and Mopao AI.
+Our features include Trenches, Spot, Portfolio, Swap and Mopao AI.
 
 Mopao Terminal provides software tools and access to blockchain services. We do not guarantee the performance, availability or value of any token or digital asset.
 
@@ -26,7 +26,7 @@ You are responsible for understanding any restrictions that apply in your countr
 
 You sign in to Mopao Terminal through Privy, using a Google account or an external wallet. On first sign-in, embedded trading wallets are created for your account: one EVM wallet and one Solana wallet.
 
-All trades, bridges, withdrawals and other transactions in Mopao Terminal are signed by these trading wallets, not by the wallet you sign in with.
+All trades, swaps, withdrawals and other transactions in Mopao Terminal are signed by these trading wallets, not by the wallet you sign in with.
 
 You can export the private key of each trading wallet at any time. Seed phrases are not available for these wallets.
 
@@ -40,7 +40,7 @@ Anyone who gains access to your sign-in method or private key can control your t
 
 ## 5. One-Click Transactions
 
-Mopao Terminal does not show a separate wallet confirmation popup. Pressing the action button in the app (for example Buy, Sell, Bridge, Withdraw or Reclaim) signs and submits the transaction immediately.
+Mopao Terminal does not show a separate wallet confirmation popup. Pressing the action button in the app (for example Buy, Sell, Swap, Withdraw or Reclaim) signs and submits the transaction immediately.
 
 Always review the token, network, amount, recipient address and displayed fees before pressing the button.
 
@@ -82,13 +82,13 @@ Limit orders may not execute at the requested price, may remain unfilled, or may
 
 Mopao Terminal does not guarantee successful execution, specific prices or transaction completion times.
 
-## 10. Bridge Transactions
+## 10. Swap Transactions
 
-The Bridge feature allows users to move supported native assets between blockchain networks.
+The Swap feature allows users to swap supported tokens on the same blockchain network or across blockchain networks.
 
-Bridge transactions rely on third-party infrastructure and may involve network fees, processing delays and smart contract risks.
+Swap transactions rely on third-party infrastructure and may involve network fees, processing delays and smart contract risks.
 
-Always verify the source network, destination network, asset and amount before confirming a transfer.
+Always verify the source network, destination network, token and amount before confirming a swap.
 
 ## 11. Withdrawals
 

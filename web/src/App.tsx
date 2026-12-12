@@ -1,6 +1,6 @@
 import { lazy } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
-import { STAKING_PREVIEW, STOCKS_ENABLED } from "./lib/site";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { PERPS_PREVIEW, STAKING_PREVIEW, STOCKS_ENABLED } from "./lib/site";
 import { Shell } from "./components/Shell";
 
 // Pages download when they are opened, so the first screen does not wait for all of them.
@@ -20,8 +20,12 @@ const Keys = lazy(() => import("./pages/Keys"));
 const Learn = lazy(() => import("./pages/Learn"));
 const MopaoListings = lazy(() => import("./pages/MopaoListings"));
 const Staking = lazy(() => import("./pages/Staking"));
+const Perps = lazy(() => import("./pages/Perps"));
 const AutoRules = lazy(() => import("./pages/AutoRules"));
 const ListingApply = lazy(() => import("./pages/ListingApply"));
+
+/** The old Bridge address keeps working and keeps its query, such as ?to=usdg. */
+function BridgeRedirect() { const { search } = useLocation(); return <Navigate to={"/swap" + search} replace />; }
 
 export default function App() {
   return (
@@ -41,7 +45,8 @@ export default function App() {
         <Route path="stock" element={<Navigate to="/" replace />} />
         <Route path="spot" element={<Markets />} />
         <Route path="stocks" element={STOCKS_ENABLED ? <Markets /> : <Navigate to="/spot" replace />} />
-        <Route path="bridge" element={<Markets />} />
+        <Route path="swap" element={<Markets />} />
+        <Route path="bridge" element={<BridgeRedirect />} />
         <Route path="markets" element={<Markets />} />
         <Route path="robinhood" element={<Navigate to="/spot" replace />} />
         <Route path="admin/listings" element={<MopaoListings />} />
@@ -52,6 +57,7 @@ export default function App() {
         <Route path="analyst" element={<Analyst />} />
         <Route path="auto" element={<AutoRules />} />
         {STAKING_PREVIEW && <Route path="staking" element={<Staking />} />}
+        {PERPS_PREVIEW && <Route path="perps" element={<Perps />} />}
         <Route path="listing" element={<ListingApply />} />
         <Route path="status" element={<Status />} />
         <Route path="s/:id" element={<Shared />} />

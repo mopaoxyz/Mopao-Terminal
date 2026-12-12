@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createId } from "./ids";
 import { selectMarketMover,MOVER_COOLDOWN,type MarketMover } from "./market-movers";
 
-export type AlertKind = "price" | "fear_greed" | "btc_dominance" | "top_gainer" | "top_loser";
+export type AlertKind = "price" | "top_gainer" | "top_loser";
 export interface Alert {
   id: string;
   kind: AlertKind;
@@ -18,7 +18,7 @@ export interface Alert {
   createdAt: string;
   triggeredAt?: string;
   triggeredValue?: number;
-  scope?:"global"|"robinhood"|"stock";
+  scope?:"robinhood"|"perps";
   assetKey?:string;
   href?:string;
   cooldowns?:Record<string,number>;
@@ -31,7 +31,8 @@ const listeners = new Set<() => void>();
 export function readAlerts(): Alert[] {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Alert[]) : [];
+    // Alert types that no longer exist are dropped from what an older visit saved.
+    return raw ? (JSON.parse(raw) as Alert[]).filter((a) => (a.scope === "robinhood" || a.scope === "perps") && (a.kind === "price" || a.kind === "top_gainer" || a.kind === "top_loser")) : [];
   } catch {
     return [];
   }
@@ -59,10 +60,8 @@ export function useAlerts() {
 }
 
 export function describeAlert(a: Alert): string {
-  if(a.kind==="top_gainer"||a.kind==="top_loser")return `${a.kind==="top_gainer"?"Top Gainer":"Top Loser"} · ${a.scope==="robinhood"?"Robinhood":"Global"} · ${a.value}%+ in 24h`;
-  const target = a.kind === "price" ? `$${a.value.toLocaleString("en-US", { maximumFractionDigits: 6 })}` : a.kind === "btc_dominance" ? `${a.value}%` : `${a.value}`;
-  const subject = a.kind === "price" ? a.symbol ?? "price" : a.kind === "btc_dominance" ? "BTC dominance" : "Fear & Greed";
-  return `${subject} ${a.op} ${target}`;
+  if (a.kind === "top_gainer" || a.kind === "top_loser") return `${a.kind === "top_gainer" ? "Top Gainer" : "Top Loser"} on Robinhood Chain, ${a.value}%+ in 24h`;
+  return `${a.symbol ?? "Price"}${a.scope === "perps" ? " Perps" : ""} ${a.op} $${a.value.toLocaleString("en-US", { maximumFractionDigits: 6 })}`;
 }
 
 export async function ensureNotificationPermission(): Promise<boolean> {
@@ -73,27 +72,27 @@ export async function ensureNotificationPermission(): Promise<boolean> {
 }
 
 /** Evaluate alerts against fresh values. Returns the alerts that fired this pass. */
-export function evaluate(values: { prices: Map<number, number>; assetPrices?:Map<string,number>; fearGreed?: number; btcDominance?: number; globalMovers?:MarketMover[]; robinhoodMovers?:MarketMover[] }): Alert[] {
+export function evaluate(values: { assetPrices: Map<string, number>; movers: MarketMover[] }): Alert[] {
   const list = readAlerts();
   const fired: Alert[] = [];
   const now = new Date().toISOString();
   const next = list.map((a) => {
-    if(a.kind==="top_gainer"||a.kind==="top_loser"){
-      if(a.lastNotifiedAt&&Date.now()-a.lastNotifiedAt<60*60000)return a;
-      const candidate=selectMarketMover((a.scope==="robinhood"?values.robinhoodMovers:values.globalMovers)??[],a.kind,a.value,Date.now());
-      if(!candidate||Date.now()-(a.cooldowns?.[candidate.key]??0)<MOVER_COOLDOWN)return a;
-      const cooldowns=Object.fromEntries(Object.entries(a.cooldowns??{}).filter(([,at])=>Date.now()-at<MOVER_COOLDOWN));cooldowns[candidate.key]=Date.now();
-      fired.push({...a,symbol:candidate.symbol,triggeredAt:now,triggeredValue:candidate.change,href:candidate.href});
-      return {...a,cooldowns,lastNotifiedAt:Date.now()};
+    if (a.kind === "top_gainer" || a.kind === "top_loser") {
+      if (a.lastNotifiedAt && Date.now() - a.lastNotifiedAt < 60 * 60000) return a;
+      const candidate = selectMarketMover(values.movers, a.kind, a.value, Date.now());
+      if (!candidate || Date.now() - (a.cooldowns?.[candidate.key] ?? 0) < MOVER_COOLDOWN) return a;
+      const cooldowns = Object.fromEntries(Object.entries(a.cooldowns ?? {}).filter(([, at]) => Date.now() - at < MOVER_COOLDOWN));
+      cooldowns[candidate.key] = Date.now();
+      fired.push({ ...a, symbol: candidate.symbol, triggeredAt: now, triggeredValue: candidate.change, href: candidate.href });
+      return { ...a, cooldowns, lastNotifiedAt: Date.now() };
     }
     if (a.triggeredAt) return a;
-    const current = a.kind === "price" ? (a.assetKey ? values.assetPrices?.get(a.assetKey) : a.coinId !== undefined ? values.prices.get(a.coinId) : undefined) : a.kind === "fear_greed" ? values.fearGreed : values.btcDominance;
-    if (current === undefined||!Number.isFinite(current)) return a;
-    const hit = a.op === "above" ? current >= a.value : current <= a.value;
-    if (!hit) return a;
-    const t = { ...a, triggeredAt: now, triggeredValue: current };
-    fired.push(t);
-    return t;
+    const current = a.assetKey ? values.assetPrices.get(a.assetKey) : undefined;
+    if (current === undefined || !Number.isFinite(current)) return a;
+    if (a.op === "above" ? current < a.value : current > a.value) return a;
+    const hit = { ...a, triggeredAt: now, triggeredValue: current };
+    fired.push(hit);
+    return hit;
   });
   if (fired.length) writeAlerts(next);
   return fired;

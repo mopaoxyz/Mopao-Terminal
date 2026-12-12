@@ -35,6 +35,12 @@
 
 支持网络：Solana、BNB Chain、Ethereum、Base、Robinhood Chain 和 Elysium。并非每只股票在每个网络都有。
 
+## Robinhood Chain 新上线
+
+Robinhood Chain 上新增七个股票代币：**PEP**（百事）、**KO**（可口可乐）、**MNST**（魔爪）、**SBUX**（星巴克）、**DPZ**（达美乐）、**CMG**（Chipotle）和 **DASH**（DoorDash）。搜索代码或公司名称即可找到。
+
+这些市场刚上线，流动性较浅。下单前请小额交易，并确认价格影响。
+
 ## 选择购买网络
 
 同一家公司可能有多个代币。页面会列出每个网络及其发行方和当前价格，选择后下单面板随之切换。

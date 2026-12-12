@@ -10,7 +10,7 @@ Yes. Mopao trading wallets are protected by the embedded-wallet system from Priv
 
 ## Why is there no wallet popup when I trade?
 
-The button in Mopao is the confirmation. Pressing **Buy**, **Sell**, **Bridge** or **Withdraw** signs and sends the transaction from your trading wallet straight away. Check the amount before you press it.
+The button in Mopao is the confirmation. Pressing **Buy**, **Sell**, **Swap** or **Withdraw** signs and sends the transaction from your trading wallet straight away. Check the amount before you press it.
 
 ## Can I trade with the wallet I signed in with?
 

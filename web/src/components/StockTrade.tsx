@@ -48,9 +48,9 @@ function StockNews({ stock }: { stock: Stock }) {
 }
 
 /** Plain facts from the price history, no buy or sell calls. */
-function Overview({ sources, price, liquidity, volume }: { sources: Source[]; price: number | null; liquidity: number | null; volume: number | null }) {
+function Overview({ sources, ticker, price, liquidity, volume }: { sources: Source[]; ticker: string; price: number | null; liquidity: number | null; volume: number | null }) {
   // A few days more than a month, so the month-old close is inside it.
-  const { bars: points, loading } = useStockCandles(sources, '4H', 33 * 86400000);
+  const { bars: points, loading } = useStockCandles(sources, '4H', 33 * 86400000, { ticker, bar: '1D' });
   const last = points[points.length - 1];
   // A change is only shown when the history really reaches back that far.
   const since = (days: number) => {
@@ -110,7 +110,7 @@ export function StockMain({ stock, token, chain, address, data, wallet }: Props)
   const phone = usePhone();
   const open = (next: StockToken) => navigate(`/trade/spot/${next.chain}/${encodeURIComponent(next.address)}`, { replace: true, state: location.state });
 
-  const overview = <Overview sources={sources} price={price} liquidity={liquidity} volume={volume} />;
+  const overview = <Overview sources={sources} ticker={stock.ticker} price={price} liquidity={liquidity} volume={volume} />;
   const about = <section className="stx-card">
       <h2>About this token</h2>
       <p>{token.symbol} follows the {stock.ticker} share price. It does not make you a shareholder, and it is not offered to US persons or some other regions.</p>
@@ -142,7 +142,7 @@ export function StockMain({ stock, token, chain, address, data, wallet }: Props)
       </div>
     </header>
 
-    <StockChart key={chain + address} sources={sources} onHover={setHover} />
+    <StockChart key={chain + address} sources={sources} ticker={stock.ticker} onHover={setHover} />
 
     {venues.length > 0 && <section className="stx-card">
       <h2>Buy on</h2>

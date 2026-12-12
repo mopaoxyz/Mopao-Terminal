@@ -20,7 +20,7 @@ export function useChartTheme() {
       gold: "#e9943c", gold2: "#d87d2c", up: "#23834d", down: "#cc4c4c",
       ink: "#35251b", ink2: "#735743", ink3: "#a1886e", line: "rgba(112,77,43,.16)",
       surface2: "#fff7e5", bg: "#fff9e8",
-      series: ["#e9943c", "#d87d2c", "#23834d", "#cc4c4c", "#9b6e91", "#c38748", "#b67335", "#a1886e"],
+      series: ["#e9943c", "#d87d2c", "#23834d", "#cc4c4c", "#968673", "#c38748", "#b67335", "#a1886e"],
     };
     return {
       palette,

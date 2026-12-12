@@ -1511,3 +1511,10 @@ body:has(.trade-phone-dialog[open][data-lock-page-scroll]) {
   /* The bolt says quick buy; the words only squeezed the search box. */
   html:root[data-theme] body .mopao-app :is(.trench-toolbar, .markets-heading) .qb-size > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* With a seventh link (Staking) the bar needs a seventh column, on every page. */
+.mopao-phone-nav:has(> a:nth-child(7)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mopao-phone-nav:has(> a:nth-child(7)) span { font-size: 9px; }
+/* Eight with Perps: tighter labels so they stay on one row. */
+.mopao-phone-nav:has(> a:nth-child(8)) { grid-template-columns: repeat(8, minmax(0, 1fr)); padding-inline: 2px; gap: 0; }
+.mopao-phone-nav:has(> a:nth-child(8)) span { font-size: 8.5px; letter-spacing: -.01em; white-space: nowrap; }

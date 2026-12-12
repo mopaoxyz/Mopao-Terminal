@@ -119,7 +119,7 @@ body::before {
   background:
     radial-gradient(720px 470px at 68% 20%, rgba(103, 173, 202, 0.07), transparent 72%),
     radial-gradient(690px 520px at 24% 74%, rgba(81, 114, 194, 0.065), transparent 74%),
-    radial-gradient(520px 420px at 80% 88%, rgba(143, 99, 194, 0.05), transparent 76%);
+    radial-gradient(520px 420px at 80% 88%, rgba(162, 148, 131, 0.05), transparent 76%);
   filter: blur(58px) saturate(108%);
   opacity: .72;
   animation: mopao-drift 38s ease-in-out infinite alternate;
@@ -215,8 +215,8 @@ body::after {
 .mopao-app[data-route="/trenches"] .page-canvas::before { background: radial-gradient(ellipse 45% 58% at 34% 15%, rgba(104, 176, 211, .10), transparent 74%); }
 .mopao-app[data-route="/robinhood"] .page-canvas::before { background: radial-gradient(ellipse 48% 58% at 37% 15%, rgba(83, 151, 207, .09), transparent 74%); }
 .mopao-app[data-route="/watchlist"] .page-canvas::before { background: radial-gradient(ellipse 47% 58% at 34% 15%, rgba(105, 133, 231, .095), transparent 74%); }
-.mopao-app[data-route="/analyst"] .page-canvas::before { background: radial-gradient(ellipse 48% 58% at 36% 15%, rgba(153, 109, 218, .085), transparent 74%); }
-.mopao-app[data-route="/admin/listings"] .page-canvas::before { background: radial-gradient(ellipse 47% 58% at 35% 15%, rgba(163, 137, 222, .075), transparent 74%); }
+.mopao-app[data-route="/analyst"] .page-canvas::before { background: radial-gradient(ellipse 48% 58% at 36% 15%, rgba(255, 154, 72, .085), transparent 74%); }
+.mopao-app[data-route="/admin/listings"] .page-canvas::before { background: radial-gradient(ellipse 47% 58% at 35% 15%, rgba(255, 165, 92, .075), transparent 74%); }
 :root[data-theme="light"] .page-canvas::before { opacity: .44; filter: blur(22px); }
 
 /* Route motifs are deliberately borderless and low-contrast: atmosphere, not decoration. */
@@ -229,19 +229,19 @@ body::after {
 .route-motif--market i:nth-child(4) { top: 11.1rem; width: 14rem; transform: rotate(11deg); opacity: .32; }
 .route-motif--portfolio i { border: 1px solid rgba(126, 165, 237, .20); border-radius: 999px; transform: rotate(-22deg); }
 .route-motif--portfolio i:nth-child(1) { width: 18rem; height: 6.6rem; right: 1.2rem; top: 3.2rem; }
-.route-motif--portfolio i:nth-child(2) { width: 11.5rem; height: 13.5rem; right: 5.3rem; top: -.2rem; border-color: rgba(138, 117, 224, .15); }
+.route-motif--portfolio i:nth-child(2) { width: 11.5rem; height: 13.5rem; right: 5.3rem; top: -.2rem; border-color: rgba(255, 162, 86, .15); }
 .route-motif--portfolio i:nth-child(3) { width: .42rem; height: .42rem; right: 6rem; top: 6.2rem; border-radius: 999px; background: #a7c8f3; box-shadow: 0 0 14px 3px rgba(135, 183, 239, .34); }
 .route-motif--analyst i { border-radius: 999px; filter: blur(5px); }
-.route-motif--analyst i:nth-child(1) { width: 14rem; height: 9rem; right: 2.4rem; top: 1.5rem; background: radial-gradient(ellipse, rgba(165, 123, 232, .16), transparent 70%); animation: analyst-breathe 7s ease-in-out infinite; }
+.route-motif--analyst i:nth-child(1) { width: 14rem; height: 9rem; right: 2.4rem; top: 1.5rem; background: radial-gradient(ellipse, rgba(255, 165, 92, .16), transparent 70%); animation: analyst-breathe 7s ease-in-out infinite; }
 .route-motif--analyst i:nth-child(2) { width: 9rem; height: 9rem; right: -.5rem; top: 3.8rem; background: radial-gradient(circle, rgba(93, 158, 231, .10), transparent 69%); animation: analyst-breathe 9s ease-in-out infinite reverse; }
-.route-motif--analyst i:nth-child(3) { width: .36rem; height: .36rem; right: 11rem; top: 6.1rem; background: #decdf4; box-shadow: 0 0 18px 5px rgba(171, 125, 226, .36); }
+.route-motif--analyst i:nth-child(3) { width: .36rem; height: .36rem; right: 11rem; top: 6.1rem; background: #ece3d5; box-shadow: 0 0 18px 5px rgba(255, 165, 92, .36); }
 @keyframes analyst-breathe { 50% { transform: scale(1.09) translate3d(-2%, 2%, 0); opacity: .66; } }
 :root[data-theme="light"] .route-motif { opacity: .4; }
 @media (max-width: 640px) { .route-motif { display: none; } }
 
 /* The Analyst is a workspace first: the conversation owns the visual weight. */
 .analyst-welcome { position: relative; min-height: clamp(25rem, 55vh, 34rem); display: flex; flex-direction: column; justify-content: center; overflow: hidden; border-color: rgba(148, 166, 230, .20); background: linear-gradient(135deg, rgba(29, 32, 49, .93), rgba(17, 20, 31, .79)); }
-.analyst-welcome::before { content: ""; position: absolute; width: 43rem; height: 24rem; right: -13rem; top: -7rem; border-radius: 48%; background: radial-gradient(ellipse at 50% 48%, rgba(122, 105, 190, .095), rgba(81, 125, 189, .038) 42%, transparent 72%); filter: blur(22px); animation: analyst-breathe 12s ease-in-out infinite; }
+.analyst-welcome::before { content: ""; position: absolute; width: 43rem; height: 24rem; right: -13rem; top: -7rem; border-radius: 48%; background: radial-gradient(ellipse at 50% 48%, rgba(163, 149, 132, .095), rgba(81, 125, 189, .038) 42%, transparent 72%); filter: blur(22px); animation: analyst-breathe 12s ease-in-out infinite; }
 .analyst-welcome::after { content: ""; position: absolute; inset: auto 0 0; height: 52%; background-image: linear-gradient(rgba(174, 190, 235, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(174, 190, 235, .035) 1px, transparent 1px); background-size: 34px 34px; mask-image: linear-gradient(transparent, #000); pointer-events: none; }
 .analyst-workspace .analyst-composer { border-color: rgba(142, 171, 221, .28); box-shadow: 0 16px 44px -30px rgba(65, 109, 190, .7), var(--shadow-card); }
 .analyst-mobile-header { background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 58%, transparent), color-mix(in srgb, var(--color-bg) 24%, transparent)); border-color: color-mix(in srgb, var(--color-line) 58%, transparent); backdrop-filter: blur(16px) saturate(125%); -webkit-backdrop-filter: blur(16px) saturate(125%); }
@@ -389,20 +389,20 @@ button:not(:disabled):active, a:active { transform: translateY(1px) scale(.985);
 input, textarea, select { transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease; }
 input:focus, textarea:focus, select:focus { border-color: rgba(76,116,146,.55) !important; box-shadow: 0 0 0 2px rgba(76,116,146,.1); outline: none; }
 table tbody tr { transition: background-color .16s ease, box-shadow .16s ease; }
-table tbody tr:hover { background: linear-gradient(90deg, rgba(108, 147, 203, .085), rgba(135, 112, 202, .032) 54%, transparent); box-shadow: inset 2px 0 0 rgba(139, 190, 226, .5); }
+table tbody tr:hover { background: linear-gradient(90deg, rgba(108, 147, 203, .085), rgba(171, 158, 143, .032) 54%, transparent); box-shadow: inset 2px 0 0 rgba(139, 190, 226, .5); }
 :root[data-theme="light"] table tbody tr:hover { background: linear-gradient(90deg, rgba(233,148,60,.10), rgba(255,210,113,.06) 54%, transparent); }
 
 /* Home’s signature: data motion that lives inside the hero instead of a separate widget. */
 .hero-intro { position: relative; min-height: 7.3rem; overflow: hidden; border-bottom: 1px solid rgba(151, 180, 212, .09); padding: .85rem 0 1.25rem; }
 .market-field { position: absolute; width: 25rem; height: 10.5rem; right: -2.8rem; top: -2rem; overflow: hidden; opacity: .8; pointer-events: none; mask-image: radial-gradient(ellipse 74% 75% at 54% 48%, #000 16%, transparent 76%); -webkit-mask-image: radial-gradient(ellipse 74% 75% at 54% 48%, #000 16%, transparent 76%); }
 .market-field::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(168, 195, 224, .042) 1px, transparent 1px), linear-gradient(90deg, rgba(168, 195, 224, .042) 1px, transparent 1px); background-size: 24px 22px; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-.market-field__halo { position: absolute; width: 13rem; height: 13rem; left: 31%; top: -6.2rem; border-radius: 999px; background: radial-gradient(circle, rgba(101, 181, 232, .13), rgba(119, 105, 217, .045) 38%, transparent 70%); filter: blur(7px); animation: field-breathe 6s ease-in-out infinite; }
+.market-field__halo { position: absolute; width: 13rem; height: 13rem; left: 31%; top: -6.2rem; border-radius: 999px; background: radial-gradient(circle, rgba(101, 181, 232, .13), rgba(255, 152, 67, .045) 38%, transparent 70%); filter: blur(7px); animation: field-breathe 6s ease-in-out infinite; }
 .market-field svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
 .market-field__line { stroke: #a4c8e4; stroke-width: 1.25; opacity: .8; stroke-linecap: round; stroke-dasharray: 3 4; animation: field-flow 12s linear infinite; }
-.market-field__line--soft { stroke: #9e92df; opacity: .48; animation-duration: 16s; }
+.market-field__line--soft { stroke: #d3be9e; opacity: .48; animation-duration: 16s; }
 .market-field__line--faint { stroke: #73a4cd; opacity: .32; animation-duration: 19s; }
 .market-field__node { fill: #d3e6f4; stroke: #89bce2; stroke-width: 1.5; filter: drop-shadow(0 0 4px rgba(116, 193, 240, .85)); animation: field-pulse 3s ease-in-out infinite; }
-.market-field__node--two { animation-delay: -1s; fill: #c9c0ef; stroke: #9d8de1; }
+.market-field__node--two { animation-delay: -1s; fill: #e7dbc8; stroke: #ffa55c; }
 .market-field__node--three { animation-delay: -2s; }
 .market-field__label { display: none; }
 @keyframes field-flow { to { stroke-dashoffset: -56; } }
@@ -549,15 +549,15 @@ table tbody tr { transition: background-color .16s ease; }
   background:
     radial-gradient(ellipse 52rem 40rem at 4% 8%, rgba(166,174,255,.76), transparent 72%),
     radial-gradient(ellipse 48rem 38rem at 95% 12%, rgba(127,199,242,.72), transparent 72%),
-    radial-gradient(ellipse 45rem 34rem at 78% 92%, rgba(210,189,246,.48), transparent 72%),
+    radial-gradient(ellipse 45rem 34rem at 78% 92%, rgba(255, 165, 92,.48), transparent 72%),
     linear-gradient(145deg,#d4def5 0%,#d8eaf6 52%,#dce1f8 100%);
 }
 :root[data-theme="light"] body::before {
   opacity: .82;
   background:
     radial-gradient(ellipse at 70% 22%, rgba(111,188,226,.34), transparent 67%),
-    radial-gradient(ellipse at 28% 75%, rgba(159,151,237,.34), transparent 70%),
-    radial-gradient(ellipse at 88% 84%, rgba(196,174,235,.24), transparent 72%);
+    radial-gradient(ellipse at 28% 75%, rgba(217, 199, 171,.34), transparent 70%),
+    radial-gradient(ellipse at 88% 84%, rgba(224, 208, 185,.24), transparent 72%);
   filter: blur(78px);
 }
 :root[data-theme="light"] body::after { opacity: .34; }

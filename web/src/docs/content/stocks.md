@@ -35,6 +35,12 @@ Switch between **Stocks** and **ETFs**, pick a network or **All**, then sort. Ta
 
 Networks: Solana, BNB Chain, Ethereum, Base, Robinhood Chain and Elysium. Not every stock exists on every network.
 
+## New on Robinhood Chain
+
+Seven more Stock Tokens on Robinhood Chain are listed: **PEP** (PepsiCo), **KO** (Coca-Cola), **MNST** (Monster Beverage), **SBUX** (Starbucks), **DPZ** (Domino's Pizza), **CMG** (Chipotle) and **DASH** (DoorDash). Search the ticker or company name to find them.
+
+These markets are new and thin. Trade small and check the price impact before you confirm.
+
 ## Buy On
 
 One company can have several tokens. **Buy on** shows each network with its issuer and current price. Pick one and the order panel follows your choice.

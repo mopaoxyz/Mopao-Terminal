@@ -75,7 +75,7 @@
 
 .stk-card { --tint: #ff7a1a; position: relative; overflow: hidden; padding-top: 0; }
 .stk-card.is-usdg { --tint: #7fb51d; }
-.stk-card.is-partner { --tint: #8b5cf6; }
+.stk-card.is-partner { --tint: #ffa053; }
 .stk-card:hover { border-color: color-mix(in srgb, var(--tint) 60%, var(--mp-line)); box-shadow: 0 20px 40px color-mix(in srgb, var(--tint) 20%, transparent); }
 .stk-card-top { position: relative; justify-content: center; align-items: center; height: 132px; margin: 0 -20px;
   background: radial-gradient(60% 90% at 50% 62%, color-mix(in srgb, var(--tint) 42%, transparent), transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--tint) 16%, transparent), transparent); }
@@ -95,14 +95,12 @@
 @media (prefers-reduced-motion: reduce) { .stk-hero .stk-coin { animation: none; } }
 
 /* The local preview adds a seventh item to the phone bar. */
-.mopao-phone-nav:has(> a:nth-child(7)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.mopao-phone-nav:has(> a:nth-child(7)) span { font-size: 9px; }
 
 
 .stk-veil { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background: #2b140866; backdrop-filter: blur(6px); animation: stk-fade .18s ease; }
 .stk-sheet { --tint: #ff7a1a; width: min(420px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; color: var(--mp-ink); padding: 20px; border-radius: 22px; background: var(--mp-bg); border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--mp-line)); box-shadow: 0 30px 70px #2b140855; animation: stk-rise .22s ease; }
 .stk-sheet.is-usdg { --tint: #7fb51d; }
-.stk-sheet.is-partner { --tint: #8b5cf6; }
+.stk-sheet.is-partner { --tint: #ffa053; }
 .stk-sheet header { display: flex; align-items: center; gap: 12px; }
 .stk-sheet header > div { flex: 1; }
 .stk-sheet h2 { font-size: 18px; }
@@ -161,7 +159,7 @@
 /* Backgrounds everywhere: page, summary bar, card bodies, steps and the partner banner. */
 html[data-theme="light"] body:has(.stk) { background: url("/staking/page.webp") center / cover fixed no-repeat, #fffaf4; }
 html[data-theme="light"] body:has(.stk) .mopao-app { background: transparent; }
-.stk .stk-collab { border: 0; min-height: 104px; padding: 22px 26px; background: url("/staking/collab.webp") right center / cover no-repeat, #f3ecfa; box-shadow: 0 14px 32px #8b5cf626; }
+.stk .stk-collab { border: 0; min-height: 104px; padding: 22px 26px; background: url("/staking/collab.webp") right center / cover no-repeat, #f8f4ee; box-shadow: 0 14px 32px #ffa05326; }
 .stk .stk-collab h2 { color: #33170a; font-size: 19px; }
 .stk .stk-collab p { color: #5d3d2c; }
 .stk .stk-collab a.is-quiet { color: #33170a; background: #fff; }
@@ -169,11 +167,11 @@ html[data-theme="light"] body:has(.stk) .mopao-app { background: transparent; }
 .stk-steps > div { position: relative; overflow: hidden; border: 0; }
 .stk-steps > div:nth-child(1) { --tint: #ff7a1a; }
 .stk-steps > div:nth-child(2) { --tint: #7fb51d; }
-.stk-steps > div:nth-child(3) { --tint: #8b5cf6; }
+.stk-steps > div:nth-child(3) { --tint: #ffa053; }
 .stk .stk-steps > div { background: radial-gradient(90% 150% at 100% 100%, color-mix(in srgb, var(--tint) 34%, transparent), transparent 70%), color-mix(in srgb, var(--tint) 9%, var(--mp-bg)); }
 .stk-steps > div::after { content: ""; position: absolute; right: -28px; bottom: -44px; width: 104px; height: 104px; border-radius: 50%; border: 16px solid color-mix(in srgb, var(--tint) 20%, transparent); }
 .stk .stk-steps span { color: #fff; background: var(--tint); }
-@media (max-width: 860px) { .stk .stk-collab { background: url("/staking/collab.webp") 78% center / cover no-repeat, #f3ecfa; } }
+@media (max-width: 860px) { .stk .stk-collab { background: url("/staking/collab.webp") 78% center / cover no-repeat, #f8f4ee; } }
 
 /* Painted pool cards. The art ends in cream, so the text stays dark in both themes. */
 .stk .stk-card { --mp-ink: #33170a; --mp-ink-2: #5d3d2c; --mp-ink-3: #86644f; --mp-surface-2: #ffffffb8; --mp-bg: #fffaf3; color: var(--mp-ink); border: 2px solid #fff; background: url("/staking/card-mopao.webp") center top / cover no-repeat, #fdf6ee; box-shadow: 0 14px 34px color-mix(in srgb, var(--tint) 30%, transparent); }
@@ -193,7 +191,7 @@ html[data-theme="light"] body:has(.stk) .mopao-app { background: transparent; }
 .stk .stk-card.is-mopao, .stk .stk-card.is-usdg, .stk .stk-card.is-partner { padding: 0 20px 20px; background: linear-gradient(180deg, transparent 112px, var(--wash) 190px) , var(--art) center -62px / 100% auto no-repeat, var(--wash); }
 .stk .stk-card { --wash: #fff6ec; }
 .stk .stk-card.is-usdg { --wash: #f8f9ea; }
-.stk .stk-card.is-partner { --wash: #f7f2fb; }
+.stk .stk-card.is-partner { --wash: #faf7f3; }
 .stk .stk-card-top { height: 170px; }
 .stk-body { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 .stk-body h2 { font-size: 21px; font-weight: 800; }
@@ -256,7 +254,7 @@ html[data-theme="light"] body:has(.stk) { background: #fff8f0; }
 /* Stake popup: tinted header with the pool art, then one column of choices. */
 .stk-modal { --tint: #ff7a1a; width: min(440px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 26px; color: var(--mp-ink); background: var(--mp-bg); box-shadow: 0 34px 80px #2b140866; animation: stk-rise .22s ease; }
 .stk-modal.is-usdg { --tint: #6ea514; }
-.stk-modal.is-partner { --tint: #8b5cf6; }
+.stk-modal.is-partner { --tint: #ffa053; }
 .stk-modal.is-pstake { --tint: #1e90e8; }
 .stk-modal header { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 20px; color: #fff; background: radial-gradient(70% 140% at 12% 50%, #ffffff66, transparent 70%), linear-gradient(120deg, color-mix(in srgb, var(--tint) 75%, #fff), var(--tint) 55%, color-mix(in srgb, var(--tint) 78%, #000)); }
 .stk-modal header img { width: 96px; height: 84px; object-fit: contain; flex: none; filter: drop-shadow(0 10px 12px #0000004d); }
@@ -326,11 +324,19 @@ html[data-theme="light"] body:has(.stk) { background: #fff8f0; }
 .stk-percents button:not(:disabled) { color: var(--mp-ink); cursor: pointer; }
 .stk .stk-card .stk-manage { height: 24px; padding: 0 11px; border: 0; border-radius: 99px; background: #f26a0a; font-size: 11.5px; font-weight: 700; color: #fff; cursor: pointer; }
 /* One solid card under the pools, clearly apart from them and from the page art. */
-.stk .stk-connect { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.stk .stk-connect .stk-cta { padding-inline: 6px; font-size: 13px; white-space: nowrap; }
+.stk .stk-connect { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.stk .stk-connect small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.stk .stk-connect .stk-wallet { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(217, 138, 56, .28); background: rgba(255, 255, 255, .72); color: inherit; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .15s, transform .15s; }
+.stk .stk-connect .stk-wallet:hover { border-color: #f08a24; transform: translateY(-1px); }
+.stk .stk-wallet span { flex: 1; text-align: left; }
+.stk .stk-wallet > svg { opacity: .45; }
+.stk .stk-wallet img, .stk .stk-wallet i { width: 26px; height: 26px; border-radius: 8px; object-fit: cover; }
+.stk .stk-wallet i { display: grid; place-items: center; background: rgba(240, 138, 36, .16); color: #c96f12; }
+:root[data-theme="dark"] .stk .stk-connect .stk-wallet { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); }
+.stk .stk-connect p { margin: 0; font-size: 12px; line-height: 1.45; opacity: .75; }
 /* The listing box and its buttons stand up from the page, like the pool cards. */
-.stk .stk-collab { border: 2px solid #fff; box-shadow: 0 5px 0 #d9c6f2, 0 16px 30px #7c4fd633; margin-bottom: 6px; }
+.stk .stk-collab { border: 2px solid #fff; box-shadow: 0 5px 0 #e9dfcf, 0 16px 30px #ff882633; margin-bottom: 6px; }
 .stk .stk-collab a { background: linear-gradient(180deg, #ff8a2b, #f06a0a); color: #fff; box-shadow: 0 4px 0 #b44c05, 0 8px 16px #b44c0540; transition: transform .12s ease, box-shadow .12s ease; }
-.stk .stk-collab a.is-quiet { background: #fff; color: #33170a; box-shadow: 0 4px 0 #b79be0, 0 8px 16px #5b3a9933; }
+.stk .stk-collab a.is-quiet { background: #fff; color: #33170a; box-shadow: 0 4px 0 #d6c2a5, 0 8px 16px #786b5b33; }
 .stk .stk-collab a:hover { transform: translateY(-2px); }
 .stk .stk-collab a:active { transform: translateY(3px); box-shadow: 0 1px 0 #00000033; }

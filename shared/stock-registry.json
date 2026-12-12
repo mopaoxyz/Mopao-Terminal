@@ -2956,6 +2956,12 @@
   "name": "Coca-Cola",
   "tokens": [
    {
+    "chain": "4663",
+    "address": "0xd938E7a9DFC827151815F0caA2Da82dca01De137",
+    "issuer": "Robinhood",
+    "symbol": "KO"
+   },
+   {
     "chain": "501",
     "address": "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ",
     "issuer": "xStocks",
@@ -4086,6 +4092,12 @@
   "name": "Monster Beverage",
   "tokens": [
    {
+    "chain": "4663",
+    "address": "0x22D8e3B004288DA6Da60195A17031eba47d537E7",
+    "issuer": "Robinhood",
+    "symbol": "MNST"
+   },
+   {
     "chain": "501",
     "address": "XsyusqQvb8RDULsY9szwvUv2CxrDKa642w7kecZPdRM",
     "issuer": "xStocks",
@@ -4800,6 +4812,12 @@
   "name": "PepsiCo",
   "tokens": [
    {
+    "chain": "4663",
+    "address": "0x9B9C7ef9F0831DD4Af6dE6C525A04A792d577cC4",
+    "issuer": "Robinhood",
+    "symbol": "PEP"
+   },
+   {
     "chain": "501",
     "address": "Xsv99frTRUeornyvCfvhnDesQDWuvns1M852Pez91vF",
     "issuer": "xStocks",
@@ -5224,5 +5242,57 @@
    }
   ],
   "logo": "https://xstocks-metadata.backed.fi/logos/tokens/UNHx.png"
+ },
+ {
+  "ticker": "SBUX",
+  "name": "Starbucks",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x176CdE2a6ae48dC6aF7C3b6FFf52b3f15CDda6d2",
+    "issuer": "Robinhood",
+    "symbol": "SBUX"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/SBUXx.png"
+ },
+ {
+  "ticker": "DPZ",
+  "name": "Domino's Pizza",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x999129F011665F03516186BbF1a61476BC531323",
+    "issuer": "Robinhood",
+    "symbol": "DPZ"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/DPZx.png"
+ },
+ {
+  "ticker": "CMG",
+  "name": "Chipotle",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x677406e6d47a78Dd9416Cad79D93f8551282e5f6",
+    "issuer": "Robinhood",
+    "symbol": "CMG"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/CMGx.png"
+ },
+ {
+  "ticker": "DASH",
+  "name": "DoorDash",
+  "tokens": [
+   {
+    "chain": "4663",
+    "address": "0x9cEEd531991D5C04c69A2497056c4b3e984Bca4d",
+    "issuer": "Robinhood",
+    "symbol": "DASH"
+   }
+  ],
+  "logo": "https://xstocks-metadata.backed.fi/logos/tokens/DASHx.png"
  }
 ]

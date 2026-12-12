@@ -33,7 +33,7 @@ function NoticedFeed() {
 function AttributionBar({ e }: { e: Explanation }) {
   const parts = [
     { label: "Market beta", term: "beta" as const, value: e.market_component_pct ?? 0, color: "#8fb7ff" },
-    { label: e.sector ? `${e.sector.name} sector` : "Sector", term: "sector" as const, value: e.sector?.excess_pct ?? 0, color: "#c99cff" },
+    { label: e.sector ? `${e.sector.name} sector` : "Sector", term: "sector" as const, value: e.sector?.excess_pct ?? 0, color: "#ffa55c" },
     { label: "Coin-specific", term: "coin-specific" as const, value: e.coin_specific_pct ?? 0, color: "#e7c46a" },
   ];
   const scale = Math.max(1, ...parts.map((p) => Math.abs(p.value)), Math.abs(e.coin_change_pct));

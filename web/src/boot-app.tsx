@@ -15,6 +15,7 @@ import "./terminal.css";
 import "./portfolio.css";
 import "./styles/theme-mopao.css";
 import "./styles/mobile-polish.css";
+import "./styles/dark-terminal.css";
 
 const publicPage = /^\/(?:docs|welcome)(?:\/|$)/.test(window.location.pathname);
 const app = <CrashGuard><BrowserRouter><Suspense fallback={<div className="page-loading" role="status" aria-label="Loading page" />}><App /></Suspense></BrowserRouter></CrashGuard>;

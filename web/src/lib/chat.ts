@@ -34,6 +34,7 @@ export interface ChatMessage {
   error?: string;
   done?: boolean;
   /** A buy Mopao AI prepared; the card asks for the final tap. Only the server's fixed order reply sets it. */
+  perps?: { symbol: string; side: "long" | "short"; entry: [number, number]; stop: number; tp1: number; tp2: number; maxLeverage: number; interval?: string };
   buy?: { chain: string; token: string; usd: number; symbol: string; side?: "sell"; percent?: number; trigger?: { kind: "below" | "above"; price: number } };
 }
 
@@ -171,6 +172,9 @@ export function useChat(initialId?: string | null) {
                 break;
               case "buy":
                 patchLast((m) => ({ ...m, buy: { chain: String(e.chain), token: String(e.token), usd: Number(e.usd), symbol: String(e.symbol), ...(e.side === "sell" && Number(e.percent) > 0 && Number(e.percent) <= 100 ? { side: "sell" as const, percent: Number(e.percent) } : {}), ...(e.trigger && (e.trigger.kind === "below" || e.trigger.kind === "above") && Number(e.trigger.price) > 0 ? { trigger: { kind: e.trigger.kind as "below" | "above", price: Number(e.trigger.price) } } : {}) } }));
+                break;
+              case "perps":
+                if (Array.isArray(e.entry) && (e.side === "long" || e.side === "short") && typeof e.symbol === "string") patchLast((m) => ({ ...m, perps: { symbol: e.symbol, side: e.side, entry: [Number(e.entry[0]), Number(e.entry[1])], stop: Number(e.stop), tp1: Number(e.tp1), tp2: Number(e.tp2), interval: typeof e.interval === "string" ? e.interval : undefined, maxLeverage: Number(e.maxLeverage) } }));
                 break;
               case "done":
                 flushStream();

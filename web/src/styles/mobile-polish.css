@@ -8,7 +8,7 @@
      purple (Dark). Phones are read in daylight at arm's length, so these go to >= 4.5:1 (WCAG AA) while keeping the same hues.
      Desktop is untouched. */
   :root[data-theme="light"] { --mp-ink-3: #84634a; --mp-up: #117a3a; --mp-down: #bd302b; }
-  :root[data-theme="dark"] { --mp-ink-3: #a395bf; }
+  :root[data-theme="dark"] { --mp-ink-3: #b6ab9e; }
   :root[data-theme="light"] .home-panel > header a { color: #b04713; }
   :root[data-theme="light"] .trench-count { color: #a34a12; }
   :root[data-theme="light"] .terminal-workspace button[aria-selected="true"] { color: #b04713; }
@@ -32,7 +32,7 @@
   .trench-badge-launchpad.is-link::after { width: 32px; height: 32px; }
   .home-panel > header a::after { width: 100%; min-width: 48px; height: 40px; }
   /* DARK PHONES: one "active" language for every selected control, designed for Dark (not a copy of Light's grey).
-       lift  = lavender-tinted fill rgba(168,140,255,.16) + 1 px lavender edge, with white text
+       lift  = lavender-tinted fill rgba(255, 165, 92,.16) + 1 px lavender edge, with white text
        line  = the 2 px pink indicator under a tab; pink is otherwise kept for actions (Quick Buy, CTAs)
      The old active state stacked a neon glow, a 2 px inset "lip" (it curved along the bottom of rounded chips) and a pink fill, and each
      control kept its own variant, so chips, tabs and the bottom nav never matched. */
@@ -41,10 +41,10 @@
     .chart-metric-tools button, .trade-profile-tabs button, .execution-options button, .home-period-tabs button,
     .home-intel-tabs button
   ):is([aria-pressed="true"], [aria-selected="true"]) {
-    background: rgba(168, 140, 255, .16) !important;
+    background: rgba(255, 165, 92, .16) !important;
     color: var(--mp-ink) !important;
     box-shadow: none !important;
-    outline: 1px solid rgba(168, 140, 255, .38);
+    outline: 1px solid rgba(255, 165, 92, .38);
     outline-offset: -1px;
   }
   /* Underline tabs: no fill, white text, the single pink 2 px line stays. */
@@ -73,11 +73,11 @@
   /* DARK PHONES, calmer palette: near-black base, flat one-step-lighter cards, hairline borders, no purple art or glow.
      Pink is kept for the one primary action (Quick Buy / CTAs) and the active indicator (tab line, nav); icons and links go neutral. */
   :root[data-theme="dark"] {
-    --mp-bg: #0d0b14; --mp-bg-img: none;
-    --mp-surface: #15121f; --mp-surface-2: #1c1829; --mp-surface-3: #252036;
-    --mp-card: #181422; --mp-card-hover: #211c30;
-    --mp-line: #2a2438; --mp-line-2: #3b3453;
-    --mp-ink: #f6f2fb; --mp-ink-2: #c8c0d6; --mp-ink-3: #a59db8;
+    --mp-bg: #0e0c0a; --mp-bg-img: none;
+    --mp-surface: #161310; --mp-surface-2: #1e1a15; --mp-surface-3: #27221c;
+    --mp-card: #191511; --mp-card-hover: #231e19;
+    --mp-line: #2a241e; --mp-line-2: #3e352c;
+    --mp-ink: #faf7f3; --mp-ink-2: #dfcfb7; --mp-ink-3: #a59db8;
     --mp-shadow: none; --mp-shadow-hover: none;
   }
   :root[data-theme="dark"] body .mopao-app .home-panel { background: var(--mp-card) !important; border-color: var(--mp-line) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -87,7 +87,7 @@
   html:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"],
   html:root[data-theme="dark"] body :is(.phone-chain-grid, .markets-network-tabs) button[aria-pressed="true"],
   html:root[data-theme="dark"] body :is(.phone-chain-grid, .markets-network-tabs) button[aria-pressed="true"] * { color: var(--mp-ink) !important; }
-  html:root[data-theme="dark"] body .mopao-app .bridge-phone-switch button[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
+  html:root[data-theme="dark"] body .mopao-app .bridge-phone-switch button[aria-pressed="true"] { background: rgba(255, 165, 92, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(255, 165, 92, .38); outline-offset: -1px; }
   html:root[data-theme="dark"] body .mopao-app .bridge-phone-switch { background: var(--mp-surface) !important; box-shadow: none !important; }
   html:root[data-theme="dark"] body .mopao-app .bx-flip, html:root[data-theme="dark"] body .mopao-app .bx-pageicon { color: var(--mp-ink-2) !important; border-color: var(--mp-line-2) !important; }
   /* Nav: the active item had a rounded 2 px border that curved down its sides (looked like a bracket). Now: flat, equal items and one short straight pink line on the nav's top edge. */
@@ -124,7 +124,7 @@
     html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-audit .holder-metric { font-size: 8.5px !important; gap: 1px !important; }
     html:root[data-theme] body .mopao-app .trench-board .trench-token .trench-audit .holder-metric svg { width: 9px !important; height: 9px !important; }
   }
-  html:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; border-color: transparent !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
+  html:root[data-theme="dark"] body .mopao-app .home-workspace .home-heading :is(button, a)[aria-pressed="true"] { background: rgba(255, 165, 92, .16) !important; border-color: transparent !important; box-shadow: none !important; outline: 1px solid rgba(255, 165, 92, .38); outline-offset: -1px; }
   /* Header logo in Dark on phones: the same 3D lockup as Light (transparent file), instead of the CSS bao + text. */
   html:root[data-theme="dark"] body .mopao-logo-full-dark { display: block !important; height: 37px; width: 93px; max-width: none; margin-left: -8px; object-fit: contain; }
   html:root[data-theme="dark"] body .mopao-logo-compact { display: none !important; }
@@ -132,12 +132,12 @@
   html:root[data-theme="dark"] body .mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-compact { display: inline-flex !important; }
   /* Sign-in sheet in Dark: it still used the old purple gradient; same flat near-black surfaces as the rest. */
   html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog div { background-image: none !important; }
-  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog { --privy-color-background: #15121f; --privy-color-background-2: #1c1829; --privy-color-background-3: #252036; --privy-color-foreground: #f6f2fb; --privy-color-foreground-2: #c8c0d6; --privy-color-foreground-3: #a59db8; --privy-color-accent: #6b6482; --privy-color-accent-dark: #55506b; --privy-color-accent-light: #252036; background: #15121f !important; border-color: #2a2438 !important; box-shadow: none !important; }
-  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog h3 { color: #f6f2fb !important; }
-  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog p { color: #c8c0d6 !important; }
-  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button:not([aria-label="close modal"]) { background: #1c1829 !important; border-color: #3b3453 !important; color: #f6f2fb !important; }
-  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button:not([aria-label="close modal"]):hover { background: #252036 !important; border-color: #3b3453 !important; }
-  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button[aria-label="close modal"] { background: #252036 !important; color: #c8c0d6 !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog { --privy-color-background: #161310; --privy-color-background-2: #1e1a15; --privy-color-background-3: #27221c; --privy-color-foreground: #faf7f3; --privy-color-foreground-2: #dfcfb7; --privy-color-foreground-3: #a59db8; --privy-color-accent: #6b6482; --privy-color-accent-dark: #55506b; --privy-color-accent-light: #27221c; background: #161310 !important; border-color: #2a241e !important; box-shadow: none !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog h3 { color: #faf7f3 !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog p { color: #dfcfb7 !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button:not([aria-label="close modal"]) { background: #1e1a15 !important; border-color: #3e352c !important; color: #faf7f3 !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button:not([aria-label="close modal"]):hover { background: #27221c !important; border-color: #3e352c !important; }
+  html:root[data-theme="dark"] body:not(:has(.cr)) #privy-dialog button[aria-label="close modal"] { background: #27221c !important; color: #dfcfb7 !important; }
   /* Portfolio: three boxes felt heavy. The balance and the performance stats now read as ONE summary card (no duplicate empty state, stats as a compact row), then the asset list. */
   html:root[data-theme] body .mopao-app .vault-overview { gap: 0 !important; min-height: 0 !important; }
   html:root[data-theme] body .mopao-app .vault-balance-panel { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; border-bottom: 0 !important; padding-bottom: 16px !important; }
@@ -186,7 +186,7 @@
   html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button { width: 100% !important; height: auto !important; min-height: 40px !important; padding: 0 12px !important; border-radius: 12px !important; justify-content: flex-start !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
   html:root[data-theme] body .trade-phone-dialog .sound-volume { padding: 2px 2px 6px !important; box-sizing: border-box; }
   html:root[data-theme] body .trade-phone-dialog .sound-volume input { width: 100% !important; max-width: 100%; box-sizing: border-box; margin: 6px 0 0; }
-  html:root[data-theme="dark"] body .trade-phone-dialog .sound-grid button[aria-checked="true"], html:root[data-theme="dark"] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { background: rgba(168, 140, 255, .16) !important; border-color: rgba(168, 140, 255, .45) !important; color: var(--mp-ink) !important; box-shadow: none !important; }
+  html:root[data-theme="dark"] body .trade-phone-dialog .sound-grid button[aria-checked="true"], html:root[data-theme="dark"] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { background: rgba(255, 165, 92, .16) !important; border-color: rgba(255, 165, 92, .45) !important; color: var(--mp-ink) !important; box-shadow: none !important; }
   /* Trade sound sheet, two clear levels: EVENT cards (what happens) and SOUND tiles (which sound it plays). Events are bigger bordered cards with a coloured icon;
      sounds are lighter outline tiles with a check on the active one. Section labels say which comes first. */
   html:root[data-theme] body .trade-phone-dialog .sound-section { display: block; margin: 2px 0 -6px; font-size: 12px; font-weight: 600; color: var(--mp-ink-3); }
@@ -195,8 +195,8 @@
   html:root[data-theme] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { border-color: var(--mp-accent) !important; box-shadow: 0 0 0 1px var(--mp-accent) inset !important; }
   html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button { background: transparent !important; border: 1px solid var(--mp-line) !important; border-radius: 10px !important; min-height: 38px !important; font-weight: 500 !important; color: var(--mp-ink-2) !important; }
   html:root[data-theme] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { color: var(--mp-ink) !important; border-color: var(--mp-accent) !important; font-weight: 700 !important; position: relative; }
-  html:root[data-theme="dark"] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { background: rgba(168, 140, 255, .12) !important; border-color: rgba(168, 140, 255, .5) !important; }
-  html:root[data-theme="dark"] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { border-color: rgba(168, 140, 255, .55) !important; box-shadow: 0 0 0 1px rgba(168, 140, 255, .35) inset !important; background: rgba(168, 140, 255, .14) !important; }
+  html:root[data-theme="dark"] body .trade-phone-dialog .sound-settings .sound-grid button[aria-checked="true"] { background: rgba(255, 165, 92, .12) !important; border-color: rgba(255, 165, 92, .5) !important; }
+  html:root[data-theme="dark"] body .trade-phone-dialog .sound-slots button[aria-selected="true"] { border-color: rgba(255, 165, 92, .55) !important; box-shadow: 0 0 0 1px rgba(255, 165, 92, .35) inset !important; background: rgba(255, 165, 92, .14) !important; }
   /* Trade sheet (Spot and Trenches): it was always 72% of the screen, so the chart got squeezed and a scroll box appeared inside the sheet.
      Now the sheet is as tall as its content (same cap), the price-change strip (already in the header) is dropped, and the inner scroll is only a hidden fallback. */
   html:root[data-theme] body .mopao-app[data-route^="/trade/"] .terminal-workspace[data-phone-pane="order"] .terminal-body { grid-template-rows: minmax(0px, 1fr) fit-content(min(76%, 60dvh, 520px)) !important; }
@@ -209,7 +209,7 @@
   html:root[data-theme] body .token-security-v2 .token-info-toggle svg { transition: transform .15s; }
   html:root[data-theme] body .token-security-v2[data-collapsed="false"] .token-info-toggle svg { transform: rotate(180deg); }
   /* Language picker (About): the selected language was a pink block; same lavender active state as the chips. */
-  html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] { background: rgba(168, 140, 255, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(168, 140, 255, .38); outline-offset: -1px; }
+  html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] { background: rgba(255, 165, 92, .16) !important; color: var(--mp-ink) !important; box-shadow: none !important; outline: 1px solid rgba(255, 165, 92, .38); outline-offset: -1px; }
   html:root[data-theme="dark"] body .mopao-about-links .mopao-about-language-option[aria-pressed="true"] :is(span, svg) { color: var(--mp-ink) !important; }
   /* The page wrapper kept a pale 45% border from the old light-blue theme: that was the white hairline across the top of every screen. */
   html:root[data-theme="dark"] body .mopao-app .page-canvas { border-color: var(--mp-line) !important; }

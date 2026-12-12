@@ -11,6 +11,7 @@ import type { MopaoListing } from "../lib/api";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../lib/api";
 import { useMarketNotices } from "../lib/market-notifications";
+import { readMarkets } from "../lib/lighter";
 import { OrderNotificationInbox } from "./OrderNotificationInbox";
 import { MopaoSelect } from "./ui/MopaoSelect";
 
@@ -19,24 +20,23 @@ export function AlertsPanel({ open, onClose, listings = [], unseenListingAddress
   const [kind, setKind] = useState<AlertKind>("top_gainer");
   const [op, setOp] = useState<"above" | "below">("below");
   const [value, setValue] = useState("10");
-  const [scope,setScope]=useState<"global"|"robinhood"|"stock">("robinhood");
+  const [scope,setScope]=useState<"robinhood"|"perps">("robinhood");
   const [asset,setAsset]=useState("");
   const [formError,setFormError]=useState("");
   const {notices,unread,markRead}=useMarketNotices();
   useEffect(()=>{if(open&&unread)markRead();},[open,unread]);
-  const coins=useQuery({queryKey:["coins",200],queryFn:()=>api.coins(200),enabled:open&&kind==="price"&&scope==="global",staleTime:60000});
   const pools=useQuery({queryKey:["robinhood-pool-archive"],queryFn:api.robinhoodPoolArchive,enabled:open&&kind==="price"&&scope==="robinhood",staleTime:60000});
-  const stocks=useQuery({queryKey:["stock-preview"],queryFn:async()=>{const r=await fetch('/api/stock-preview');if(!r.ok)throw new Error('Stock unavailable');return r.json() as Promise<{stocks:Array<{symbol:string;name:string}>}>;},enabled:open&&kind==="price"&&scope==="stock",staleTime:15000});
-  const options=scope==="global"?(coins.data?.coins??[]).map(c=>({value:String(c.id),label:`${c.name} · ${c.symbol}`})):scope==="stock"?(stocks.data?.stocks??[]).map(c=>({value:c.symbol,label:`${c.name} · ${c.symbol}`})):(pools.data?.pools??[]).filter(p=>!p.baseToken.isTokenizedStock).map(p=>({value:p.address.toLowerCase(),label:`${p.baseToken.name??p.name} · ${p.baseToken.symbol??''}`}));
+  const perps=useQuery({queryKey:["perps-markets"],queryFn:readMarkets,enabled:open&&kind==="price"&&scope==="perps",staleTime:30000});
+  const options=scope==="perps"?(perps.data??[]).map(m=>({value:m.symbol,label:m.symbol})):(pools.data?.pools??[]).filter(p=>!p.baseToken.isTokenizedStock).map(p=>({value:p.address.toLowerCase(),label:`${p.baseToken.symbol??p.name} (${p.name})`}));
   const mover=kind==="top_gainer"||kind==="top_loser";
   const [perm, setPerm] = useState<boolean | null>(null);
 
   const submit = async () => {
     const v=Number(value);setFormError("");
-    if(!value.trim()||!Number.isFinite(v)||(kind==="fear_greed"?(v<0||v>100):v<=0)||(kind==="btc_dominance"&&v>100)){setFormError("Enter a valid target value.");return;}
+    if(!value.trim()||!Number.isFinite(v)||v<=0){setFormError("Enter a valid target value.");return;}
     if(kind==="price"&&!options.some(o=>o.value===asset)){setFormError("Choose an asset first.");return;}
-    const symbol=kind==="price"?(scope==="global"?coins.data?.coins.find(c=>String(c.id)===asset)?.symbol:scope==="stock"?asset:pools.data?.pools.find(p=>p.address.toLowerCase()===asset)?.baseToken.symbol??undefined):undefined;
-    add({kind,op:mover?kind==="top_gainer"?"above":"below":op,value:v,scope:mover?(scope==="stock"?"robinhood":scope):kind==="price"?scope:undefined,symbol,coinId:kind==="price"&&scope==="global"?Number(asset):undefined,assetKey:kind==="price"&&scope!=="global"?`${scope==="stock"?"stock":"pool"}:${asset}`:undefined,href:kind==="price"?(scope==="global"?`/coin/${asset}`:scope==="stock"?`/stock?asset=${asset}`:`/robinhood/pool/${asset}`):undefined});
+    const symbol=kind!=="price"?undefined:scope==="perps"?asset:pools.data?.pools.find(p=>p.address.toLowerCase()===asset)?.baseToken.symbol??undefined;
+    add({kind,op:mover?kind==="top_gainer"?"above":"below":op,value:v,scope:mover?"robinhood":scope,symbol,assetKey:kind!=="price"?undefined:scope==="perps"?`perps:${asset}`:`pool:${asset}`,href:kind!=="price"?undefined:scope==="perps"?`/perps?market=${encodeURIComponent(asset)}`:`/robinhood/pool/${asset}`});
     if(!mover)setValue("");
     setPerm(await ensureNotificationPermission());
   };
@@ -87,13 +87,13 @@ export function AlertsPanel({ open, onClose, listings = [], unseenListingAddress
             <div className="max-h-[48dvh] shrink-0 overflow-y-auto border-t border-line p-4">
               <div className="mb-3 text-[11px] uppercase tracking-wider text-ink-3">Add Notification</div>
               <div className="space-y-3">
-                <MopaoSelect inlineMenu label="Notification type" value={kind} onChange={next=>{setKind(next as AlertKind);setValue(next==="top_gainer"||next==="top_loser"?"10":"");setFormError("");}} options={[{value:"top_gainer",label:"Top Gainer"},{value:"top_loser",label:"Top Loser"},{value:"price",label:"Price Target"},{value:"fear_greed",label:"Fear & Greed"},{value:"btc_dominance",label:"BTC Dominance"}]}/>
-                {(mover||kind==="price")&&<MopaoSelect inlineMenu label="Market" value={mover&&scope==="stock"?"robinhood":scope} onChange={next=>{setScope(next as typeof scope);setAsset("");}} options={[{value:"robinhood",label:"Robinhood Chain"},{value:"global",label:"Global Market"},...(!mover?[{value:"stock",label:"Stock"}]:[])]}/>}
+                <MopaoSelect inlineMenu label="Notification type" value={kind} onChange={next=>{setKind(next as AlertKind);setValue(next==="top_gainer"||next==="top_loser"?"10":"");setFormError("");}} options={[{value:"top_gainer",label:"Top Gainer"},{value:"top_loser",label:"Top Loser"},{value:"price",label:"Price Target"}]}/>
+                {(mover||kind==="price")&&<MopaoSelect inlineMenu label="Market" value={mover?"robinhood":scope} onChange={next=>{setScope(next as typeof scope);setAsset("");}} options={[{value:"robinhood",label:"Robinhood Chain"},...(!mover?[{value:"perps",label:"Perps (crypto, stocks, gold)"}]:[])]}/>}
                 {kind==="price"&&<MopaoSelect inlineMenu searchable label="Asset" value={asset} onChange={setAsset} options={[{value:"",label:"Choose an asset"},...options]}/>}
-                <div className="flex items-center gap-2">{!mover&&<MopaoSelect inlineMenu compact label="Condition" value={op} onChange={next=>setOp(next as typeof op)} options={[{value:"above",label:"Above"},{value:"below",label:"Below"}]}/>}<label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-surface-2 px-3"><input aria-label={mover?"Minimum 24 hour change percentage":"Notification target"} value={value} onChange={e=>setValue(e.target.value)} inputMode="decimal" placeholder={mover?"Min. 24h change":"Target value"} className="min-h-10 w-full min-w-0 bg-transparent font-mono text-base sm:text-sm outline-none"/>{(mover||kind==="btc_dominance")&&<span className="text-xs text-ink-3">%</span>}</label><button type="button" onClick={()=>void submit()} className="flex min-h-10 shrink-0 items-center gap-1 rounded-full bg-up px-4 text-xs font-medium text-bg"><Plus size={13}/>Add</button></div>
+                <div className="flex items-center gap-2">{!mover&&<MopaoSelect inlineMenu compact label="Condition" value={op} onChange={next=>setOp(next as typeof op)} options={[{value:"above",label:"Above"},{value:"below",label:"Below"}]}/>}<label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-surface-2 px-3"><input aria-label={mover?"Minimum 24 hour change percentage":"Notification target"} value={value} onChange={e=>setValue(e.target.value)} inputMode="decimal" placeholder={mover?"Min. 24h change":"Target value"} className="min-h-10 w-full min-w-0 bg-transparent font-mono text-base sm:text-sm outline-none"/>{mover&&<span className="text-xs text-ink-3">%</span>}</label><button type="button" onClick={()=>void submit()} className="flex min-h-10 shrink-0 items-center gap-1 rounded-full bg-up px-4 text-xs font-medium text-bg"><Plus size={13}/>Add</button></div>
               </div>
               {mover&&<p className="mt-2 text-[10px] leading-relaxed text-ink-3">Leading 24h mover above your threshold. At most one update per hour; the same asset once every 6 hours.</p>}
-              {kind==="price"&&scope==="stock"&&<p className="mt-2 text-[10px] text-ink-3">Uses the Stock reference midpoint in USD.</p>}
+              {kind==="price"&&scope==="perps"&&<p className="mt-2 text-[10px] text-ink-3">Uses the Perps market price. Alerts work while Mopao is open.</p>}
               {formError&&<p role="alert" className="mt-2 text-xs text-down">{formError}</p>}
               {perm===false&&<p className="mt-2 text-[10px] text-ink-3">Browser notifications are unavailable. Updates still appear here.</p>}
             </div>

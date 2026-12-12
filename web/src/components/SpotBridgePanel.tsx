@@ -1,34 +1,32 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowDownUp, ArrowLeftRight, Check, ChevronDown, ExternalLink, History, Layers, Repeat2, Wallet } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownUp, ArrowLeftRight, ExternalLink, History, Repeat2, Wallet } from 'lucide-react';
 import './spot-bridge.css';
 import { useMopaoWallet } from '../lib/mopao-wallet';
+import { robinhoodChain } from '../lib/wallet';
 import { portfolioPublicClient, useNativePortfolioBalance } from '../lib/portfolio-chain';
 import { usePortfolioSnapshot } from '../lib/portfolio-data';
 import { playTradeSound } from '../lib/trade-feedback';
 import { assertSolanaSimulates, friendlySolanaError } from '../lib/solana-preflight';
 import { formatUnits, parseUnits, type Address, type Hex } from 'viem';
 import { estimateL1Fee } from 'viem/op-stack';
+import { FEATURED, MOPAO, NETWORKS, USDG, isNative, nativeToken, network, tokenKey, useTokenBalance, type BridgeToken } from '../lib/bridge-tokens';
+import { TokenLogo, TokenPicker, searchTokens } from './BridgeTokenPicker';
+import type { PortfolioAsset } from '../lib/portfolio-data';
 
-const networks = [
-  { id: "501", name: "Solana", asset: "SOL" },
-  { id: "56", name: "BNB Chain", asset: "BNB" },
-  { id: "1", name: "Ethereum", asset: "ETH" },
-  { id: "8453", name: "Base", asset: "ETH" },
-  { id: "4663", name: "Robinhood", asset: "ETH" },
-  { id: "99901", name: "Elysium", asset: "HYPE" },
-] as const;
-const netName = (id: string) => networks.find(n => n.id === id)?.name ?? id;
-const netAsset = (id: string) => networks.find(n => n.id === id)?.asset ?? '';
-const decimalsOf = (id: string) => id === '501' ? 9 : 18;
-const logo = (id: string) => id === '501' ? '/networks/solana.png' : id === '56' ? '/networks/bsc.svg' : id === '1' ? '/networks/ethereum.png' : id === '8453' ? '/networks/base.png' : id === '99901' ? '/networks/elysium.png' : '/networks/robinhood.png';
+/** What was swapped, as kept in history. Older entries only stored a network id, e.g. "4663-usdg". */
+const sideToken = (id: string, saved?: BridgeToken) => saved ?? (id === '4663-usdg' ? USDG : nativeToken(id));
 
 type BridgeStatus = { active: boolean; relayConfigured: boolean; feeBps: number; feePercent: number; evmFeeRecipientConfigured: boolean; quoteReady: boolean };
 type Money = { amount: string | null; formatted: string | null; usd: string | null; symbol: string | null } | null;
 type EvmTx = { vm: 'evm'; chainId: number; to: string; data: string; value: string };
 type SvmTx = { vm: 'svm'; instructions: { programId: string; data: string; keys: { pubkey: string; isSigner: boolean; isWritable: boolean }[] }[]; addressLookupTableAddresses: string[] };
-type Quote = { requestId: string; txs: (EvmTx | SvmTx)[]; out: Money; fees: { gas: Money; relayer: Money; app: Money }; timeEstimate: number | null; expiresAt: number };
-type HistoryItem = { id: string; owner: string; from: string; to: string; amountIn: string; out: string | null; status: string; time: number; inTx?: string; outTx?: string };
+type Quote = { requestId: string; txs: (EvmTx | SvmTx)[]; out: Money; fees: { gas: Money; relayer: Money; app: Money }; timeEstimate: number | null; expiresAt: number; in: Money; minOut: string | null };
+type HistoryItem = { id: string; owner: string; from: string; to: string; sell?: BridgeToken; buy?: BridgeToken; amountIn: string; out: string | null; status: string; time: number; inTx?: string; outTx?: string };
+
+/** Stand-in wallets so prices show before sign-in. Nothing is ever signed or sent with them. */
+const PREVIEW_EVM = '0x000000000000000000000000000000000000dEaD';
+const PREVIEW_SOL = '9WzDXwBbmkg8ZTbNMqUxvqRAyrZzDsGYdLVL9zWYtAWM';
 
 const HISTORY_KEY = 'mopao.bridge-history.v1';
 function readHistory(): HistoryItem[] { try { const v = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
@@ -88,8 +86,10 @@ async function sourceFeeReserve(quote: Quote, owner: string): Promise<bigint> {
 export function SpotBridgePanel() {
   const [phoneView, setPhoneView] = useState<"transfer" | "history">("transfer");
   const wallet = useMopaoWallet();
-  const [from, setFrom] = useState("501");
-  const [to, setTo] = useState("56");
+  const wantsUsdg = new URLSearchParams(window.location.search).get('to') === 'usdg';
+  const [sell, setSell] = useState<BridgeToken>(() => nativeToken(wantsUsdg ? '4663' : '501'));
+  const [buy, setBuy] = useState<BridgeToken>(() => wantsUsdg ? USDG : MOPAO);
+  const from = sell.chain, to = buy.chain;
   const [amount, setAmount] = useState("");
   const [usingMax, setUsingMax] = useState(false);
   const setManualAmount = (next: string) => { setUsingMax(false); setAmount(next); };
@@ -102,15 +102,21 @@ export function SpotBridgePanel() {
   const [error, setError] = useState('');
   const [history, setHistory] = useState<HistoryItem[]>(readHistory);
   const [showAll, setShowAll] = useState(false);
-  const sourceAsset = netAsset(from);
+  const sourceAsset = sell.symbol;
+  const native = isNative(sell);
+  const different = tokenKey(sell) !== tokenKey(buy);
   const address = from === '501' ? wallet.solAddress : wallet.evmAddress;
   const recipient = to === '501' ? wallet.solAddress : wallet.evmAddress;
-  const balance = useNativePortfolioBalance(from, address);
+  const guest = !wallet.solAddress && !wallet.evmAddress;
+  const quoteUser = guest ? (from === '501' ? PREVIEW_SOL : PREVIEW_EVM) : address;
+  const quoteRecipient = guest ? (to === '501' ? PREVIEW_SOL : PREVIEW_EVM) : recipient;
+  const balance = useTokenBalance(sell, address);
+  // Selling a token still costs gas in the network's own coin.
+  const gasBalance = useNativePortfolioBalance(from, address);
   const snapshot = usePortfolioSnapshot(from, address);
-  const price = snapshot.data?.assets?.find(a => a.native)?.price;
-  const decimals = decimalsOf(from);
+  const price = native ? snapshot.data?.assets?.find(a => a.native)?.price : undefined;
+  const decimals = sell.decimals;
   const balanceLabel = balance.data === undefined ? '—' : Number(formatUnits(BigInt(balance.data), decimals)).toLocaleString('en-US', { maximumFractionDigits: 6 });
-  const dollar = Number(amount) <= 0 ? '' : price != null && Number(price) > 0 ? '≈ ' + usd(Number(amount || 0) * Number(price)).replace('< ', '') : 'USD estimate unavailable';
   const percent = (value: number) => { if (balance.data !== undefined) setManualAmount(formatUnits(BigInt(balance.data) * BigInt(value) / 100n, decimals)); };
   const status = useQuery<BridgeStatus>({ queryKey: ["bridge-status"], queryFn: async () => {
     const response = await fetch("/api/bridge/status");
@@ -124,14 +130,16 @@ export function SpotBridgePanel() {
   const insufficient = amountRaw !== null && balance.data !== undefined && amountRaw > BigInt(balance.data);
 
   async function fetchQuote(signal?: AbortSignal, raw = amountRaw): Promise<Quote> {
-    const r = await fetch('/api/bridge/quote', { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to, amount: raw!.toString(), user: address, recipient }) });
+    const r = await fetch('/api/bridge/quote', { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to, fromToken: sell.address, toToken: buy.address, amount: raw!.toString(), user: quoteUser, recipient: quoteRecipient }) });
     const body = await r.json();
     if (!r.ok) throw new Error(body.error || 'Quote unavailable');
     return body as Quote;
   }
 
   async function setMax() {
-    if (!address || !recipient || !balance.data || !ready || from === to || busy) return;
+    if (!address || !recipient || !balance.data || !ready || !different || busy) return;
+    // A token pays its gas in the network's coin, so all of it can be sold.
+    if (!native) { setError(''); setAmount(formatUnits(BigInt(balance.data), decimals)); setUsingMax(true); return; }
     setBusy('Estimating network fee…');
     setError('');
     try {
@@ -158,12 +166,12 @@ export function SpotBridgePanel() {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     setQuote(null); setQuoteError('');
-    if (!ready || !address || !recipient || amountRaw === null || from === to || insufficient || busy) return;
+    if (!ready || !quoteUser || !quoteRecipient || amountRaw === null || !different || insufficient || busy) return;
     const ctrl = new AbortController();
     const timer = setTimeout(() => { setQuoting(true); fetchQuote(ctrl.signal).then(q => { quotedAt.current = Date.now(); setQuote(q); }).catch(e => { if (!ctrl.signal.aborted) setQuoteError(e instanceof Error ? e.message : 'Quote unavailable'); }).finally(() => { if (!ctrl.signal.aborted) setQuoting(false); }); }, 500);
     const refresh = setTimeout(() => setTick(t => t + 1), 8_000);
     return () => { ctrl.abort(); clearTimeout(timer); clearTimeout(refresh); setQuoting(false); };
-  }, [from, to, amount, address, recipient, ready, insufficient, tick]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tokenKey(sell), tokenKey(buy), amount, quoteUser, quoteRecipient, ready, insufficient, tick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // One-time re-check of transfers the earlier status mapping wrongly marked "failed".
   useEffect(() => {
@@ -210,7 +218,10 @@ export function SpotBridgePanel() {
     try {
       // The shown quote always matches the inputs (cleared on any change); re-quote only if it is getting old.
       const fresh = shown && age < 12_000 ? shown : await fetchQuote();
-      if (usingMax || fresh.txs.some(tx => tx.vm === 'evm')) {
+      if (!native) {
+        const gas = await gasBalance.refetch();
+        if (!gas.data || BigInt(gas.data) === 0n) throw new Error(`You need a little ${network(from).coin} on ${network(from).name} for the network fee.`);
+      } else if (usingMax || fresh.txs.some(tx => tx.vm === 'evm')) {
         const [latest, reserve] = await Promise.all([balance.refetch(), sourceFeeReserve(fresh, address)]);
         if (!latest.isSuccess || latest.data === undefined) throw new Error('Could not refresh the source balance.');
         const evmValue = fresh.txs.reduce((sum, tx) => tx.vm === 'evm' ? sum + BigInt(tx.value) : sum, 0n);
@@ -218,57 +229,76 @@ export function SpotBridgePanel() {
         if (transferValue + reserve > BigInt(latest.data)) throw new Error('Keep a little ' + sourceAsset + ' for the network fee. Tap Max.');
       }
       let inTx: string | undefined;
-      for (const tx of fresh.txs) {
-        setBusy('Sending…');
+      for (const [index, tx] of fresh.txs.entries()) {
+        const approving = index < fresh.txs.length - 1;
+        setBusy(approving ? `Approving ${sourceAsset}…` : 'Swapping…');
         inTx = tx.vm === 'evm'
           ? await wallet.sendEvm({ to: tx.to as `0x${string}`, data: tx.data as `0x${string}`, value: BigInt(tx.value), chainId: tx.chainId }, true)
           : await sendSolana(tx, address, wallet.signSol);
+        // The next transaction needs this one on chain first.
+        if (approving && tx.vm === 'evm') {
+          const receipt = await portfolioPublicClient(String(tx.chainId))!.waitForTransactionReceipt({ hash: inTx as Hex, timeout: 90_000 });
+          if (receipt.status !== 'success') throw new Error('The approval failed on chain.');
+        }
       }
-      const item: HistoryItem = { id: fresh.requestId, owner: address, from, to, amountIn: amount, out: fresh.out?.formatted ?? null, status: 'pending', time: Date.now(), inTx };
+      const item: HistoryItem = { id: fresh.requestId, owner: address, from, to, sell, buy, amountIn: amount, out: fresh.out?.formatted ?? null, status: 'pending', time: Date.now(), inTx };
       setHistory(prev => { const list = [item, ...prev.filter(h => h.id !== item.id)]; writeHistory(list); return list; });
       setManualAmount(''); setQuote(null);
     } catch (e) {
-      const message = e instanceof Error ? friendlySolanaError(e) : 'Bridge was not submitted';
+      const message = e instanceof Error ? friendlySolanaError(e) : 'Swap was not submitted';
       setError(/reject|denied|cancel/i.test(message) ? 'Transaction cancelled.'
-        : /revert|insufficient funds|exceeds the balance/i.test(message) ? 'The network rejected this transfer. Keep more ' + sourceAsset + ' for the fee (tap Max) and try again.'
+        : /revert|insufficient funds|exceeds the balance/i.test(message) ? 'The network rejected this swap. Keep more ' + network(from).coin + ' for the fee and try again.'
         : message.split(/ Request Arguments:| Details:/)[0]);
+      void balance.refetch();
     } finally { setBusy(''); }
   }
 
-  const pick = (side: 'from' | 'to', id: string) => { if (side === 'from') { setFrom(id); setManualAmount(''); } else setTo(id); };
+  // Picking the token already on the other side swaps the two.
+  const pickSell = (token: BridgeToken) => { if (tokenKey(token) === tokenKey(buy)) setBuy(sell); setSell(token); setManualAmount(''); };
+  const pickBuy = (token: BridgeToken) => { if (tokenKey(token) === tokenKey(sell)) { setSell(buy); setManualAmount(''); } setBuy(token); };
   const signedIn = Boolean(wallet.solAddress || wallet.evmAddress);
   const noBalance = balance.data === undefined || BigInt(balance.data) === 0n;
   const networkFeeUsd = quote ? Number(quote.fees.gas?.usd ?? 0) + Number(quote.fees.relayer?.usd ?? 0) : null;
-  const cta = !signedIn ? 'Sign in to bridge' : busy ? busy : status.isLoading ? 'Checking availability…' : !ready ? 'Bridge temporarily unavailable' : from === to ? 'Choose different networks' : amountRaw === null ? 'Enter an amount' : insufficient ? `Insufficient ${sourceAsset}` : quoting && !quote ? 'Getting quote…' : quoteError ? 'Quote unavailable' : quote ? `Bridge ${sourceAsset} to ${netName(to)}` : 'Getting quote…';
+  const dollar = Number(amount) <= 0 ? '' : price != null && Number(price) > 0 ? '≈ ' + usd(Number(amount) * Number(price)).replace('< ', '') : quote?.in?.usd ? '≈ ' + usd(Number(quote.in.usd)) : '';
+  // How much value is lost between what goes in and what comes out, fees included.
+  const inUsd = Number(quote?.in?.usd ?? 0), outUsd = Number(quote?.out?.usd ?? 0);
+  const impact = inUsd > 0 && outUsd > 0 ? Math.max(0, (1 - outUsd / inUsd) * 100) : null;
+  const minReceived = quote?.minOut ? Number(formatUnits(BigInt(quote.minOut), buy.decimals)) : null;
+  const action = from === to ? 'Swap' : sell.symbol === buy.symbol ? 'Bridge' : 'Swap';
+  const cta = !signedIn ? 'Sign in to swap' : busy ? busy : status.isLoading ? 'Checking availability…' : !ready ? 'Swap temporarily unavailable' : !different ? 'Choose two different tokens' : amountRaw === null ? 'Enter an amount' : insufficient ? `Insufficient ${sourceAsset}` : quoting && !quote ? 'Getting quote…' : quoteError ? 'Quote unavailable' : quote ? `${action} ${sell.symbol} to ${buy.symbol}` : 'Getting quote…';
   const canBridge = signedIn && !busy && Boolean(quote) && !insufficient;
   const mine = history.filter(h => h.owner === wallet.solAddress || h.owner === wallet.evmAddress);
 
   return <div className="bx-page" data-phone-view={phoneView}>
   <header className="bx-pagehead">
     <span className="bx-pageicon" aria-hidden="true"><ArrowLeftRight size={26} /></span>
-    <div><h1>Bridge</h1><p>Move native assets between networks in your Mopao wallet.</p></div>
-    <span className="bx-badge"><Layers size={16} aria-hidden="true" />Multichain Bridge</span>
+    <div><h1>Multichain Swap</h1><p>Swap any token, on the same network or across networks.</p></div>
+    <span className="bx-badge bx-networks">{NETWORKS.map(n => <img key={n.id} src={n.logo} alt={n.name} title={n.name} />)}<b>{NETWORKS.length} networks</b></span>
   </header>
   <div className="bridge-phone-switch" role="group" aria-label="Bridge view"><button type="button" aria-pressed={phoneView==="transfer"} onClick={()=>setPhoneView("transfer")}>Transfer</button><button type="button" aria-pressed={phoneView==="history"} onClick={()=>setPhoneView("history")}>History</button></div>
   <div className="bx-layout"><section className="bx" aria-label="Bridge assets">
-    <header className="bx-cardhead"><Repeat2 size={18} aria-hidden="true" /><h2>Cross-chain Bridge</h2></header>
+    <header className="bx-cardhead"><Repeat2 size={18} aria-hidden="true" /><h2>Swap</h2></header>
     <div className="bx-stack">
       <div className="bx-box">
         <div className="bx-row bx-top"><span>You send</span><span>Balance: <b>{balanceLabel} {sourceAsset}</b></span></div>
-        <div className="bx-row"><input className="bx-amount" inputMode="decimal" placeholder="0.00" aria-label="Amount to send" disabled={Boolean(busy)} value={amount} onChange={e => { if (/^\d*\.?\d*$/.test(e.target.value)) setManualAmount(e.target.value); }} /><NetworkPicker disabled={Boolean(busy)} label="Source network" value={from} wallet={{ sol: wallet.solAddress, evm: wallet.evmAddress }} onPick={id => { if (id === to) setTo(from); pick('from', id); }} /></div>
+        <div className="bx-row"><input className="bx-amount" inputMode="decimal" placeholder="0.00" aria-label="Amount to send" disabled={Boolean(busy)} value={amount} onChange={e => { if (/^\d*\.?\d*$/.test(e.target.value)) setManualAmount(e.target.value); }} /><TokenPicker disabled={Boolean(busy)} label="Token to send" value={sell} onPick={pickSell} /></div>
         <div className="bx-row bx-bottom"><span>{dollar}</span><div className="bx-pct">{[25, 50, 75].map(p => <button key={p} disabled={noBalance || Boolean(busy)} onClick={() => percent(p)}>{p}%</button>)}<button type="button" disabled={noBalance || !ready || !recipient || Boolean(busy)} aria-pressed={usingMax} onClick={() => void setMax()}>Max</button></div></div>
       </div>
-      <button className="bx-flip" aria-label="Reverse networks" disabled={Boolean(busy)} onClick={() => { setFrom(to); setTo(from); setManualAmount(''); }}><ArrowDownUp size={16} /></button>
+      <button className="bx-flip" aria-label="Reverse tokens" disabled={Boolean(busy)} onClick={() => { setSell(buy); setBuy(sell); setManualAmount(''); }}><ArrowDownUp size={16} /></button>
       <div className="bx-box">
         <div className="bx-row bx-top"><span>You receive</span></div>
-        <div className="bx-row"><span className={'bx-amount' + (quote ? '' : ' is-out')}>{quote ? trim(quote.out?.formatted) : quoting ? '…' : '—'}</span><NetworkPicker disabled={Boolean(busy)} label="Destination network" value={to} wallet={{ sol: wallet.solAddress, evm: wallet.evmAddress }} onPick={id => { if (id === from) setFrom(to); pick('to', id); }} /></div>
+        <div className="bx-row"><span className={'bx-amount' + (quote ? '' : ' is-out')}>{quote ? trim(quote.out?.formatted) : quoting ? '…' : '—'}</span><TokenPicker disabled={Boolean(busy)} label="Token to receive" value={buy} onPick={pickBuy} /></div>
         <div className="bx-row bx-bottom"><span>{quote?.out?.usd ? '≈ ' + usd(Number(quote.out.usd)) : quoteError ? <span className="bx-error">{quoteError}</span> : ''}</span></div>
       </div>
     </div>
-    <dl className="bx-route">
+    {quote && <dl className="bx-details">
+      {Number(quote.out?.formatted) > 0 && <div><dt>Rate</dt><dd>1 {sell.symbol} ≈ {trim(String(Number(quote.out!.formatted) / Number(amount)))} {buy.symbol}</dd></div>}
+      {minReceived !== null && <div><dt>Minimum received</dt><dd>{trim(String(minReceived))} {buy.symbol}</dd></div>}
       <div><dt>Network fee</dt><dd>{networkFeeUsd === null ? '—' : usd(networkFeeUsd)}</dd></div>
-      <div><dt>Est. time</dt><dd>{quote?.timeEstimate == null ? '—' : quote.timeEstimate < 60 ? `~${Math.max(1, quote.timeEstimate)}s` : `~${Math.round(quote.timeEstimate / 60)} min`}</dd></div>
-    </dl>
+      <div><dt>Arrives in</dt><dd>{quote.timeEstimate == null ? '—' : quote.timeEstimate < 60 ? `~${Math.max(1, quote.timeEstimate)}s` : `~${Math.round(quote.timeEstimate / 60)} min`}</dd></div>
+    </dl>}
+    {!buy.verified && <p className="bx-warn">{buy.symbol} is not a verified token. Check the contract address before you swap.</p>}
+    {impact !== null && impact >= 5 && <p className="bx-warn" role="alert">You lose about {impact.toFixed(1)}% on this swap (price impact and fees). Try a smaller amount.</p>}
     {error && <p className="bx-error bx-error-block" role="alert">{error}</p>}
     <button type="button" className="bx-cta" disabled={signedIn ? !canBridge : !wallet.configured || !wallet.ready} onClick={() => signedIn ? void execute() : void wallet.login()}>{cta}</button>
   </section>
@@ -276,61 +306,40 @@ export function SpotBridgePanel() {
     <section className="bx-card" aria-label="Your balances">
       <header><Wallet size={17} aria-hidden="true" /><h3>Your Balances</h3><small>Select to send from</small></header>
       {!signedIn ? <p className="bx-empty">Sign in to see your balances.</p> :
-        <ul className="bx-balances">{networks.map(n => <BalanceRow key={n.id} id={n.id} name={n.name} asset={n.asset} address={n.id === '501' ? wallet.solAddress : wallet.evmAddress} active={from === n.id} onPick={() => { if (n.id === to) setTo(from); pick('from', n.id); }} />)}</ul>}
+        <ul className="bx-balances">{NETWORKS.map(n => <ChainHoldings key={n.id} id={n.id} address={n.id === '501' ? wallet.solAddress : wallet.evmAddress} sell={sell} onPick={pickSell} />)}</ul>}
     </section>
     <section className="bx-card" aria-label="Bridge history">
-      <header><History size={17} aria-hidden="true" /><h3>Bridge History</h3>{mine.length > 3 && <button type="button" className="bx-viewall" onClick={() => setShowAll(v => !v)}>{showAll ? 'Show less' : 'View all'}</button>}</header>
-      {!mine.length ? <p className="bx-empty">No bridges yet. Completed transfers will appear here.</p> :
-        <ul className="bx-history">{mine.slice(0, showAll ? 25 : 3).map(h => <li key={h.id}>
-          <span className="bx-hist-route"><img src={logo(h.from)} alt="" /><img src={logo(h.to)} alt="" /></span>
-          <span className="bx-hist-main"><b>{trim(h.amountIn)} {netAsset(h.from)} → {h.out ? trim(h.out) + ' ' : ''}{netAsset(h.to)}</b><small>{netName(h.from)} → {netName(h.to)} · {new Date(h.time).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></span>
-          <a className={'bx-hist-status is-' + (h.status === 'success' ? 'ok' : h.status === 'refund' || h.status === 'failed' ? 'bad' : 'wait')} href={`https://relay.link/transaction/${h.id}`} target="_blank" rel="noreferrer" title="View transfer">{h.status === 'success' ? 'Done' : h.status === 'refund' ? 'Refunded' : h.status === 'failed' ? 'Failed' : 'Pending'} <ExternalLink size={10} /></a>
-        </li>)}</ul>}
+      <header><History size={17} aria-hidden="true" /><h3>Swap History</h3>{mine.length > 3 && <button type="button" className="bx-viewall" onClick={() => setShowAll(v => !v)}>{showAll ? 'Show less' : 'View all'}</button>}</header>
+      {!mine.length ? <p className="bx-empty">No swaps yet. Your transfers will appear here.</p> :
+        <ul className="bx-history">{mine.slice(0, showAll ? 25 : 3).map(h => { const a = sideToken(h.from, h.sell), b = sideToken(h.to, h.buy); return <li key={h.id}>
+          <span className="bx-hist-route"><TokenLogo token={a} badge={false} /><TokenLogo token={b} badge={false} /></span>
+          <span className="bx-hist-main"><b>{trim(h.amountIn)} {a.symbol} → {h.out ? trim(h.out) + ' ' : ''}{b.symbol}</b><small>{network(a.chain).name} → {network(b.chain).name}, {new Date(h.time).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></span>
+          <a className={'bx-hist-status is-' + (h.status === 'success' ? 'ok' : h.status === 'refund' || h.status === 'failed' ? 'bad' : 'wait')} href={h.id === h.inTx ? `${robinhoodChain.blockExplorers?.default.url}/tx/${h.id}` : `https://relay.link/transaction/${h.id}`} target="_blank" rel="noreferrer" title="View transfer">{h.status === 'success' ? 'Done' : h.status === 'refund' ? 'Refunded' : h.status === 'failed' ? 'Failed' : 'Pending'} <ExternalLink size={10} /></a>
+        </li>; })}</ul>}
     </section>
   </aside></div></div>;
 }
 
-function BalanceRow({ id, name, asset, address, active, onPick }: { id: string; name: string; asset: string; address?: string; active: boolean; onPick: () => void }) {
-  const balance = useNativePortfolioBalance(id, address);
+
+/** One chain's holdings worth showing: coins and tokens with a balance, dust hidden. Click to sell one. */
+function ChainHoldings({ id, address, sell, onPick }: { id: string; address?: string; sell: BridgeToken; onPick: (token: BridgeToken) => void }) {
   const snapshot = usePortfolioSnapshot(id, address);
-  const price = snapshot.data?.assets?.find(a => a.native)?.price;
-  const amount = balance.data === undefined ? null : Number(formatUnits(BigInt(balance.data), decimalsOf(id)));
-  const value = amount !== null && price != null && Number(price) > 0 ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount * Number(price)) : null;
-  return <li><button type="button" aria-pressed={active} onClick={onPick}><img src={logo(id)} alt="" /><span className="bx-bal-name"><b>{name}</b><small>{asset}</small></span><span className="bx-bal-val">{balance.isLoading ? <b>…</b> : amount === null ? <b>—</b> : <><b>{amount.toLocaleString('en-US', { maximumFractionDigits: 6 })} {asset}</b>{value && <small>{value}</small>}</>}</span></button></li>;
-}
-
-function NetworkPicker({ label, value, wallet, onPick, disabled }: { disabled?: boolean; label: string; value: string; wallet: { sol?: string; evm?: string }; onPick: (id: string) => void }) {
-  const [open, setOpen] = useState(false);
-  const [focus, setFocus] = useState(0);
-  const box = useRef<HTMLDivElement>(null);
-  const current = networks.find(n => n.id === value) ?? networks[0];
-  useEffect(() => { if (!open) return; const out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }; document.addEventListener('pointerdown', out); return () => document.removeEventListener('pointerdown', out); }, [open]);
-  useEffect(() => { if (open) { const i = networks.findIndex(n => n.id === value); setFocus(i < 0 ? 0 : i); } }, [open, value]);
-  useEffect(() => { if (open) box.current?.querySelectorAll<HTMLButtonElement>('.bx-menu button')[focus]?.focus(); }, [open, focus]);
-  const choose = (id: string) => { onPick(id); setOpen(false); box.current?.querySelector<HTMLButtonElement>('.bx-chip')?.focus(); };
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') { setOpen(false); box.current?.querySelector<HTMLButtonElement>('.bx-chip')?.focus(); }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); open ? setFocus(f => (f + 1) % networks.length) : setOpen(true); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); open ? setFocus(f => (f - 1 + networks.length) % networks.length) : setOpen(true); }
-  };
-  return <div className="bx-picker" ref={box} onKeyDown={onKey}>
-    <button type="button" className="bx-chip" disabled={disabled} aria-label={label + ': ' + current.name} aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(o => !o)}>
-      <img src={logo(current.id)} alt="" /><span><b>{current.asset}</b><small>{current.name}</small></span><ChevronDown size={14} aria-hidden="true" />
-    </button>
-    {open && <div className="bx-menu" role="listbox" aria-label={label}>
-      <div className="bx-menu-head">Select network</div>
-      {networks.map(n => <button type="button" role="option" disabled={disabled} aria-selected={n.id === value} key={n.id} onClick={() => choose(n.id)}>
-        <img src={logo(n.id)} alt="" /><span className="bx-menu-name"><b>{n.name}</b><small>{n.asset}</small></span>
-        <MenuBalance id={n.id} asset={n.asset} address={n.id === '501' ? wallet.sol : wallet.evm} />
-        {n.id === value ? <Check size={14} className="bx-menu-check" aria-hidden="true" /> : <i className="bx-menu-check" />}
-      </button>)}
-    </div>}
-  </div>;
-}
-
-function MenuBalance({ id, asset, address }: { id: string; asset: string; address?: string }) {
-  const balance = useNativePortfolioBalance(id, address);
-  if (!address || balance.data === undefined) return <span className="bx-menu-bal" />;
-  const n = Number(formatUnits(BigInt(balance.data), decimalsOf(id)));
-  return <span className={'bx-menu-bal' + (n === 0 ? ' is-zero' : '')}>{n.toLocaleString('en-US', { maximumFractionDigits: 6 })} {asset}</span>;
+  const [note, setNote] = useState('');
+  // Airdropped junk often carries a fake price, so only coins and verified tokens are listed. Others stay reachable by search.
+  const verified = useQuery({ queryKey: ['bridge-tokens', id, ''], staleTime: 60_000, retry: 1, queryFn: ({ signal }) => searchTokens(id, '', signal) });
+  const safe = new Set([...(FEATURED[id] ?? []), ...(verified.data ?? []).filter(t => t.verified)].map(t => t.address.toLowerCase()));
+  const rows = (snapshot.data?.assets ?? []).filter(a => !a.risk && Number(a.balance) > 0 && (a.value == null ? a.native : a.value >= 0.01) && (a.native || safe.has(a.address.toLowerCase()))).sort((a, b) => (b.value ?? 0) - (a.value ?? 0)).slice(0, 4);
+  async function pick(asset: PortfolioAsset) {
+    setNote('');
+    if (asset.native) return onPick(nativeToken(id));
+    const hit = (await searchTokens(id, asset.address).catch(() => [])).find(t => t.address.toLowerCase() === asset.address.toLowerCase());
+    if (hit) onPick(hit); else setNote(`${asset.symbol} cannot be swapped here yet.`);
+  }
+  return <>{rows.map(a => {
+    const active = sell.chain === id && (a.native ? isNative(sell) : sell.address.toLowerCase() === a.address.toLowerCase());
+    return <li key={a.address + a.symbol}><button type="button" aria-pressed={active} onClick={() => pick(a)}>
+      <img src={a.native ? network(id).logo : network(id).logo} alt="" /><span className="bx-bal-name"><b>{a.symbol}</b><small>{network(id).name}</small></span>
+      <span className="bx-bal-val"><b>{Number(a.balance).toLocaleString('en-US', { maximumFractionDigits: Number(a.balance) < 1 ? 6 : 4 })}</b>{a.value != null && <small>{usd(a.value)}</small>}</span>
+    </button></li>;
+  })}{note && <li className="bx-empty">{note}</li>}</>;
 }

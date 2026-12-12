@@ -44,11 +44,24 @@ function toBars(rows: string[][] | undefined, length: number) {
 const covered = (bars: Bar[]) => (bars.length > 1 ? bars[bars.length - 1].time - bars[0].time : 0);
 
 /** Candles of the chosen market, or of the next one when its history is too thin. Every market follows the same share. */
-export function useStockCandles(sources: Source[], bar: string, length: number) {
+export function useStockCandles(sources: Source[], bar: string, length: number, share?: { ticker: string; bar: string }) {
+  // The share's own price history comes first. The token's pool is only a backup, because new listings trade too little to draw a chart.
+  const stock = useQuery({
+    queryKey: ['stock-candles', share?.ticker, share?.bar],
+    queryFn: async ({ signal }) => {
+      const response = await fetch(`/api/markets/stock-candles?ticker=${encodeURIComponent(share!.ticker)}&bar=${share!.bar}`, { signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]) });
+      if (!response.ok) throw new Error('Share price history unavailable');
+      return (await response.json()).candles as string[][];
+    },
+    enabled: !!share, staleTime: 30000, refetchInterval: 60000, retry: 1,
+  });
+  const shareBars = toBars(stock.data, length);
+  // Daily bars over a month are about 23, enough for a weekly and monthly change.
+  const real = !!share && shareBars.length >= (share.bar === '1D' ? 15 : ENOUGH);
   const usable = (bars: Bar[]) => bars.length >= ENOUGH && covered(bars) >= length * .6;
   const options = (index: number, enabled: boolean) => {
     const source = sources[Math.min(index, sources.length - 1)];
-    return { ...candleQuery(source.chain, source.address, bar), enabled: enabled && index < sources.length, refetchInterval: 15000, retry: 2, retryDelay: 2000 };
+    return { ...candleQuery(source.chain, source.address, bar), enabled: enabled && !real && !(share && stock.isLoading) && index < sources.length, refetchInterval: 15000, retry: 2, retryDelay: 2000 };
   };
   const first = useQuery(options(0, true));
   const firstBars = toBars(first.data, length);
@@ -57,20 +70,21 @@ export function useStockCandles(sources: Source[], bar: string, length: number) 
   const third = useQuery(options(2, !first.isLoading && !usable(firstBars) && !second.isLoading && sources.length > 1 && !usable(secondBars)));
   const thirdBars = sources.length > 2 ? toBars(third.data, length) : [];
 
+  if (real) return { bars: shareBars, from: null, real: true, loading: false };
   const found = [firstBars, secondBars, thirdBars];
   const good = found.findIndex(usable);
   // Nobody has the full range (a new listing): take the longest.
   const best = good >= 0 ? good : found.reduce((pick, bars, i) => (covered(bars) > covered(found[pick]) ? i : pick), 0);
-  return { bars: found[best], from: best > 0 ? sources[best] : null, loading: first.isLoading || (!found[best].length && (second.isLoading || third.isLoading)) };
+  return { bars: found[best], from: best > 0 ? sources[best] : null, real: false, loading: (!!share && stock.isLoading) || first.isLoading || (!found[best].length && (second.isLoading || third.isLoading)) };
 }
 
 /** One chart for the stock page: the same range buttons drive the line and the candles. */
-export function StockChart({ sources, onHover }: { sources: Source[]; onHover: (point: { time: string; price: number } | null) => void }) {
+export function StockChart({ sources, ticker, onHover }: { sources: Source[]; ticker?: string; onHover: (point: { time: string; price: number } | null) => void }) {
   const [range, setRange] = useState<Range>('1D');
   const [candles, setCandles] = useState(false);
   const [at, setAt] = useState<number | null>(null);
   const [bar, length] = RANGES[range];
-  const { bars: shown, from, loading } = useStockCandles(sources, bar, length);
+  const { bars: shown, from, loading, real } = useStockCandles(sources, bar, length, ticker ? { ticker, bar } : undefined);
   // A stock that barely traded today opens on the week instead, until a range is picked by hand.
   const [picking, setPicking] = useState(true);
   useEffect(() => {
@@ -130,6 +144,7 @@ export function StockChart({ sources, onHover }: { sources: Source[]; onHover: (
         {picked && <i className="stx-cross" style={{ left: x(at!) + '%' }} />}
         {picked && !candles && <i className="stx-dot" style={{ left: x(at!) + '%', top: y(picked.close) + '%' }} />}
       </div>}
+    {real && enough && <p className="stx-source">Chart of the share price, including pre-market and after-hours. The token trades around the clock, so its price can differ.</p>}
     {from && enough && <p className="stx-source">Chart from the {chainMeta(from.chain).short} market, this one has too few trades.</p>}
     <div className="stx-controls">
       <div role="group" aria-label="Range">{(Object.keys(RANGES) as Range[]).map(value => <button key={value} type="button" aria-pressed={range === value} onClick={() => choose(() => { setPicking(false); setRange(value); })}>{value}</button>)}</div>

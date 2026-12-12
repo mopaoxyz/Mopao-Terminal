@@ -1,6 +1,6 @@
 import {Link,NavLink,useLocation} from "react-router-dom";
-import {LayoutGrid,Flame,Wallet,MessageSquareText,ChartCandlestick,ArrowLeftRight,Coins} from "lucide-react";
-import {STAKING_PREVIEW} from "../lib/site";
+import {LayoutGrid,Flame,Wallet,MessageSquareText,ChartCandlestick,ArrowLeftRight,Coins,TrendingUp} from "lucide-react";
+import {PERPS_PREVIEW,STAKING_PREVIEW} from "../lib/site";
 import {useLanguage} from "../lib/language";
 import {TradeMenu} from "./TradeMenu";
 import {ThemeToggle} from "./ThemeToggle";
@@ -8,7 +8,8 @@ const links=[{to:'/',label:'Home',icon:LayoutGrid,end:true},{to:'/trenches',labe
 const phoneLinks = [
   ...links.slice(0, 2),
   {to:"/spot",label:"Spot",icon:ChartCandlestick},
-  {to:"/bridge",label:"Bridge",icon:ArrowLeftRight},
+  ...(PERPS_PREVIEW ? [{to:"/perps",label:"Perps",icon:TrendingUp}] : []),
+  {to:"/swap",label:"Swap",icon:ArrowLeftRight},
   ...links.slice(2),
 ];
 

@@ -22,7 +22,7 @@ import { keyStatus } from "../services/keys.js";
 import { analystHealthSummary } from "../services/analyst-health.js";
 import { ADMIN_HEADER, adminAllowed, adminToken } from "../services/admin.js";
 import { bridgeConfiguration } from "../services/bridge-config.js";
-import { BridgeError, bridgeQuote, bridgeStatus } from "../services/bridge-relay.js";
+import { BridgeError, bridgeQuote, bridgeStatus, bridgeTokens } from "../services/bridge-relay.js";
 import { AccountScanError, scanSolanaTokenAccounts } from "../services/solana-accounts.js";
 
 const OWNER_ONLY = { error: "admin_required", message: "Only the owner of this deployment can change that." };
@@ -46,11 +46,15 @@ api.post("/bridge/quote", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({})) as Record<string, unknown>;
     const field = (k: string) => typeof body[k] === "string" ? (body[k] as string).trim() : "";
-    return c.json(await bridgeQuote({ from: field("from"), to: field("to"), amount: field("amount"), user: field("user"), recipient: field("recipient") }));
+    return c.json(await bridgeQuote({ from: field("from"), to: field("to"), fromToken: field("fromToken"), toToken: field("toToken"), amount: field("amount"), user: field("user"), recipient: field("recipient") }));
   } catch (error) {
     const status = error instanceof BridgeError ? error.status : 502;
     return c.json({ error: error instanceof Error ? error.message : "Quote unavailable" }, status as 400);
   }
+});
+api.get("/bridge/tokens", async (c) => {
+  try { return c.json({ tokens: await bridgeTokens(c.req.query("chain") ?? "", c.req.query("q") ?? "") }); }
+  catch (error) { return c.json({ error: error instanceof Error ? error.message : "Token search unavailable" }, (error instanceof BridgeError ? error.status : 502) as 400); }
 });
 api.get("/bridge/status/:requestId", async (c) => {
   try { return c.json(await bridgeStatus(c.req.param("requestId"))); }

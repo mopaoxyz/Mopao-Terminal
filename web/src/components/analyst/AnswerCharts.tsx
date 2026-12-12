@@ -138,7 +138,7 @@ function PriceLine({ s }: { s: Ohlcv }) {
 function Attribution({ e }: { e: Explain }) {
   const parts = [
     { label: "Market beta", value: e.market_component_pct ?? 0, color: "#8fb7ff" },
-    { label: e.sector ? `${e.sector.name} sector` : "Sector", value: e.sector?.excess_pct ?? 0, color: "#c99cff" },
+    { label: e.sector ? `${e.sector.name} sector` : "Sector", value: e.sector?.excess_pct ?? 0, color: "#ffa55c" },
     { label: "Coin-specific", value: e.coin_specific_pct ?? 0, color: "var(--color-gold)" },
   ];
   const scale = Math.max(1, ...parts.map((p) => Math.abs(p.value)), Math.abs(e.coin_change_pct));
@@ -165,7 +165,7 @@ function PortfolioCard({ p }: { p: PortfolioResult }) {
   const a = p.attribution;
   const parts = [
     { label: "Market beta", value: a?.market_component_pct ?? 0, color: "#8fb7ff" },
-    { label: "Sector", value: a?.sector_excess_pct ?? 0, color: "#c99cff" },
+    { label: "Sector", value: a?.sector_excess_pct ?? 0, color: "#ffa55c" },
     { label: "What you hold", value: a?.coin_specific_pct ?? 0, color: "var(--color-gold)" },
   ];
   const scale = Math.max(0.5, ...parts.map((x) => Math.abs(x.value)), Math.abs(a?.total_pct ?? 0));

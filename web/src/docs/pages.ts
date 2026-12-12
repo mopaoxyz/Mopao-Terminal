@@ -29,6 +29,7 @@ const ENTRIES: Entry[] = [
   { slug: "fees", banner: true, icon: "icon-fees", group: "Trading" },
   { slug: "trenches", banner: true, group: "Products", icon: "icon-trenches" },
   { slug: "spot", banner: true, group: "Products", icon: "icon-spot" },
+  { slug: "perps", group: "Products", icon: "icon-trade" },
   { slug: "stocks", group: "Products", icon: "icon-spot" },
   { slug: "portfolio", banner: true, group: "Products", icon: "icon-portfolio" },
   { slug: "mopao-ai", banner: true, group: "Products", icon: "icon-ai" },

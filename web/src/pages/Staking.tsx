@@ -24,7 +24,7 @@ const pools: {id: string; name: string; text: string; stake: typeof MOPAO; earn:
 ];
 
 const steps = [
-  {icon: Wallet, title: "Connect Wallet", text: "Use your Mopao wallet or MetaMask on Robinhood Chain."},
+  {icon: Wallet, title: "Connect Wallet", text: "Use your Mopao wallet, OKX, MetaMask or any other wallet on Robinhood Chain."},
   {icon: Coins, title: "Stake MOPAO", text: "Stay flexible, or lock longer for a higher rate."},
   {icon: Gift, title: "Claim Rewards", text: "Collect what you have earned from the same page."},
 ];
@@ -207,8 +207,16 @@ export default function Staking() {
               <button type="button" className="stk-cta" onClick={() => openPool(pool)}>{pool.id === LIVE_POOL ? "Stake " + pool.stake.symbol : "Coming Soon"}</button>
             ) : picking ? (
               <div className="stk-connect">
-                <button type="button" className="stk-cta" onClick={() => { setPicking(false); void staker.connect("mopao"); }}>Mopao Wallet</button>
-                <button type="button" className="stk-cta" onClick={() => { setPicking(false); void staker.connect("browser"); }}>MetaMask</button>
+                <small>Choose a wallet</small>
+                <button type="button" className="stk-wallet" onClick={() => { setPicking(false); void staker.connect("mopao"); }}>
+                  <img src="/mopao-token-logo.png" alt="" /><span>Mopao Wallet</span><ArrowRight size={15} />
+                </button>
+                {staker.wallets.map((wallet) => (
+                  <button type="button" className="stk-wallet" key={wallet.connector.uid} onClick={() => { setPicking(false); void staker.connect("browser", wallet.connector); }}>
+                    {wallet.icon ? <img src={wallet.icon} alt="" /> : <i><Wallet size={14} /></i>}<span>{wallet.name}</span><ArrowRight size={15} />
+                  </button>
+                ))}
+                {!staker.wallets.length && <p>Using OKX or another wallet on your phone? Open app.mopao.xyz inside the wallet app's browser.</p>}
               </div>
             ) : (
               <button type="button" className="stk-cta" onClick={() => setPicking(true)}>Connect Wallet</button>

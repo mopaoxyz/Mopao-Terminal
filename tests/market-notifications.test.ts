@@ -15,14 +15,14 @@ test("automatic movers honor hourly and per-asset six-hour cooldown across refre
  const realNow=Date.now;let time=now;Date.now=()=>time;
  try{
  writeAlerts([{id:"rule",kind:"top_gainer",scope:"robinhood",op:"above",value:10,createdAt:new Date(now).toISOString()}]);
- const evaluateRows=(rows:MarketMover[])=>evaluate({prices:new Map(),robinhoodMovers:rows.map(r=>({...r,updatedAt:new Date(time).toISOString()}))});
+ const evaluateRows=(rows:MarketMover[])=>evaluate({assetPrices:new Map(),movers:rows.map(r=>({...r,updatedAt:new Date(time).toISOString()}))});
  assert.equal(evaluateRows([row("A",20)]).length,1);assert.equal(evaluateRows([row("B",30)]).length,0);
  time+=3600001;assert.equal(evaluateRows([row("A",20)]).length,0);assert.equal(evaluateRows([row("B",30)]).length,1);
  assert.equal(readAlerts()[0].lastNotifiedAt,time);
  time+=6*3600000;assert.equal(evaluateRows([row("A",20)]).length,1);
- writeAlerts([{id:"price",kind:"price",scope:"stock",assetKey:"stock:NVDA",symbol:"NVDA",op:"above",value:200,createdAt:new Date(time).toISOString()}]);
- assert.equal(evaluate({prices:new Map(),assetPrices:new Map([["stock:NVDA",NaN]])}).length,0);
- assert.equal(evaluate({prices:new Map(),assetPrices:new Map([["stock:NVDA",201]])}).length,1);
- assert.equal(evaluate({prices:new Map(),assetPrices:new Map([["stock:NVDA",202]])}).length,0);
+ writeAlerts([{id:"price",kind:"price",scope:"perps",assetKey:"perps:NVDA",symbol:"NVDA",op:"above",value:200,createdAt:new Date(time).toISOString()}]);
+ assert.equal(evaluate({movers:[],assetPrices:new Map([["perps:NVDA",NaN]])}).length,0);
+ assert.equal(evaluate({movers:[],assetPrices:new Map([["perps:NVDA",201]])}).length,1);
+ assert.equal(evaluate({movers:[],assetPrices:new Map([["perps:NVDA",202]])}).length,0);
  }finally{Date.now=realNow;}
 });

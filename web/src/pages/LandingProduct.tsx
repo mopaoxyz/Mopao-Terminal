@@ -242,7 +242,7 @@ export function LiveProduct() {
             <small>Markets</small>
             <span>Home</span><span className="is-on">Trenches</span>
             <small>Trade</small>
-            <span>Spot</span><span>Bridge</span>
+            <span>Spot</span><span>Swap</span>
             <small>Personal</small>
             <span>Portfolio</span><span>Mopao AI</span>
           </aside>

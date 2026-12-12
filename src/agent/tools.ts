@@ -16,6 +16,7 @@ import { getMopaoListings } from "../services/mopao-listings.js";
 import { getRobinhoodPoolArchive } from "../services/robinhood-pool-archive.js";
 import { stockAnalysisData, stockAnalysisEnabled } from "./stock-analysis.js";
 import { poolPriceEvidence } from "./pool-analysis.js";
+import { normalizeBar, perpsAction, perpsAiEnabled, perpsAnalysisData } from "./perps-analysis.js";
 
 export interface ToolEvent {
   name: string;
@@ -438,9 +439,22 @@ export function createTools(emit: Emit, ctx: ToolContext = {}) {
     inputSchema: z.object({symbol:z.enum(["NVDA","AAPL","MSFT","AMZN","TSLA","GOOGL","META","AMD","NFLX","COIN"]),interval:z.enum(["15m","1h","4h","1d"]).default("15m")}),
     run: instrument("get_stock_analysis",emit,async(input:{symbol:string;interval:string})=>stockAnalysisData(input.symbol,input.interval)),
   });
+  const perpsAnalysis = betaZodTool({
+    name: "get_perps_analysis",
+    description: "Read a Mopao Perps market (BTC, ETH, SOL, stocks like NVDA, commodities like XAU, and about 80 more) from real candles: trend, EMA20/EMA50, RSI, ATR, volume, funding, open interest and order book imbalance, plus a mechanical LONG, SHORT or WAIT signal with entry zone, stop loss, two take-profits and a suggested maximum leverage. Use for any question about perps, futures, leverage, long or short, or entry/stop/target on a Perps market. Pass the plain market symbol such as BTC. Levels are conditional, never guaranteed.",
+    inputSchema: z.object({ symbol: z.string().min(1).max(20), interval: z.string().max(20).default("1h").describe("Candle size such as 5m, 15m, 1h, 4h or 1d. Any other size is rounded to the nearest of these, and the result says which one was used.") }),
+    run: instrument("get_perps_analysis", emit, async (input: { symbol: string; interval: string }) => {
+      const result = await perpsAnalysisData(input.symbol, normalizeBar(input.interval));
+      // The chat shows a confirmation card for a LONG or SHORT; nothing is sent until the user confirms it.
+      const action = perpsAction(result);
+      if (action) emit({ name: "perps_action", input, ok: true, ms: 0, summary: "order card", data: action });
+      return result;
+    }),
+  });
   const mopaoMarkets=betaZodTool({name:'get_mopao_markets',description:'Read current verified Mopao Spot markets on BSC, Solana, Base, Ethereum or Robinhood Chain (use robinhood for $MOPAO). Filter by token name, symbol, or contract. Includes risk status, liquidity, market cap and recent volume; never treat listing as proof of safety.',inputSchema:z.object({chain:z.enum(['bsc','sol','base','eth','robinhood']).default('sol'),search:z.string().max(100).default('')}),run:instrument('get_mopao_markets',emit,async(input:{chain:AiChain;search:string})=>{const r=await dataServiceFetch(`/api/markets?chain=${AI_CHAINS[input.chain]}&kind=all&page=1&search=${encodeURIComponent(input.search)}`,3104);if(!r.ok)throw Error('Mopao market data unavailable');const data=await r.json() as {pools:Array<{base:{address:string;symbol?:string};quote?:{symbol?:string};address?:string;dex?:string;marketCap:unknown;price:unknown;liquidity:unknown;volume:unknown;change24h:unknown;riskStatus:unknown;activity:unknown;discoveredAt:unknown}>;asOf:unknown};return{chain:input.chain,asOf:data.asOf,markets:data.pools.slice(0,12).map(p=>({pair:`${p.base.symbol||"TOKEN"}/${p.quote?.symbol||"USD"}`,token:p.base,quote:p.quote,dex:p.dex,poolAddress:p.address,price:p.price,marketCap:p.marketCap,liquidity:p.liquidity,volume24h:p.volume,change24h:p.change24h,riskStatus:p.riskStatus,activity:p.activity,listedAt:p.discoveredAt}))};})});
   const mopaoCandles=betaZodTool({name:'get_mopao_token_candles',description:'Read the SAME token candle history used by Mopao Spot/Trenches charts for an exact BSC, Solana, Base, Ethereum or Robinhood Chain token CONTRACT address, not pool. Use before entry setups, stop/target reference levels, recent momentum or volatility. No user API key required. Returns closed-candle observed extremes, recent OHLCV, return/drawdown and freshness. Do not call global CMC OHLCV for these tokens.',inputSchema:z.object({chain:z.enum(['bsc','sol','base','eth','robinhood']),address:z.string(),interval:z.enum(['1m','5m','15m','1H']).default('5m')}),run:instrument('get_mopao_token_candles',emit,mopaoCandleEvidence)});
   return [
+    ...(perpsAiEnabled() ? [perpsAnalysis] : []),
     mopaoCandles,
     mopaoMarkets,
     ...(stockAnalysisEnabled() ? [stockAnalysis] : []),

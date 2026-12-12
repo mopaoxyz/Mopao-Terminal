@@ -5,8 +5,8 @@ import { TradeMenu } from "./TradeMenu";
 import "./terminal-workspace.css";
 import {languages, setLanguage, useLanguage, translate as translateLabel} from "../lib/language";
 import "./terminal-navigation.css";
-import { Coins, LayoutGrid, Flame, ChartCandlestick, MessageSquareText, ArrowLeftRight, Landmark } from "lucide-react";
-import { STAKING_PREVIEW } from "../lib/site";
+import { Coins, LayoutGrid, Flame, ChartCandlestick, MessageSquareText, ArrowLeftRight, Landmark, TrendingUp } from "lucide-react";
+import { PERPS_PREVIEW, STAKING_PREVIEW } from "../lib/site";
 import "./sidebar-nav.css";
 import "./terminal-mobile.css";
 import { DexPaidAlerts } from "./DexPaidAlerts";
@@ -50,8 +50,9 @@ const SIDE_GROUPS = [
   ] },
   { label: "Trade", items: [
     { to: "/spot", label: "Spot", icon: ChartCandlestick, match: (p: string) => p === "/spot" || p.startsWith("/trade/spot/") },
+    ...(PERPS_PREVIEW ? [{ to: "/perps", label: "Perps", icon: TrendingUp }] : []),
     ...(STOCKS_ENABLED ? [{ to: "/stocks", label: "Stocks", icon: Landmark }] : []),
-    { to: "/bridge", label: "Bridge", icon: ArrowLeftRight },
+    { to: "/swap", label: "Swap", icon: ArrowLeftRight },
   ] },
   { label: "Personal", items: [
     { to: "/portfolio", label: "Portfolio", icon: Wallet },

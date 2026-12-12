@@ -44,6 +44,34 @@ Mopao AI turns your sentence into filters and searches the live Trenches feed.
 
 Ask "check my portfolio". It reads the public addresses of your Mopao wallets and shows what you hold, what is concentrated in one token and what has thin or no liquidity. It cannot move your funds.
 
+## Perps Analysis
+
+Ask about any Perps (perpetual futures) market, such as BTC, ETH, SOL, a stock like NVDA or TSLA, or gold:
+
+- "analyze BTC perps on the 1h chart"
+- "analisa TSLA 15m"
+
+Mopao AI reads the live candles of that market, then gives you a signal and the levels behind it:
+
+| What | What you get |
+|---|---|
+| Signal | LONG, SHORT or WAIT, with one sentence why |
+| Entry zone | The price range to enter in |
+| Stop loss | Where the idea is wrong |
+| Take profit 1 and 2 | Two targets measured from the entry |
+| Suggested max leverage | Sized so a stop-out stays well away from liquidation, never above 10x |
+| Invalidation | The move that cancels the setup |
+
+It looks at trend (EMA 20 and 50), RSI, volatility (ATR), funding, open interest and the order book. Candle sizes are 5m, 15m, 1h, 4h and 1d, and any other size is rounded to the nearest one.
+
+When the signal is **WAIT**, it says so and tells you what would change that. Not every chart is a trade.
+
+For a LONG or SHORT, an order card appears under the answer with the side already chosen. Enter your amount, then confirm the order in the ticket. Nothing is sent until you do, and Mopao AI never places an order for you. With a market order, a ticked box also sets the stop loss and the take profit you chose (TP 1 or TP 2) on the whole position right after it fills. Read the message under the ticket: if it says they were **not** set, set them yourself under Positions. With a limit order, or when you already hold a position there, set them yourself.
+
+The card also shows the levels on a chart. **Share setup** saves it as a picture, and **Alert me at the entry zone** notifies you when the price gets there, while Mopao is open in your browser. Manage alerts from **Alerts**, then **Price alerts**. You need a funded Perps account to confirm, see [Perps](https://mopao.xyz/docs/perps).
+
+The levels are mechanical and conditional. They can be wrong, a leveraged position can lose all of its margin, and none of this is financial advice. A Perps question counts as one AI question in your daily limit.
+
 ## Your Mopao Guide
 
 Fees, deposits, wallets, bridging, limit orders: ask in your own words, in English or Indonesian.

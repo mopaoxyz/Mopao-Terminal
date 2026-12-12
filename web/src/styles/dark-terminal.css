@@ -1,0 +1,218 @@
+/*
+ * Dark mode is a trading terminal: true black, hairline borders, tight corners.
+ * Colour is kept for profit and loss; primary actions are a white outline.
+ * Light mode is not touched: every rule here is scoped to dark.
+ */
+:root[data-theme="dark"] {
+  --mp-bg: #07080a; --mp-bg-img: none;
+  --mp-surface: #0f1013; --mp-surface-2: #16181c; --mp-surface-3: #1f2126;
+  --mp-card: #101114; --mp-card-hover: #17191d;
+  --mp-line: #23252b; --mp-line-2: #3a3d45;
+  --mp-ink: #f5f5f6; --mp-ink-2: #b9b9c2; --mp-ink-3: #7d7d87;
+  --mp-accent: #f5f5f6; --mp-accent-2: #d8d8de; --mp-accent-hi: #ffffff;
+  --mp-accent-dim: rgba(255, 255, 255, .08); --mp-accent-ink: #000000;
+  --mp-btn: transparent;
+  --mp-teal: #f5f5f6; --mp-chart: #f5f5f6;
+  --mp-shadow: none; --mp-shadow-hover: none; --mp-focus: rgba(255, 255, 255, .5);
+  --radius-card: 12px;
+}
+@media (max-width: 767px) { :root[data-theme="dark"] { --mp-bg-img: none; } }
+
+/* Flat panels with tight corners. */
+:root[data-theme="dark"] body :is(.glass, .glass-2, .bx, .bx-card, .home-panel, .markets-panel, .markets-terminal, .vault-balance-panel, .vault-pnl-panel, .vault-lower, .trench-column, .trade-chart, .terminal-order, .terminal-info, .terminal-tokenbar, .home-heading, .trench-toolbar, .dex-alert-settings) {
+  background-image: none !important; border-radius: 4px !important; box-shadow: none !important;
+}
+
+/* Primary actions and the selected tab: a white outline, not a filled block. */
+:root[data-theme="dark"] body :is(.bg-gold, .bx-cta, .dex-toast-view, .mtt-action, .trade-preset-editor footer button[type="submit"], .wallet-deposit-sheet :is(button[type="submit"], .withdraw-submit, .deposit-copy-button)),
+:root[data-theme="dark"] body .mopao-app .pp button.pp-submit.is-gold {
+  background: transparent !important; color: #f5f5f6 !important;
+  box-shadow: inset 0 0 0 1px #e8e8ec !important; border-radius: 3px !important;
+}
+:root[data-theme="dark"] body .mopao-app .pp button[aria-pressed="true"]:not(.is-long):not(.is-short) {
+  background: transparent !important; color: #f5f5f6 !important;
+  box-shadow: inset 0 0 0 1px #e8e8ec !important;
+}
+
+/* Perps has its own deck: same black, same hairlines, no gold. */
+:root[data-theme="dark"] .pp {
+  --gold: #f5f5f6 !important; --gold-2: #d8d8de !important; --ink: #f5f5f6 !important; --soft: #84848e !important; --line: #232329 !important; --card: #09090b !important;
+  --shine: transparent !important; --drop: transparent !important; --well: #111114 !important; --hover: #16161a !important;
+  --headline: linear-gradient(90deg, #f5f5f6, #f5f5f6) !important;
+  background: #000 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+:root[data-theme="dark"] .pp::before, :root[data-theme="dark"] .pp::after { display: none !important; }
+:root[data-theme="dark"] .pp .pp-card { background: #09090b !important; border-radius: 0 !important; box-shadow: 0 0 0 1px #232329 !important; }
+:root[data-theme="dark"] .pp .pp-grid, :root[data-theme="dark"] .pp .pp-grid > * { gap: 1px !important; }
+:root[data-theme="dark"] .pp :is(input, button:not(.pp-star)) { border-radius: 3px !important; }
+:root[data-theme="dark"] .pp :is(h1, h1 *) { color: #f5f5f6 !important; -webkit-text-fill-color: #f5f5f6 !important; text-shadow: none !important; }
+:root[data-theme="dark"] .pp { font-variant-numeric: tabular-nums; }
+
+/* No tints, glows or dot grids behind the page. */
+:root[data-theme="dark"] body::before, :root[data-theme="dark"] body::after,
+:root[data-theme="dark"] body .page-canvas::before, :root[data-theme="dark"] body .page-canvas::after,
+:root[data-theme="dark"] body .mopao-app :is(.markets-panel, .markets-terminal, .home-panel)::before,
+:root[data-theme="dark"] body .mopao-app :is(.markets-panel, .markets-terminal, .home-panel)::after { display: none !important; }
+:root[data-theme="dark"] body .mopao-app :is(.markets-panel, .markets-terminal) { background: #000 !important; border-color: #1c1c21 !important; }
+
+/* No orange in dark: the few hard-coded warm accents turn neutral. */
+:root[data-theme="dark"] .pp :is(.pp-stats b, .pp-head b, .pp-head small, .pp-pair small, .pp-mode button, .pp-row b) { color: #f5f5f6 !important; }
+:root[data-theme="dark"] .pp .pp-mode button { border-color: #383841 !important; background: transparent !important; box-shadow: inset 0 0 0 1px #383841 !important; }
+:root[data-theme="dark"] .pp input[type="range"] { accent-color: #f5f5f6; }
+:root[data-theme="dark"] .pp input[type="range"]::-webkit-slider-thumb { background: #f5f5f6 !important; border-color: #000 !important; box-shadow: none !important; }
+:root[data-theme="dark"] .mopao-logo-text small { color: #f5f5f6; }
+
+:root[data-theme="dark"] .mopao-app .bx.bx { background: transparent !important; }
+
+/* The selected market row and the slider track lose their brown tint. */
+:root[data-theme="dark"] .pp .pp-markets button[aria-pressed="true"], :root[data-theme="dark"] .pp .pp-market.is-active { background: #16161a !important; }
+:root[data-theme="dark"] .pp input[type="range"] { --fill-color: #f5f5f6; filter: grayscale(1); }
+
+/* The black X mark disappears on black. */
+:root[data-theme="dark"] img[src="/socials/x.svg"] { filter: brightness(0) invert(.92) !important; }
+
+/* Depth, not flat black: a soft light from above and a faint grid behind everything. */
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(1200px 640px at 55% -12%, rgba(150, 170, 215, .13), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 46px 46px,
+    #07080a !important;
+  background-attachment: fixed !important;
+}
+/* The page wrapper is not a box of its own, so there is no frame inside a frame. */
+:root[data-theme="dark"] .mopao-app[data-route] .markets-panel.markets-panel.markets-panel { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+
+/* Cards: graphite with a lit top edge. */
+:root[data-theme="dark"] body .mopao-app :is(.glass, .glass-2, .bx-card, .home-panel, .vault-balance-panel, .vault-pnl-panel, .vault-lower, .trench-column, .trade-chart, .terminal-order, .terminal-info, .terminal-tokenbar, .home-heading, .trench-toolbar) {
+  background: linear-gradient(180deg, #15161a 0%, #0e0f12 100%) !important;
+  border-radius: 12px !important;
+  border-color: rgba(255, 255, 255, .075) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 24px 48px -30px rgba(0, 0, 0, .9) !important;
+}
+:root[data-theme="dark"] .mopao-app .pp { background: transparent !important; }
+:root[data-theme="dark"] .mopao-app .pp .pp-card { background: linear-gradient(180deg, #141519, #0c0d10) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .075), inset 0 1px 0 rgba(255, 255, 255, .08) !important; border-radius: 8px !important; }
+:root[data-theme="dark"] .mopao-app .pp .pp-grid, :root[data-theme="dark"] .mopao-app .pp .pp-grid > * { gap: 6px !important; }
+:root[data-theme="dark"] body .mopao-app .mopao-side { background: linear-gradient(180deg, #111216, #0a0b0d) !important; }
+
+/* The sidebar wallet card and its Sign in button. */
+:root[data-theme="dark"] body .mopao-app .mopao-side button:not(.side-nav-link) { color: #f5f5f6 !important; }
+:root[data-theme="dark"] body .mopao-app .mopao-side :is(.side-wallet, [class*="wallet"]) { background-image: none !important; }
+:root[data-theme="dark"] body .mopao-app .mopao-side [class*="wallet"] button { background: transparent !important; box-shadow: inset 0 0 0 1px #e8e8ec !important; }
+
+/* Staking: graphite cards with the art dimmed at the top, instead of cream cards on black. */
+:root[data-theme="dark"] .stk .stk-card.stk-card {
+  --mp-ink: #f5f5f6; --mp-ink-2: #b9b9c2; --mp-ink-3: #7d7d87; --mp-surface-2: #1a1c21; --mp-bg: #101114; --wash: #101114;
+  border: 1px solid rgba(255, 255, 255, .09) !important; color: #f5f5f6 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 24px 48px -30px rgba(0, 0, 0, .9) !important;
+}
+:root[data-theme="dark"] .stk .stk-card.stk-card:is(.is-mopao, .is-usdg, .is-partner) {
+  background: linear-gradient(180deg, rgba(16, 17, 20, .35), rgba(16, 17, 20, .55) 100px, #101114 184px), var(--art) center -62px / 100% auto no-repeat, #101114 !important;
+}
+:root[data-theme="dark"] .stk .stk-hero.stk-hero {
+  background: linear-gradient(90deg, #0d0e11 34%, rgba(13, 14, 17, .72) 62%, rgba(13, 14, 17, .28)), url("/staking/banner.webp") 62% center / cover no-repeat !important;
+  border: 1px solid rgba(255, 255, 255, .09) !important; box-shadow: none !important; color: #f5f5f6 !important;
+}
+:root[data-theme="dark"] .stk .stk-hero :is(h1, p, .stk-kicker) { color: #f5f5f6 !important; }
+:root[data-theme="dark"] .stk :is(.stk-steps > div, .stk-collab.stk-collab) {
+  --mp-ink: #f5f5f6; --mp-ink-2: #b9b9c2;
+  background: linear-gradient(180deg, #15161a, #0e0f12) !important; border: 1px solid rgba(255, 255, 255, .075) !important; box-shadow: none !important; color: #f5f5f6 !important;
+}
+:root[data-theme="dark"] .stk .stk-collab :is(b, h2, h3, p, span) { color: #f5f5f6; }
+:root[data-theme="dark"] .stk :is(.stk-steps span, .stk-collab > span) { color: #f5f5f6 !important; background: #1f2126 !important; }
+:root[data-theme="dark"] :is(.stk, .stk-veil) :is(.stk-cta.stk-cta, .stk-collab a) {
+  background: transparent !important; color: #f5f5f6 !important; border: 1px solid #e8e8ec !important; box-shadow: none !important; border-radius: 8px !important;
+}
+:root[data-theme="dark"] :is(.stk, .stk-veil) :is(.stk-cta.stk-cta:disabled, .stk-collab a.is-quiet) { color: #9a9aa4 !important; border-color: #3a3d45 !important; }
+:root[data-theme="dark"] .stk .stk-card [class*="apr"] b, :root[data-theme="dark"] .stk .stk-card b { color: #f5f5f6 !important; }
+:root[data-theme="dark"] .stk-veil .stk-sheet { --tint: #e8e8ec; background: #101114 !important; }
+:root[data-theme="dark"] :is(.stk, .stk-veil) dd.stk-apr { color: #f5f5f6 !important; }
+:root[data-theme="dark"] .stk .stk-hero.stk-hero {
+  background: linear-gradient(90deg, #101114 34%, rgba(16, 17, 20, .7) 62%, rgba(16, 17, 20, .2)), url("/staking/banner.webp") 62% center / cover no-repeat, #101114 !important;
+  background-blend-mode: normal, luminosity, normal !important;
+}
+:root[data-theme="dark"] .stk :is(.stk-steps > div, .stk-collab)::before, :root[data-theme="dark"] .stk :is(.stk-steps > div, .stk-collab)::after { display: none !important; }
+
+/* The page canvas itself has no frame or tint. */
+:root[data-theme="dark"] body .mopao-app main.page-canvas { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+
+/* Every button the theme fills with --mp-btn: white text on a white outline, or the label vanishes. */
+:root[data-theme="dark"] body :is(.bg-gold, .qb-btn, .trench-workspace .trench-qb, .terminal-workspace .trade-primary, .trade-preset-editor footer button[type="submit"], .dex-toast-view, .mtt-action, .mopao-app .portfolio-v3 .vault-fund-button, .bx-cta, .msw-primary, .rs-primary, .vault-calendar-download, .withdraw-submit, .deposit-copy-button, .wallet-deposit-sheet button[type="submit"], .mopao-app .markets-table-wrap .market-quick .qb-btn) {
+  background: transparent !important; color: #f5f5f6 !important; box-shadow: inset 0 0 0 1px #e8e8ec !important;
+}
+:root[data-theme="dark"] body :is(.bg-gold, .qb-btn, .trench-qb, .trade-primary, .vault-fund-button, .bx-cta, .msw-primary, .rs-primary) * { color: inherit !important; }
+/* Quick buy sits on every row, so its outline is quieter. */
+:root[data-theme="dark"] body :is(.qb-btn, .trench-workspace .trench-qb, .mopao-app .markets-table-wrap .market-quick .qb-btn) { box-shadow: inset 0 0 0 1px #4a4e57 !important; background: #16181c !important; }
+:root[data-theme="dark"] body .mopao-app .holder-metric b[style], :root[data-theme="dark"] body .mopao-app .holder-metric b[class] { filter: saturate(.55) brightness(1.1); }
+:root[data-theme="dark"] body .mopao-app .trench-avatar-letter { color: #f5f5f6 !important; background: #1f2126 !important; }
+
+/* Token page: dark ink on the green and red sides, and no light chips on the chart. */
+:root[data-theme="dark"] body .mopao-app .trade-sides button[aria-pressed="true"], :root[data-theme="dark"] body .mopao-app .trade-sides button.active { color: #04130c !important; font-weight: 800; }
+:root[data-theme="dark"] body .mopao-app .chart-indicators > div { background: #15161a !important; color: #f5f5f6 !important; border-color: #3a3d45 !important; }
+:root[data-theme="dark"] body .mopao-app .trench-badge-letter { color: #f5f5f6 !important; background: #1f2126; }
+:root[data-theme="dark"] .mopao-app[data-route="/swap"] .markets-panel.markets-panel.markets-panel, :root[data-theme="dark"] .mopao-app[data-route="/bridge"] .markets-panel.markets-panel.markets-panel { background: transparent !important; }
+:root[data-theme="dark"] body .mopao-app .market-vol-warn { color: #d8cf9a !important; }
+:root[data-theme="dark"] body .mopao-app button.pill[aria-pressed="true"], :root[data-theme="dark"] body .mopao-app button.pill.active, :root[data-theme="dark"] body .mopao-app .relative > button.pill { background: transparent !important; color: #f5f5f6 !important; box-shadow: inset 0 0 0 1px #e8e8ec !important; }
+:root[data-theme="dark"] { --color-overlay: rgba(0, 0, 0, .62); }
+:root[data-theme="dark"] body [class*="bg-[var(--color-overlay)]"] { background: rgba(0, 0, 0, .62) !important; }
+
+/* Toggles: the track is white when on, so the knob has to be dark. */
+:root[data-theme="dark"] body .dex-alert-settings input:not([type="range"]) { background: #3a3d45 !important; }
+:root[data-theme="dark"] body .dex-alert-settings input:not([type="range"]):checked { background: #3ddc97 !important; }
+:root[data-theme="dark"] body .dex-alert-settings input:not([type="range"])::before { background: #fff !important; }
+:root[data-theme="dark"] body .dex-alert-switch { background: #3a3d45; }
+:root[data-theme="dark"] body [aria-checked="true"] > .dex-alert-switch, :root[data-theme="dark"] body .dex-alert-switch[aria-checked="true"] { background: #3ddc97 !important; }
+/* The Add button in notifications follows the outline style. */
+:root[data-theme="dark"] body button.bg-up.text-bg { background: transparent !important; color: #f5f5f6 !important; box-shadow: inset 0 0 0 1px #e8e8ec !important; }
+:root[data-theme="dark"] body .dex-alert-settings .dex-alert-option[aria-checked="true"] .dex-alert-switch { background: #3ddc97 !important; }
+:root[data-theme="dark"] body .dex-alert-settings .dex-alert-option[aria-checked="false"] .dex-alert-switch { background: #3a3d45 !important; }
+:root[data-theme="dark"] body .dex-alert-settings .dex-alert-switch i { background: #fff !important; }
+
+/* PnL calendar was still painted light blue. */
+:root[data-theme="dark"] body .vault-calendar-overlay > .vault-calendar { background: #101114 !important; border: 1px solid #2a2c33 !important; }
+:root[data-theme="dark"] body .vault-calendar :is(header, section, footer, .vault-calendar-grid) { background-color: transparent !important; background-image: none !important; }
+:root[data-theme="dark"] body .page-canvas .vault-calendar[role="dialog"], :root[data-theme="dark"] body .mopao-app .vault-calendar[role="dialog"][role="dialog"] {
+  background: #101114 !important;
+}
+:root[data-theme="dark"] body .vault-calendar[role="dialog"] .vault-calendar-grid > div { background-color: #17181d !important; border-color: #2a2c33 !important; }
+:root[data-theme="dark"] body .vault-calendar[role="dialog"][role="dialog"] { background: #101114 !important; }
+:root[data-theme="dark"] body .page-canvas .vault-calendar[role="dialog"][role="dialog"] { background: #101114 !important; }
+
+/* Phone: segmented tabs and the Swap panel kept warm colours of their own. */
+@media (max-width: 999px) {
+  :root[data-theme="dark"] body .mopao-app :is([class*="segment"], [class*="switch"], [class*="mode"]) > :is(button, a):is([aria-selected="true"], [aria-pressed="true"], [aria-current], .active, .is-active) {
+    background: transparent !important; color: #f5f5f6 !important; box-shadow: inset 0 0 0 1px #e8e8ec !important; border-color: transparent !important;
+  }
+  :root[data-theme="dark"] .mopao-app[data-route] .markets-panel.markets-panel.markets-panel.markets-panel { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+}
+/* No scenery under the calendar: drop the art and the room it was given. */
+:root[data-theme="dark"] body .vault-calendar[role="dialog"][role="dialog"] { min-height: 0 !important; height: auto !important; padding-bottom: 22px !important; }
+:root[data-theme="dark"] body .mopao-app :is(.markets-mode-switch > a, .bridge-phone-switch > button):is(.active, [aria-current], [aria-selected="true"], [aria-pressed="true"]) {
+  background: transparent !important; color: #f5f5f6 !important; box-shadow: inset 0 0 0 1px #e8e8ec !important; border-color: transparent !important;
+}
+
+/* Selected Perps market: neutral, not amber. */
+:root[data-theme="dark"] .mopao-app .pp .pp-markets li .pp-row[aria-current="true"] { background: #1a1c21 !important; box-shadow: inset 3px 0 0 #f5f5f6 !important; }
+/* Calendar: no picture under it in dark. */
+:root[data-theme="dark"] body .vault-calendar .vault-calendar-world-footer { background: none !important; min-height: 0 !important; margin: 10px 0 0 !important; padding: 0 !important; }
+:root[data-theme="dark"] body .vault-calendar .vault-calendar-world-footer :is(strong, span) { text-shadow: none !important; }
+:root[data-theme="dark"] body .vault-calendar .vault-calendar-world-footer::before, :root[data-theme="dark"] body .vault-calendar .vault-calendar-world-footer::after { display: none !important; }
+html:root[data-theme="dark"] body .mopao-app .bridge-phone-switch button[aria-pressed="true"] { background: transparent !important; outline: 1px solid #e8e8ec !important; }
+
+/* Logos: one hairline edge everywhere, so black marks do not melt into the black cards. */
+:root[data-theme="dark"] body .mopao-app :is(.stk-logo, .stk-tape .stk-logo, .stx-name .stk-logo) { box-shadow: 0 0 0 1px rgba(255, 255, 255, .24) !important; }
+:root[data-theme="dark"] body .mopao-app :is(.market-token-image, .market-avatar > img:first-child, .pp .pp-markets img, .pp .pp-head img, img.stock-spotlight-logo, img[src^="/stock-logos/"]) { box-shadow: 0 0 0 1px rgba(255, 255, 255, .2) !important; }
+:root[data-theme="dark"] body .mopao-app :is(.market-dex-badge, .trench-badge img) { box-shadow: 0 0 0 1px #0e0f12 !important; }
+
+/* Short screens: the wallet card and theme button keep their height; the menu above scrolls. */
+:root[data-theme] body .mopao-app .mopao-side > :is(.mopao-side-wallet, button:last-child) { flex: none; }
+:root[data-theme] body .mopao-app .mopao-side > nav { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+
+/* Logo: the Mopao lockup with a white edge, on desktop as well as phones. */
+html:root[data-theme="dark"] body .mopao-logo-full-dark { display: block !important; }
+html:root[data-theme="dark"] body .mopao-logo-compact { display: none !important; }
+html:root[data-theme="dark"] body .mopao-app[data-sidebar="expanded"] .mopao-side .mopao-logo-full-dark { width: 118px !important; max-width: 118px !important; height: auto !important; margin: 4px 0 0 !important; }
+html:root[data-theme="dark"] body .mopao-app[data-sidebar="expanded"] .mopao-side > a:has(.mopao-logo-full-dark) { display: block !important; width: 100%; }
+html:root[data-theme="dark"] body .mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-full-dark { display: none !important; }
+html:root[data-theme="dark"] body .mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-compact { display: inline-flex !important; }
+html:root[data-theme="dark"] body .mopao-app[data-sidebar="collapsed"] .mopao-side .mopao-logo-text { display: none !important; }

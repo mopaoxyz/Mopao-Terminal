@@ -32,5 +32,8 @@ export const STOCKS_ENABLED: boolean = true;
 /** Switch for the Staking menu and /staking page. */
 export const STAKING_PREVIEW: boolean = true;
 
+/** Switch for the Perps menu and /perps page. */
+export const PERPS_PREVIEW: boolean = true;
+
 /** Per-token PnL share card, released. */
 export const PNL_CARD_PREVIEW = true;

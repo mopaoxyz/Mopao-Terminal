@@ -9,7 +9,7 @@ Mopao shows every fee before you confirm.
 | Market order | 0.5% |
 | Limit order | 0.5% |
 | Stocks | 0.5% |
-| Bridge | 0.3% |
+| Swap | 0.3% |
 | Deposit | Free |
 | Withdraw and Reclaim SOL | No Mopao fee |
 
@@ -25,7 +25,7 @@ The order panel shows the **service fee** (0.5%) with the minimum received, befo
 
 On BNB Chain, Solana, Base, Ethereum and Robinhood Chain the fee is taken when the order fills. On **Elysium** it is charged when the order is placed, on top of your amount, and is **not refunded** if you cancel or the order expires.
 
-## Bridge
+## Swap
 
 The quote lists the **network fee** and the **Mopao fee**, currently **0.3%**. **You receive** is the amount after those costs.
 

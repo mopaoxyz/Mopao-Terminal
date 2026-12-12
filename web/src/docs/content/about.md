@@ -15,7 +15,7 @@ Mopao is built for traders who buy early on launchpads and for traders who want 
 | [Stocks](/docs/stocks) | Tokenized stocks and ETFs with company news, charts and a choice of network to buy on. |
 | [Portfolio](/docs/portfolio) | Balances across networks, open and closed positions, realized and unrealized PnL. |
 | [Mopao AI](/docs/mopao-ai) | Ask about any Spot token or the market and get an answer built from live data. |
-| [Bridge](/docs/bridge) | Move native coins between networks inside your own wallet. |
+| [Swap](/docs/bridge) | Swap any token, on the same network or across networks, inside your own wallet. |
 
 ## Networks
 

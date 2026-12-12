@@ -24,14 +24,28 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved theme before anything paints, so a dark refresh never flashes cream.
+      try { if (localStorage.getItem("mopao-terminal-theme-v2") === "dark") { var r = document.documentElement; r.dataset.theme = "dark"; r.style.colorScheme = "dark"; document.querySelector('meta[name="theme-color"]').content = "#07080a"; } } catch (e) {}
+    </script>
+    <style>
+      #boot-screen { background: #fff6ea; color: #7a4a22; }
+      #boot-screen span { border: 3px solid #f6d9b8; border-top-color: #f07a2a; }
+      #boot-retry { border: 0; background: #f07a2a; color: #fff; }
+      html[data-theme="dark"] { background: #07080a; }
+      html[data-theme="dark"] #boot-screen img { content: url("/themes/dark/logo-full.webp"); }
+      html[data-theme="dark"] #boot-screen { background: #07080a; color: #b9b9c2; }
+      html[data-theme="dark"] #boot-screen span { border-color: #23252b; border-top-color: #f5f5f6; }
+      html[data-theme="dark"] #boot-retry { border: 1px solid #e8e8ec; background: transparent; color: #f5f5f6; }
+    </style>
   </head>
   <body>
     <div id="root">
       <!-- Shown until the app has downloaded, so a slow connection never sees an empty screen. React replaces it. -->
-      <div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff6ea;color:#7a4a22;font:600 14px system-ui,sans-serif">
+      <div id="boot-screen" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:600 14px system-ui,sans-serif">
         <img src="/themes/light/logo-full.webp" alt="Mopao Terminal" width="150" style="height:auto" />
-        <span style="width:30px;height:30px;border-radius:50%;border:3px solid #f6d9b8;border-top-color:#f07a2a;animation:boot-spin .8s linear infinite"></span>
-        <button id="boot-retry" hidden onclick="location.reload()" style="border:0;border-radius:99px;padding:10px 22px;background:#f07a2a;color:#fff;font:inherit">Reload</button>
+        <span style="width:30px;height:30px;border-radius:50%;animation:boot-spin .8s linear infinite"></span>
+        <button id="boot-retry" hidden onclick="location.reload()" style="border-radius:99px;padding:10px 22px;font:inherit">Reload</button>
       </div>
       <style>@keyframes boot-spin{to{transform:rotate(360deg)}}</style>
     </div>
